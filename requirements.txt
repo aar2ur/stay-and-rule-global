@@ -1,0 +1,15 @@
+# Core data analysis and machine learning
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+joblib
+
+# Notebook and kernel support
+jupyter
+ipykernel
+
+# Testing
+pytest
