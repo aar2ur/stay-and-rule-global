@@ -42,9 +42,17 @@ Post-booking and leakage-prone fields are excluded, including `reservation_statu
 - Baseline comparison: MAE improvement over Linear Regression was 8.3033%.
 - Random seed: 42 wherever supported.
 
+### Colab reproduction
+
+A separate Colab execution reproduced the frozen config 05 pipeline on Python 3.13.18/Linux CPU after installing the pinned ML packages, `bottleneck>=1.5.0`, and restarting the runtime. The run used the same dataset checksum, feature design, availability-aware subsets and frozen hyperparameters. Colab test results were MAE 32.7555, RMSE 42.7666, R² 0.4363, with 8.5119% MAE improvement over its Linear Regression baseline. No negative or non-finite predictions were observed.
+
+This is successful reproduction of frozen model quality, not exact numerical or tuning-selection reproducibility. Colab config 07 had the lowest validation MAE (17.035837527766738), while config 05 achieved 17.181233138344652. Config 05 remains frozen by approval; test results were not used to change it. The local tuning table and local accepted evaluation remain authoritative for the local experiment and were not overwritten by Colab results.
+
 The complete 24-configuration tuning table is preserved in [`reports/tuning_results.csv`](./tuning_results.csv), and the executed experiment with tables, plots, leakage assertions and final diagnostics is preserved in [`notebooks/ml_experiments.ipynb`](../notebooks/ml_experiments.ipynb). The notebook's tuning timing includes fitting plus train and validation prediction calls.
 
 The tuning timing should not be interpreted as estimator fitting time alone.
+
+The reproducibility discrepancy and its warning-based handling are documented in [`break_log.md`](./break_log.md) and [`colab_execution_evidence.md`](./colab_execution_evidence.md).
 
 The inference API validates calendar-aware arrival dates, malformed categorical values, finite numeric values and integer-valued counts. It warns, without rejecting, when valid numeric inputs fall outside the frozen training ranges. The ranges are recorded in the tracked model metadata.
 

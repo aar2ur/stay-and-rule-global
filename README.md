@@ -101,6 +101,16 @@ The model artifact is not committed or pushed. Teammates should obtain it by run
 
 The complete tuning table and executed experiment are preserved in [`reports/tuning_results.csv`](./reports/tuning_results.csv) and [`notebooks/ml_experiments.ipynb`](./notebooks/ml_experiments.ipynb) for the university submission.
 
+### Google Colab reproducibility status
+
+The Colab-compatible notebook is [`notebooks/ml_experiments_colab.ipynb`](./notebooks/ml_experiments_colab.ipynb). Its setup installs the pinned packages from `requirements-lock.txt`, skips `jupyter` and `ipykernel` because Colab already provides the notebook runtime, installs `bottleneck>=1.5.0`, and requires a runtime restart before executing the notebook from the beginning.
+
+The verified Colab run used Python 3.13.18 on Linux CPU, passed the raw-data SHA-256 check, completed all 24 tuning configurations and passed leakage and World Bank ICP verification checks. Colab produced 73,116 validation-training records, 9,462 validation-eligible records, 87,013 final-training records and 17,735 untouched test records.
+
+Colab selected XGBoost config 07 by validation MAE (17.035837527766738), while the approved frozen model remains config 05. Config 05 achieved validation MAE 17.181233138344652 in Colab and was preserved for final test evaluation. Therefore, exact tuning-selection reproducibility across local Python 3.12 and Colab Python 3.13 is not claimed. The frozen model's quality-level reproduction was successful: Colab test MAE was 32.7555, RMSE 42.7666, R² 0.4363, with 8.5119% MAE improvement over the Colab Linear Regression baseline.
+
+The local accepted evaluation remains unchanged: MAE 32.8302, RMSE 42.8336 and R² 0.4345. Colab results are recorded separately and do not overwrite the local reports. See [`reports/colab_execution_evidence.md`](./reports/colab_execution_evidence.md) and [`reports/break_log.md`](./reports/break_log.md).
+
 The raw training file can be reproduced from the verified [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv):
 
 ```powershell
