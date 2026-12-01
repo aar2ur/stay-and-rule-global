@@ -1,0 +1,241 @@
+[data-testid="stAppViewContainer"] {
+  background: #f7f8fa;
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stAppDeployButton"] {
+  display: none;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 812px;
+  padding-top: clamp(3.5rem, 7vw, 5rem);
+  padding-bottom: 3rem;
+}
+
+.stay-rule {
+  --accent: #2454d9;
+  --accent-foreground: #fff;
+  --muted: #4d5768;
+  --ink: #172037;
+  --outline: #dce1ea;
+  --focus: #2454d9;
+  color-scheme: light;
+  color: var(--ink);
+  font: 400 0.9375rem/1.5 "Inter Variable", Inter, system-ui, sans-serif;
+}
+
+.stay-rule [hidden] {
+  display: none !important;
+}
+
+.stay-rule :where(h1, h2, p, dl, dd) {
+  margin: 0;
+}
+
+.stay-rule :where(button, input, textarea, select) {
+  font-family: inherit;
+}
+
+.stay-rule svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+.app-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-heading h1 {
+  padding: 0;
+  color: var(--ink);
+  font: 650 clamp(1.5rem, 4.5vw, 2rem)/1.15 "Inter Variable", Inter, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.app-mark {
+  display: grid;
+  width: 2.625rem;
+  height: 2.625rem;
+  place-items: center;
+  flex: none;
+  border-radius: 0.75rem;
+  color: #2454d9;
+  background: #e6edff;
+}
+
+.view-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+.view-tabs .button {
+  justify-content: flex-start;
+  padding-inline: 0.75rem;
+  color: var(--muted);
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 560;
+  box-shadow: none;
+}
+
+.view-tabs .button[aria-selected="true"] {
+  background: #e6edff;
+  color: #1542bd;
+}
+
+.stay-rule .card {
+  padding: clamp(1rem, 3.5vw, 1.5rem);
+  gap: 1.125rem;
+  border: 1px solid var(--outline);
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.stay-rule .fields {
+  display: grid;
+  gap: 1rem 0.875rem;
+}
+
+.fields-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fields-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stay-rule .field {
+  display: grid;
+  gap: 0.375rem;
+  align-content: end;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.stay-rule .input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  background: #f9fafc;
+  box-shadow: none;
+  border: 1px solid var(--outline);
+  border-radius: 0.625rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.stay-rule select.input {
+  appearance: auto;
+}
+
+.stay-rule textarea.input {
+  resize: vertical;
+}
+
+.stay-rule :is(.input, .button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.stay-rule .button--primary {
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+  gap: 0.625rem;
+}
+
+.form-footer {
+  display: flex;
+}
+
+.results > :first-child:not([hidden]),
+.results > .result-card:not([hidden]) {
+  margin-top: 1rem;
+}
+
+.result-card h2 {
+  padding: 0;
+  color: var(--ink);
+  font: 620 1.25rem/1.25 "Inter Variable", Inter, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.metrics dt,
+.result-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.metrics dd {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+  font-weight: 630;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.result-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.result-note svg {
+  margin-top: 0.125rem;
+}
+
+.message {
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.625rem;
+  background: #eaf0ff;
+  color: #183d93;
+  font-size: 0.875rem;
+}
+
+.message[data-level="error"] {
+  background: #fceced;
+  color: #931c30;
+}
+
+.message[data-level="warning"] {
+  background: #fff3dc;
+  color: #774909;
+}
+
+@media (max-width: 600px) {
+  .fields-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .fields-2,
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-footer .button {
+    width: 100%;
+  }
+}

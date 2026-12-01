@@ -16,9 +16,9 @@ The initial MVP covers Portugal, Kyrgyzstan, Turkey, France and Thailand.
 | --- | --- | --- |
 | ML | Hotel Booking Demand with Linear Regression, Random Forest and XGBoost comparison | Frozen XGBoost pipeline exported and inference-tested |
 | Country adaptation | Post-processing economic adjustment in `ml/price_adjustment.py` | Implemented with verified ICP values; independent international validation deferred |
-| NLP | TripAdvisor Hotel Reviews sentiment classification | Candidate selected |
+| NLP | TripAdvisor Hotel Reviews sentiment classification with TF-IDF and Logistic Regression | Trained and evaluated on the Zenodo release |
 | RAG | Official country documents and local Qwen3 4B through LM Studio | Integration pending |
-| UI | Streamlit | Planned |
+| UI | Streamlit | Price estimation and review sentiment screens |
 
 ## Verified preliminary economic dataset
 
@@ -44,11 +44,13 @@ Dataset cards with sources, licenses, schemas, targets, limitations and bias not
 - [`tripadvisor_hotel_reviews.md`](./reports/dataset_cards/tripadvisor_hotel_reviews.md)
 - [`world_bank_icp_2021.md`](./reports/dataset_cards/world_bank_icp_2021.md)
 
-The verified public download page for the ML candidate is the [Hotel Booking Demand article and repository reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) and the reproducible [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv). The NLP candidate is available from the [Kaggle TripAdvisor Hotel Reviews page](https://www.kaggle.com/datasets/andrewmvd/trip-advisor-hotel-reviews). The Kaggle page's redistribution license was not independently confirmed, so the NLP card marks it as unverified.
+The verified public download page for the ML candidate is the [Hotel Booking Demand article and repository reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) and the reproducible [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv).
+
+The sentiment classifier uses the Zenodo `v1` release under CC BY-NC 4.0. The training report records the input checksum, preprocessing and test results. [Zenodo release](https://zenodo.org/records/1219899) · [NLP training report](./reports/nlp_dataset_card.md)
 
 ## Initial dependencies
 
-The initial environment is configured in `.venv` with pandas, NumPy, scikit-learn, XGBoost, matplotlib, seaborn, joblib, Jupyter, ipykernel and pytest from `requirements.txt`. Heavy RAG dependencies have intentionally not been installed. Streamlit, requests, the OpenAI-compatible LM Studio client and retrieval libraries will be added only when their development stage is approved.
+The local Python environment uses the ML and notebook versions from `requirements-lock.txt`. `requirements.txt` also pins Streamlit for the application.
 
 ## Team
 
@@ -64,6 +66,30 @@ Historical Portuguese hotel data cannot establish accurate current prices in oth
 ## Getting started
 
 The historical ML experiment, availability-aware preprocessing, controlled tuning, frozen test evaluation and reproducible pipeline export are complete. Independent international price validation is deferred as documented above. See [`AGENTS.md`](./AGENTS.md) for the workflow. Python 3.12.10 is the selected development version.
+
+### Run the price and review screens
+
+Run the commands from the repository root in PowerShell. Create `.venv` with Python 3.12 if you do not already have it. Install both requirements files together to keep the tested ML versions.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt -r requirements.txt
+```
+
+For the **price screen**, place Arthur's frozen artifact at `models/stay_rule_global_xgboost.joblib`. You can also reproduce it by following the export instructions below.
+
+For the **review screen**, download `b.csv` from Zenodo record 1219899 and place it at `data/raw/b.csv`. The training command checks the CSV checksum, prints the test metrics and saves `models/stay_rule_sentiment.joblib`. [Zenodo release](https://zenodo.org/records/1219899) · [Review data and metrics](./reports/nlp_dataset_card.md)
+
+```powershell
+.\.venv\Scripts\python.exe -m nlp.train_sentiment
+```
+
+With both model files in place, run the test suite and start Streamlit. The terminal prints the link to the local app.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
 
 ## Reproduce and use the exported model
 
