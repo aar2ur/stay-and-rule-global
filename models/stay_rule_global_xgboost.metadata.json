@@ -1,0 +1,103 @@
+{
+  "artifact": "stay_rule_global_xgboost.joblib",
+  "model": "XGBoostRegressor",
+  "selected_config_id": 5,
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "objective": "reg:squarederror",
+    "eval_metric": "rmse",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "required_input_features": [
+    "hotel",
+    "lead_time",
+    "arrival_date_month",
+    "arrival_date_day_of_month",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "adults",
+    "children",
+    "babies",
+    "meal"
+  ],
+  "training_numeric_ranges": {
+    "lead_time": {"min": 0.0, "max": 709.0},
+    "arrival_date_day_of_month": {"min": 1.0, "max": 31.0},
+    "stays_in_weekend_nights": {"min": 0.0, "max": 19.0},
+    "stays_in_week_nights": {"min": 0.0, "max": 50.0},
+    "adults": {"min": 0.0, "max": 4.0},
+    "children": {"min": 0.0, "max": 10.0},
+    "babies": {"min": 0.0, "max": 10.0}
+  },
+  "training_categorical_values": {
+    "hotel": ["City Hotel", "Resort Hotel"],
+    "arrival_date_month": ["April", "August", "December", "February", "January", "July", "June", "March", "May", "November", "October", "September"],
+    "meal": ["BB", "FB", "HB", "SC", "Undefined"]
+  },
+  "target": "adr",
+  "dataset": "Hotel Booking Demand",
+  "training_period": {
+    "arrival_start": "2015-07-01",
+    "arrival_end": "2017-08-31"
+  },
+  "split_summary": {
+    "raw_rows": 119390,
+    "clean_rows": 117398,
+    "final_training_rows": 87013,
+    "test_rows": 17735,
+    "train_cutoff": "2016-11-06",
+    "validation_cutoff": "2017-02-02",
+    "test_start_date": "2017-02-03",
+    "arrival_period_start": "2015-07-01",
+    "arrival_period_end": "2017-08-31",
+    "excluded_from_final_training": 12650
+  },
+  "final_test_metrics": {
+    "mae": 32.83017536256465,
+    "rmse": 42.833635898511616,
+    "r2": 0.4344975652876627
+  },
+  "approved_metrics": {
+    "mae": 32.8302,
+    "rmse": 42.8336,
+    "r2": 0.4345
+  },
+  "metric_differences": {
+    "mae": 2.4637435345198355e-05,
+    "rmse": 3.589851161933666e-05,
+    "r2": 2.4347123372958634e-06
+  },
+  "metric_tolerance": 0.001,
+  "random_state": 42,
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "joblib": "1.6.0",
+    "jupyter": "1.1.1",
+    "ipykernel": "7.4.0",
+    "pytest": "9.2.0"
+  },
+  "serialization_prediction_consistent": true,
+  "tuning": "No tuning or model selection was performed during reproduction.",
+  "limitations": [
+    "Training data covers two Portuguese hotels only.",
+    "Availability-aware filtering can introduce selection bias.",
+    "Historical temporal distribution shift limits current-price claims.",
+    "Expensive bookings can be underpredicted.",
+    "ICP country adjustment is separate and is not hotel-specific validation.",
+    "Independent international price validation is deferred."
+  ],
+  "exported_at_utc": "2026-12-01T13:38:33.760592+00:00"
+}

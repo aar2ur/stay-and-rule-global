@@ -14,15 +14,17 @@ The initial MVP covers Portugal, Kyrgyzstan, Turkey, France and Thailand.
 
 | Module | Approach | Status |
 | --- | --- | --- |
-| ML | Hotel Booking Demand or a suitable international replacement | Dataset feasibility pending |
-| Country adaptation | Post-processing economic adjustment in `ml/price_adjustment.py` | Preliminary formula selected; source and validation pending |
+| ML | Hotel Booking Demand with Linear Regression, Random Forest and XGBoost comparison | Frozen XGBoost pipeline exported and inference-tested |
+| Country adaptation | Post-processing economic adjustment in `ml/price_adjustment.py` | Implemented with verified ICP values; independent international validation deferred |
 | NLP | TripAdvisor Hotel Reviews sentiment classification | Candidate selected |
 | RAG | Official country documents and local Qwen3 4B through LM Studio | Integration pending |
 | UI | Streamlit | Planned |
 
-## Preliminary economic dataset
+## Verified preliminary economic dataset
 
-`data/country_price_index.csv` is intended to contain World Bank ICP 2021 Restaurant and Hotels Price Level Index values. Portugal is the reference country.
+`data/country_price_index.csv` contains the World Bank ICP 2021 `Price level index (World = 100)` for classification `1111000: RESTAURANTS AND HOTELS`, reference year 2021. The five values were checked against an official DataBank CSV export on 2026-12-01. The local file stores values rounded to two decimal places; all five rounded values match the official export.
+
+Official source: [World Bank ICP 2021 DataBank](https://databank.worldbank.org/source/icp-2021/). The World Bank Data Catalog marks the dataset as public and licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The official export identifies the classification as covering catering and accommodation services. World Bank describes ICP results as estimates and not national official statistics; they must not be presented as live hotel quotes.
 
 The planned historical estimate is:
 
@@ -30,11 +32,23 @@ The planned historical estimate is:
 adjusted_adr = predicted_adr * (country_price_index / portugal_price_index)
 ```
 
-This is a post-processing economic adjustment, not a separately trained ML model. The source values, license and exact indicator metadata still require final verification. Estimates for countries outside the training distribution must be independently validated and presented as approximate historical estimates, not live booking prices.
+This is a post-processing economic adjustment, not a separately trained ML model. It is a historical heuristic. Estimates for countries outside the training distribution must be presented as approximate historical estimates, not live booking prices.
 
-## Planned dependencies
+Independent international price validation is deferred, not successfully completed. The feasibility study found insufficient comparability, incomplete booking and tax metadata, a temporal mismatch between the historical model and contemporary advertised rates, and unverified redistribution licensing for the candidate sources. No international validation CSV or international accuracy metrics are claimed. See the [feasibility report](./reports/independent_price_validation_feasibility.md).
 
-The initial dependency plan includes Streamlit, pandas, NumPy, scikit-learn, XGBoost, joblib, requests, the OpenAI-compatible client for LM Studio, Jupyter tooling, RAG document and retrieval libraries, pytest and Ruff. Exact versions will be pinned after environment setup and dataset feasibility research. Dependencies have not been installed yet.
+## Dataset documentation
+
+Dataset cards with sources, licenses, schemas, targets, limitations and bias notes are stored in [`reports/dataset_cards/`](./reports/dataset_cards/):
+
+- [`hotel_booking_demand.md`](./reports/dataset_cards/hotel_booking_demand.md)
+- [`tripadvisor_hotel_reviews.md`](./reports/dataset_cards/tripadvisor_hotel_reviews.md)
+- [`world_bank_icp_2021.md`](./reports/dataset_cards/world_bank_icp_2021.md)
+
+The verified public download page for the ML candidate is the [Hotel Booking Demand article and repository reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) and the reproducible [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv). The NLP candidate is available from the [Kaggle TripAdvisor Hotel Reviews page](https://www.kaggle.com/datasets/andrewmvd/trip-advisor-hotel-reviews). The Kaggle page's redistribution license was not independently confirmed, so the NLP card marks it as unverified.
+
+## Initial dependencies
+
+The initial environment is configured in `.venv` with pandas, NumPy, scikit-learn, XGBoost, matplotlib, seaborn, joblib, Jupyter, ipykernel and pytest from `requirements.txt`. Heavy RAG dependencies have intentionally not been installed. Streamlit, requests, the OpenAI-compatible LM Studio client and retrieval libraries will be added only when their development stage is approved.
 
 ## Team
 
@@ -49,4 +63,53 @@ Historical Portuguese hotel data cannot establish accurate current prices in oth
 
 ## Getting started
 
-Development is at the preparation stage. See `AGENTS.md` for the workflow. Python 3.12.10 is the selected development version. Installation and run commands will be documented after environment setup.
+The historical ML experiment, availability-aware preprocessing, controlled tuning, frozen test evaluation and reproducible pipeline export are complete. Independent international price validation is deferred as documented above. See [`AGENTS.md`](./AGENTS.md) for the workflow. Python 3.12.10 is the selected development version.
+
+## Reproduce and use the exported model
+
+The exported artifact is stored locally at `models/stay_rule_global_xgboost.joblib` and is intentionally excluded from Git because model binaries can be large and environment-specific. The corresponding metadata is stored in `models/stay_rule_global_xgboost.metadata.json`; both files can be recreated by a teammate with:
+
+```powershell
+.venv\Scripts\python.exe -m ml.export_model
+```
+
+The command reads the unchanged `data/raw/hotel_bookings.csv`, reproduces the approved cleaning, chronological split, label-availability filtering and frozen XGBoost configuration, verifies the recorded test metrics, and then writes the artifact. It does not tune or select a new model.
+
+Inference uses the reusable API in [`ml/predict.py`](./ml/predict.py). It returns the Portuguese model ADR, the ICP adjustment factor and the adjusted ADR as separate values:
+
+```python
+from ml.predict import predict_adr
+
+result = predict_adr(
+    {
+        "hotel": "City Hotel",
+        "lead_time": 30,
+        "arrival_date_month": "July",
+        "arrival_date_day_of_month": 15,
+        "stays_in_weekend_nights": 0,
+        "stays_in_week_nights": 1,
+        "adults": 2,
+        "children": 0,
+        "babies": 0,
+        "meal": "BB",
+    },
+    "Thailand",
+)
+```
+
+The model artifact is not committed or pushed. Teammates should obtain it by running the reproducible export command in the same environment, or through a separately approved artifact-sharing mechanism that preserves the metadata and license constraints.
+
+The complete tuning table and executed experiment are preserved in [`reports/tuning_results.csv`](./reports/tuning_results.csv) and [`notebooks/ml_experiments.ipynb`](./notebooks/ml_experiments.ipynb) for the university submission.
+
+The raw training file can be reproduced from the verified [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv):
+
+```powershell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv" -OutFile "data/raw/hotel_bookings.csv"
+Get-FileHash data/raw/hotel_bookings.csv -Algorithm SHA256
+```
+
+The expected SHA-256 is recorded in [`reports/checksums.sha256`](./reports/checksums.sha256). Do not commit the raw CSV; verify the checksum before reproducing the model.
+
+### `predict_adr` handover
+
+The Streamlit integration should import `predict_adr` from [`ml/predict.py`](./ml/predict.py). Pass one mapping containing exactly the ten pre-booking features listed in the model card and a supported country name. The function validates categorical values, calendar dates, finite numeric values and integer-valued counts. It may emit `OutOfDistributionWarning` for valid values outside the observed frozen training ranges; these warnings are informative and do not block inference. The returned dictionary contains `predicted_portugal_adr`, `country`, `adjustment_factor` and `adjusted_adr`.

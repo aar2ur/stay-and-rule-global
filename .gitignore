@@ -24,6 +24,7 @@ ENV/
 # Generated models, datasets, and experiment outputs
 models/*
 !models/.gitkeep
+!models/*.metadata.json
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
