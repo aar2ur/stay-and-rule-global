@@ -13,3 +13,6 @@ ipykernel
 
 # Testing
 pytest
+
+# Application
+streamlit==1.67.0

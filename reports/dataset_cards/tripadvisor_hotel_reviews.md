@@ -1,27 +1,40 @@
-# Dataset Card: TripAdvisor Hotel Reviews
+# TripAdvisor Hotel Reviews — карточка NLP-датасета
 
-## Summary
+Проверено 1 декабря 2026 года. Для учебного классификатора загружена версия Zenodo `v1`. Локальный файл `data/raw/b.csv` занимает 15 088 666 байт. Его MD5 `606224df7499ae3f6071ccf30bbf0f3a` совпадает со значением в записи Zenodo. Папка `data/raw/` исключена из Git для исходных данных. [Запись Zenodo](https://zenodo.org/records/1219899)
 
-This dataset contains 20,491 hotel reviews collected from TripAdvisor, with review text and a 1–5 rating. The BERD record identifies the authors as Md. H. Alam, Woo-Jong Ryu and SangKeun Lee and reports a 2020 version 2 record.
+## Источник и лицензия
 
-## Source and download
+- Данные собраны из отзывов о гостиницах на TripAdvisor. Публикация `andrewmvd` на Kaggle и запись Barkha Bansal на Zenodo связаны с работой Alam, Ryu и Lee 2016 года. [Kaggle](https://www.kaggle.com/datasets/andrewmvd/trip-advisor-hotel-reviews) · [Каталог BERD](https://berd-platform.de/records/cfnms-dv956) · [Статья Alam, Ryu и Lee](https://doi.org/10.1016/j.ins.2016.01.013)
+- Для файла Zenodo указана лицензия **CC BY-NC 4.0**, предусматривающая некоммерческое использование с указанием авторства. Та же лицензия указана для версии Argilla. Лицензию непосредственно на странице Kaggle подтвердить не удалось. [Zenodo](https://zenodo.org/records/1219899) · [Карточка Argilla](https://huggingface.co/datasets/argilla/tripadvisor-hotel-reviews/blob/main/README.md) · [Условия CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-- Dataset page: [Kaggle TripAdvisor Hotel Reviews](https://www.kaggle.com/datasets/andrewmvd/trip-advisor-hotel-reviews).
-- Provenance record: [BERD metadata record](https://berd-platform.de/records/cfnms-dv956).
-- License: the primary Kaggle redistribution license was not independently visible in the official page during verification. Secondary dataset metadata mentions CC BY-NC 4.0, but that claim is not treated as verified. Obtain and retain the Kaggle metadata/license before redistribution or publication.
+## Поля и предлагаемая разметка
 
-## Features and target
+В файле Zenodo **20 491** запись и три колонки: `S.No.` (уникальный номер строки), `Review` (текст отзыва) и `Rating` (оценка от 1 до 5). При прогнозе модель получает только `Review`. Целевая метка `sentiment` выводится из `Rating`. Распределение оценок в скачанном файле совпало с опубликованными числами для Kaggle. [Carneiro и соавторы, раздел 2.3](https://gecad.isep.ipp.pt/grouplanner/assets/files/PAAMS2021.pdf#page=4)
 
-The documented fields are review text and a 1–5 rating. A sentiment target may be derived from the rating only after the label policy is approved; the original dataset is not a country-balanced hotel-review benchmark.
+| `Rating` | `sentiment` | Отзывов |
+| --- | --- | ---: |
+| 1–2 | `negative` | 3 214 |
+| 3 | `neutral` | 2 184 |
+| 4–5 | `positive` | 15 093 |
 
-## Limitations and potential bias
+## Первичная проверка файла
 
-- The reviews are user-generated and may contain selection, language, platform and moderation bias.
-- The country and hotel coverage needed for the five MVP destinations is not established by the verified metadata.
-- Ratings are ordinal user judgments, not objective hotel quality measurements.
-- Duplicates, empty text, language variation, sarcasm and class imbalance must be checked during a future EDA stage.
-- A sentiment model trained here should not be presented as verified evidence about a destination or hotel.
+Проверки воспроизводятся в [ноутбуке первичного анализа](../../notebooks/nlp_reviews_eda.ipynb).
 
-## Intended use
+- Все записи содержат три поля. Пустых отзывов и оценок вне диапазона 1–5 не обнаружено.
+- Точные повторы текста и повторы после нормализации Unicode, регистра и пробелов не обнаружены. Проверка схожих по смыслу текстов в этот этап не входила.
+- Строгое чтение UTF-8 и Windows-1252 прерывается. Latin-1 читает все байты, но исходная кодировка остаётся неизвестной. Режим UTF-8 с `surrogateescape` выявил 923 отзыва с проблемными байтами. Для обучения эти байты заменяются пробелами, а распознанный текст сохраняется.
 
-Educational sentiment-classification experiments with an explicit license decision, fixed splits and tests for empty, uncertain and multilingual inputs. Do not use for high-stakes decisions or unverified factual claims.
+## Ограничения и назначение
+
+Звёзды — косвенная разметка тональности: 1–2 → negative, 3 → neutral, 4–5 → positive. Положительный класс преобладает; возможны платформенный и языковой сдвиг, сарказм и ошибки разметки. Пользовательский отзыв не является проверенным фактом об отеле.
+
+В CSV нет страны, идентификатора отеля и даты отзыва. Случайное разбиение не доказывает переносимость на другие отели, страны или периоды.
+
+Текущая эвристика отклоняет кириллицу, но не определяет английский язык. Французский, португальский, турецкий, китайский и тайский тексты могут пройти проверку и получить ответ либо uncertain. Смешанный английский и кириллица отклоняется. Детектора тематики нет: посторонний текст со знакомыми словами может получить уверенный класс. Уверенность не калибрована как вероятность правильного ответа.
+
+Поиск контактов отметил 0 совпадений e-mail, 12 — телефонного шаблона, 25 — веб-адресов, 39 — длинных последовательностей цифр. Это совпадения шаблонов, а не подтверждённые персональные данные. Очистка не гарантирует удаления имён и адресов. Исходные отзывы и бинарные модели остаются вне Git.
+
+Назначение — некоммерческий учебный эксперимент с указанием источника. Лицензия Zenodo подтверждена для этого выпуска; это не подтверждает лицензию отдельной публикации Kaggle.
+
+Результаты обучения вынесены в [отчёт эксперимента](../nlp_experiment.md) и [JSON](../nlp_experiment.json). Нейтральный класс остаётся слабым и требует отдельного рассмотрения.

@@ -1,0 +1,105 @@
+{
+  "preparation": {
+    "raw_rows": 20491,
+    "rows_with_invalid_bytes": 923,
+    "possible_contact_matches_by_pattern": {
+      "email": 0,
+      "phone": 12,
+      "web_address": 25,
+      "long_number": 39
+    },
+    "empty_after_cleaning": 0,
+    "duplicates_removed": 0,
+    "unique_texts_with_conflicting_labels": 0,
+    "retained_rows": 20491,
+    "retained_label_counts": {
+      "positive": 15093,
+      "negative": 3214,
+      "neutral": 2184
+    }
+  },
+  "random_seed": 42,
+  "split_counts": {
+    "train": 13113,
+    "validation": 3279,
+    "test": 4099
+  },
+  "baseline_test": {
+    "negative": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 643.0
+    },
+    "neutral": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 437.0
+    },
+    "positive": {
+      "precision": 0.7365211027079775,
+      "recall": 1.0,
+      "f1-score": 0.8482719865130655,
+      "support": 3019.0
+    },
+    "accuracy": 0.7365211027079775,
+    "macro avg": {
+      "precision": 0.24550703423599252,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.2827573288376885,
+      "support": 4099.0
+    },
+    "weighted avg": {
+      "precision": 0.5424633347341753,
+      "recall": 0.7365211027079775,
+      "f1-score": 0.6247702189028896,
+      "support": 4099.0
+    }
+  },
+  "classifier_test": {
+    "negative": {
+      "precision": 0.7611510791366907,
+      "recall": 0.8227060653188181,
+      "f1-score": 0.7907324364723468,
+      "support": 643.0
+    },
+    "neutral": {
+      "precision": 0.39558232931726905,
+      "recall": 0.45080091533180777,
+      "f1-score": 0.4213903743315508,
+      "support": 437.0
+    },
+    "positive": {
+      "precision": 0.9397797660013765,
+      "recall": 0.9046041735674064,
+      "f1-score": 0.9218565400843882,
+      "support": 3019.0
+    },
+    "accuracy": 0.8433764332764089,
+    "macro avg": {
+      "precision": 0.6988377248184454,
+      "recall": 0.7260370514060108,
+      "f1-score": 0.7113264502960953,
+      "support": 4099.0
+    },
+    "weighted avg": {
+      "precision": 0.8537410918162222,
+      "recall": 0.8433764332764089,
+      "f1-score": 0.8479320431201207,
+      "support": 4099.0
+    }
+  },
+  "decision_threshold": 0.5,
+  "threshold_validation": {
+    "coverage": 0.8566636169563892,
+    "accepted_count": 2809,
+    "accuracy_on_accepted": 0.9060163759344962
+  },
+  "threshold_test": {
+    "coverage": 0.8611856550378141,
+    "accepted_count": 3530,
+    "accuracy_on_accepted": 0.896600566572238
+  },
+  "artifact": "stay_rule_sentiment.joblib"
+}

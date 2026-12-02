@@ -1,0 +1,212 @@
+{
+  "inspected_at_utc": "2026-12-02T13:31:26.658353+00:00",
+  "method": "Read-only notebook/ZIP inspection, CRC/SHA-256 and report arithmetic; no training or pickle loading",
+  "inputs": {
+    "clean_notebook": {
+      "sha256": "a43017453b0ee61ab269809074f11bc48dd46f39f371ecd4092981d1a15667c9",
+      "bytes": 39520
+    },
+    "executed_notebook": {
+      "sha256": "0ef6dd5f565a012c8c0940fdc5632dea0ebfd3e1660ecf09b93d22a47dd1e94f",
+      "bytes": 146465
+    },
+    "results_zip": {
+      "sha256": "93ad22c5a44062bcf1a5e585ac110a56865b0219457785e5b1e1860307f8b304",
+      "bytes": 3019355
+    }
+  },
+  "cells": 36,
+  "executed_code_cells": 18,
+  "execution_errors": 0,
+  "execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19
+  ],
+  "source_differences": [
+    {
+      "cell_index_zero_based": 34,
+      "change": "download_results False -> True; export UI only"
+    }
+  ],
+  "training_sources_match_local": true,
+  "original_source_zip_verified": true,
+  "member_manifest": {
+    "results/artifact.sha256": {
+      "bytes": 100,
+      "sha256": "ae212f5908af22b8483c5f2702b131792d8857b6b9584572e3689a18cb4c682b"
+    },
+    "results/class_distribution.png": {
+      "bytes": 21362,
+      "sha256": "dbba65b47a1b6484533b99caf181529bc165cfd829b83e555f53632128b4ffa4"
+    },
+    "results/confusion_matrix.png": {
+      "bytes": 25983,
+      "sha256": "122736c83aa2af3c916c7e7a1a3fbcf0127e4e1e2f6044a01c40766e7ef63895"
+    },
+    "results/environment.json": {
+      "bytes": 727,
+      "sha256": "4955039ceba6f3ab3ec499ff6e98d5f9843bccf8f9c0989d57f80188f5dfa67a"
+    },
+    "results/nlp_runtime_report.json": {
+      "bytes": 15082,
+      "sha256": "e35e543e17bfc7cc21de6ae2cc82b17635aa0d4a74504c2e27a62cc0efd95ce6"
+    },
+    "results/requirements-runtime.txt": {
+      "bytes": 291,
+      "sha256": "c4b8c4d1fcce502157acf5a3cfb755a6bf1a8ba553dc79e783bd162a23c94ced"
+    },
+    "results/training.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/training.stdout.txt": {
+      "bytes": 2574,
+      "sha256": "60294de240f2193269e0d22ce371622acc7a47ccc623b9b8732c9070d2bc0232"
+    },
+    "results/zenodo_record.json": {
+      "bytes": 4266,
+      "sha256": "6892d03b6a998cd69167467748bcf85048b7083bc092a5b3cedf667df80396f8"
+    },
+    "models/stay_rule_sentiment.joblib": {
+      "bytes": 4424246,
+      "sha256": "ad8402d7dd4de623754830f4ac4e33a684445acbcc22939b52329816806084fa"
+    },
+    "nlp/sentiment.py": {
+      "bytes": 5322,
+      "sha256": "07e0f675e7e9579a5d6787d6362c08b9379f3b4c003e5d46827c5556c5023b8b"
+    },
+    "nlp/train_sentiment.py": {
+      "bytes": 7064,
+      "sha256": "e7f20b94b9d0b8852c5f23a70d14967f5752f9fcb3f78cb840a0e9443f22b143"
+    },
+    "requirements-nlp-colab.txt": {
+      "bytes": 260,
+      "sha256": "6482795df84d559a23183c55d0926b8561a7235a22622cdf78e670e672c939af"
+    },
+    "reports/dataset_cards/tripadvisor_hotel_reviews.md": {
+      "bytes": 6290,
+      "sha256": "af5c7f02945bbbff5e17c1fdefc821b04ab969a37c152a45b119b965a59ec70f"
+    }
+  },
+  "dataset": {
+    "bytes": 15088666,
+    "md5": "606224df7499ae3f6071ccf30bbf0f3a",
+    "sha256": "4c98b2c226323f2971ccc5e10f466dca2f8997879995efc23c1c6f1912f14976",
+    "source": "https://zenodo.org/records/1219899",
+    "license": "CC-BY-NC-4.0",
+    "api_metadata_checked_this_run": true,
+    "acquisition": "zenodo_download"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "core_packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0",
+      "matplotlib": "3.11.2"
+    },
+    "all_packages": {
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "narwhals": "2.30.0",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "timing_seconds": {
+    "setup": 36.62403310099998,
+    "dataset_acquisition": 22.19024488399998,
+    "training_evaluation_export": 22.23386449200001,
+    "artifact_reevaluation_and_plot": 11.22047676599999
+  },
+  "comparison_to_local": {
+    "baseline_macro_f1": {
+      "local": 0.2827573288376885,
+      "this_run": 0.2827573288376885,
+      "delta": 0.0
+    },
+    "macro_f1": {
+      "local": 0.7113264502960953,
+      "this_run": 0.7113264502960953,
+      "delta": 0.0
+    },
+    "accuracy": {
+      "local": 0.8433764332764089,
+      "this_run": 0.8433764332764089,
+      "delta": 0.0
+    },
+    "threshold": {
+      "local": 0.5,
+      "this_run": 0.5,
+      "delta": 0.0
+    },
+    "coverage": {
+      "local": 0.8611856550378141,
+      "this_run": 0.8611856550378141,
+      "delta": 0.0
+    },
+    "selective_accuracy": {
+      "local": 0.896600566572238,
+      "this_run": 0.896600566572238,
+      "delta": 0.0
+    }
+  },
+  "exact_metric_reproducibility": true,
+  "binary_reproducibility": {
+    "identical_to_original_local": false,
+    "colab_sha256": "ad8402d7dd4de623754830f4ac4e33a684445acbcc22939b52329816806084fa",
+    "local_sha256": "04689a8b4ba30f40a6c0239eba0ba71d543878efce93c20bd66b697356fda586",
+    "colab_bytes": 4424246,
+    "model_deserialized_during_audit": false
+  },
+  "privacy_review": {
+    "pattern_findings": {
+      "private_key": [],
+      "github_token": [],
+      "openai_key": [],
+      "aws_key": [],
+      "bearer_secret": [],
+      "email": [],
+      "windows_user_path": [],
+      "drive_path": [],
+      "credential_assignment": []
+    },
+    "manual_review": "Outputs contain aggregate metrics, plots, fixed synthetic examples, public dataset attribution and transient Colab widget UUIDs; no account identifiers or raw reviews observed.",
+    "limitations": "Pattern scanning and manual inspection are not a proof that all possible sensitive information is absent; binary model not inspected by deserialization."
+  },
+  "protected_local_artifacts": {
+    "stay_rule_sentiment.joblib": "04689a8b4ba30f40a6c0239eba0ba71d543878efce93c20bd66b697356fda586",
+    "stay_rule_global_xgboost.joblib": "896a7b0c20f3c6c9ac7886b072c9062af09949f38d5283944432502d2f26f23f"
+  }
+}
