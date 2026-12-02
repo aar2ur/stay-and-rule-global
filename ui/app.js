@@ -12,6 +12,11 @@ export default function ({ parentElement, data, setTriggerValue }) {
   const panels = [...ui.querySelectorAll("[data-panel]")];
   const forms = [...ui.querySelectorAll("[data-form]")];
   const controller = new AbortController();
+  const timers = new Set();
+  const currentResponse = (kind) => {
+    const latest = forms.find((form) => form.dataset.form === kind)?.dataset.latestRequest;
+    return !latest || data?.[kind]?.request_id === latest ? data?.[kind] : undefined;
+  };
 
   const result = (name) => ui.querySelector('[data-result="' + name + '"]');
   const setText = (name, value) => {
@@ -51,7 +56,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
     }, { signal: controller.signal });
   }
 
-  const price = data?.price;
+  const price = currentResponse("price");
   result("price-card").hidden = !price || Boolean(price.error);
   showMessage("price-message", price?.error, "error");
   if (price && !price.error) {
@@ -63,7 +68,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
     result("extrapolation").hidden = !price.extrapolation;
   }
 
-  const review = data?.review;
+  const review = currentResponse("review");
   const reviewMessages = {
     empty: "Введите текст отзыва.",
     unsupported_language: "Текущая модель проверена на англоязычных отзывах. Введите отзыв на английском.",
@@ -80,20 +85,45 @@ export default function ({ parentElement, data, setTriggerValue }) {
   for (const form of forms) {
     const kind = form.dataset.form;
     const button = form.querySelector('button[type="submit"]');
-    if (form.dataset.pending === data?.[kind]?.request_id) {
+    const release = () => {
       delete form.dataset.pending;
       form.removeAttribute("aria-busy");
       button.disabled = false;
+    };
+    const watchRequest = (id) => {
+      const timer = setTimeout(() => {
+        if (form.dataset.pending !== id) return;
+        release();
+        showMessage(kind + "-message", "Ответ не получен. Повторите запрос.", "error");
+      }, 30000);
+      timers.add(timer);
+    };
+    if (form.dataset.pending === data?.[kind]?.request_id) {
+      release();
     }
-    form.addEventListener("submit", (event) => {
+    if (form.dataset.pending) watchRequest(form.dataset.pending);
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (form.dataset.pending) return;
       const id = crypto.getRandomValues(new Uint32Array(2)).join("-");
       form.dataset.pending = id;
+      form.dataset.latestRequest = id;
       form.setAttribute("aria-busy", "true");
       button.disabled = true;
-      setTriggerValue("submit", { id, kind, fields: Object.fromEntries(new FormData(form)) });
+      watchRequest(id);
+      try {
+        await setTriggerValue("submit", { id, kind, fields: Object.fromEntries(new FormData(form)) });
+      } catch {
+        if (form.dataset.pending === id) {
+          release();
+          showMessage(kind + "-message", "Не удалось отправить запрос. Повторите попытку.", "error");
+        }
+      }
     }, { signal: controller.signal });
   }
 
-  return () => controller.abort();
+  return () => {
+    controller.abort();
+    for (const timer of timers) clearTimeout(timer);
+  };
 }

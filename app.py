@@ -11,9 +11,12 @@ from string import Template
 
 import streamlit as st
 
-from ml.predict import ALLOWED_HOTELS, ALLOWED_MEALS, MONTH_MAX_DAYS, OutOfDistributionWarning, load_model, predict_adr
-from ml.price_adjustment import SUPPORTED_COUNTRIES
-from nlp.sentiment import load_sentiment_model, predict_sentiment
+from ml.predict import (
+    ALLOWED_HOTELS, ALLOWED_MEALS, MONTH_MAX_DAYS, OutOfDistributionWarning,
+    load_model, predict_adr, validate_model_input,
+)
+from ml.price_adjustment import SUPPORTED_COUNTRIES, validate_country
+from nlp.sentiment import load_sentiment_model, predict_sentiment, review_input_status
 
 UI_PATH = Path(__file__).resolve().parent / "ui"
 COMPONENT_KEY = "stay_rule_forms"
@@ -86,13 +89,18 @@ def price_result(fields):
             arrival_date_month=tuple(MONTH_MAX_DAYS)[arrival.month - 1],
             arrival_date_day_of_month=arrival.day,
         )
+        validate_model_input(booking)
+        validate_country(fields["country"])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return {"error": "Проверьте параметры бронирования.", "error_type": "input"}
+    try:
         with warnings.catch_warnings(record=True) as captured:
             warnings.simplefilter("always", OutOfDistributionWarning)
             result = predict_adr(booking, fields["country"], model=get_price_model())
     except FileNotFoundError:
-        return {"error": "Файл модели стоимости отсутствует. Проверьте раздел запуска в README."}
-    except (KeyError, TypeError, ValueError, OverflowError) as error:
-        return {"error": f"Проверьте параметры бронирования. {error}"}
+        return {"error": "Файл модели стоимости отсутствует. Проверьте раздел запуска в README.", "error_type": "model"}
+    except Exception:
+        return {"error": "Модель стоимости недоступна или несовместима. Проверьте доверенный артефакт и окружение.", "error_type": "model"}
 
     return {
         "country": COUNTRY_LABELS[result["country"]],
@@ -107,37 +115,50 @@ def price_result(fields):
 def review_result(fields):
     review = fields.get("review", "")
     if not isinstance(review, str):
-        return {"error": "Введите текст отзыва."}
+        return {"error": "Введите текст отзыва.", "error_type": "input"}
+    status = review_input_status(review)
+    if status:
+        return {"status": status, "label": None, "confidence": None, "error_type": "input"}
     try:
         result = predict_sentiment(review, model=get_sentiment_model())
     except FileNotFoundError:
-        return {"error": "Файл модели тональности отсутствует. Проверьте раздел запуска в README."}
+        return {"error": "Файл модели тональности отсутствует. Проверьте раздел запуска в README.", "error_type": "model"}
+    except Exception:
+        return {"error": "Модель тональности недоступна или несовместима. Проверьте доверенный артефакт и окружение.", "error_type": "model"}
     return {**result, "label": SENTIMENT_NAMES.get(result["label"])}
 
 
 def handle_submit():
     event = st.session_state[COMPONENT_KEY]["submit"]
     fields = event.get("fields") if isinstance(event, dict) else None
+    if not isinstance(event, dict) or event.get("kind") not in ("price", "review"):
+        return
+    kind = event["kind"]
     if not isinstance(fields, dict):
+        st.session_state.ui_results[kind] = {
+            "request_id": event.get("id"), "error": "Некорректные поля запроса.", "error_type": "input",
+        }
         return
 
-    kind = event.get("kind")
     if kind == "price":
         result = price_result(fields)
-    elif kind == "review":
-        result = review_result(fields)
     else:
-        return
+        result = review_result(fields)
     st.session_state.ui_results[kind] = {"request_id": event.get("id"), **result}
 
 
-st.set_page_config(page_title="Stay & Rule Global", layout="centered")
-st.session_state.setdefault("ui_results", {})
-workspace = st.components.v2.component(
-    "stay_rule_workspace",
-    html=read_markup(),
-    css=read_styles(),
-    js=(UI_PATH / "app.js").read_text(encoding="utf-8"),
-    isolate_styles=False,
-)
-workspace(key=COMPONENT_KEY, data=st.session_state.ui_results, on_submit_change=handle_submit)
+def main():
+    st.set_page_config(page_title="Stay & Rule Global", layout="centered")
+    st.session_state.setdefault("ui_results", {})
+    workspace = st.components.v2.component(
+        "stay_rule_workspace",
+        html=read_markup(),
+        css=read_styles(),
+        js=(UI_PATH / "app.js").read_text(encoding="utf-8"),
+        isolate_styles=False,
+    )
+    workspace(key=COMPONENT_KEY, data=st.session_state.ui_results, on_submit_change=handle_submit)
+
+
+if __name__ == "__main__":
+    main()

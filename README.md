@@ -46,7 +46,7 @@ Dataset cards with sources, licenses, schemas, targets, limitations and bias not
 
 The verified public download page for the ML candidate is the [Hotel Booking Demand article and repository reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) and the reproducible [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv).
 
-The sentiment classifier uses the Zenodo `v1` release under CC BY-NC 4.0. The training report records the input checksum, preprocessing and test results. [Zenodo release](https://zenodo.org/records/1219899) · [NLP training report](./reports/nlp_dataset_card.md)
+The sentiment classifier uses the Zenodo `v1` release under CC BY-NC 4.0. The training report records the input checksum, preprocessing and test results. [Zenodo release](https://zenodo.org/records/1219899) · [NLP training report](./reports/nlp_experiment.md)
 
 ## Initial dependencies
 
@@ -69,16 +69,16 @@ The historical ML experiment, availability-aware preprocessing, controlled tunin
 
 ### Run the price and review screens
 
-Run the commands from the repository root in PowerShell. Create `.venv` with Python 3.12 if you do not already have it. Install both requirements files together to keep the tested ML versions.
+Run the commands from the repository root in PowerShell. Create `.venv` with Python 3.12 if you do not already have it. Install the application snapshot to reproduce the verified Windows Python 3.12.10 environment. It includes transitive dependencies and notebook/test tools; it is not a cross-platform resolver lock. The frozen ML experiment still uses the unchanged requirements-lock.txt.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-app-lock.txt
 ```
 
 For the **price screen**, place Arthur's frozen artifact at `models/stay_rule_global_xgboost.joblib`. You can also reproduce it by following the export instructions below.
 
-For the **review screen**, download `b.csv` from Zenodo record 1219899 and place it at `data/raw/b.csv`. The training command checks the CSV checksum, prints the test metrics and saves `models/stay_rule_sentiment.joblib`. [Zenodo release](https://zenodo.org/records/1219899) · [Review data and metrics](./reports/nlp_dataset_card.md)
+For the **review screen**, download `b.csv` from Zenodo record 1219899 and place it at `data/raw/b.csv`. The training command checks the CSV checksum, prints the test metrics and saves `models/stay_rule_sentiment.joblib`. [Zenodo release](https://zenodo.org/records/1219899) · [Review data and metrics](./reports/nlp_experiment.md)
 
 ```powershell
 .\.venv\Scripts\python.exe -m nlp.train_sentiment
@@ -149,3 +149,28 @@ The expected SHA-256 is recorded in [`reports/checksums.sha256`](./reports/check
 ### `predict_adr` handover
 
 The Streamlit integration should import `predict_adr` from [`ml/predict.py`](./ml/predict.py). Pass one mapping containing exactly the ten pre-booking features listed in the model card and a supported country name. The function validates categorical values, calendar dates, finite numeric values and integer-valued counts. It may emit `OutOfDistributionWarning` for valid values outside the observed frozen training ranges; these warnings are informative and do not block inference. The returned dictionary contains `predicted_portugal_adr`, `country`, `adjustment_factor` and `adjusted_adr`.
+
+## NLP verification and artifact safety
+
+Dataset provenance, licensing and schema: [NLP Dataset Card](./reports/dataset_cards/tripadvisor_hotel_reviews.md). Independent results, fixed protocol, per-class selective performance, timings and checksums: [NLP experiment](./reports/nlp_experiment.md) and [JSON evidence](./reports/nlp_experiment.json). Re-evaluate a trusted existing artifact without fitting or retuning:
+
+```powershell
+.\.venv\Scripts\python.exe -m nlp.evaluate_sentiment
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Load joblib files only from trusted sources: deserialization can execute code. Before installation/loading, compare `Get-FileHash models/stay_rule_sentiment.joblib -Algorithm SHA256` against the independently trusted experiment report. Structural validation is not a security sandbox. Use the application snapshot for compatible versions; after replacing a repaired artifact, restart Streamlit to clear cached models. Raw CSVs and binary artifacts remain ignored by Git.
+
+Empty text and Cyrillic input are checked before model loading. Input errors and model errors have separate response types and retain request IDs. Missing/corrupt/incompatible models display a recoverable message. Submit buttons recover after matching server responses, synchronous/asynchronous send failures, or a 30-second response timeout; users can retry. A delayed server response can still arrive after a timeout; IDs keep older requests from replacing a newer response.
+
+The Cyrillic heuristic does not reliably identify other non-English languages. There is no topic detector: unrelated text with familiar words may receive a confident label. Neutral-class test F1 is only 0.421390; overall accuracy and selective accuracy must not be interpreted as equal performance across classes. Model confidence is uncalibrated.
+
+The pytest suite includes actual ML/NLP callback integration and five-country checks. The JavaScript lifecycle test uses installed Node.js with no npm packages and is skipped if Node.js is unavailable. These tests do not replace a full real-browser end-to-end check of Streamlit components.
+
+## NLP experiment in Google Colab
+
+Use [nlp_experiments_colab.ipynb](./notebooks/nlp_experiments_colab.ipynb) with the minimal source archive created by `python tools/prepare_nlp_colab.py`. No private GitHub access or pretrained artifact is required. The notebook runs the unchanged training module in a separate workspace and isolated NLP environment; the Colab kernel does not need restarting. Local model files are not overwritten.
+
+Follow the [exact Colab instructions](./reports/nlp_colab_instructions.md). The clean notebook has no saved outputs; the [executed Colab notebook](./notebooks/nlp_experiments_colab_executed.ipynb) preserves the actual outputs. The hosted run used Linux CPU and Python 3.13.18, executed all 18 code cells without errors, and exactly matched all six local reference metrics. Training, evaluation and export took 22.233864492 seconds.
+
+See the [Colab execution evidence](./reports/nlp_colab_execution_evidence.md), [original runtime report](./reports/nlp_colab/nlp_runtime_report.json) and [independent inspection](./reports/nlp_colab/verification.json). Exact aggregate metric reproduction was confirmed on this split; the Colab joblib has a different SHA-256 from the original local artifact, so binary identity is not claimed. The [earlier verification](./reports/nlp_colab_verification.json) remains the historical local preflight record. Original model binaries and the downloaded results ZIP remain outside Git staging; extracted text reports and plots are retained as reviewable evidence.

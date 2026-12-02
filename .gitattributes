@@ -1,0 +1,3 @@
+# Preserve the original execution evidence bytes even with core.autocrlf=true.
+/notebooks/nlp_experiments_colab_executed.ipynb -text
+/reports/nlp_colab/** -text

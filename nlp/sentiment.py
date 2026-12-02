@@ -2,12 +2,18 @@
 
 import re
 import unicodedata
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, TypedDict
 
 import joblib
+import numpy as np
+from sklearn.exceptions import InconsistentVersionWarning
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
+from sklearn.utils.validation import check_is_fitted
 
 MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "stay_rule_sentiment.joblib"
 SENTIMENT_LABELS = ("negative", "neutral", "positive")
@@ -55,17 +61,55 @@ def clean_review(review: str) -> str:
 
 
 def load_sentiment_model(path: Path = MODEL_PATH) -> SentimentModel:
+    """Load a trusted local joblib only; validation does not sandbox pickle code."""
     if not path.is_file():
         raise FileNotFoundError(f"Missing sentiment model: {path}. Run python -m nlp.train_sentiment.")
-    return joblib.load(path)
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", InconsistentVersionWarning)
+            model = joblib.load(path)
+        if not isinstance(model, SentimentModel) or not isinstance(model.pipeline, Pipeline):
+            raise ValueError("Expected a SentimentModel containing a Pipeline.")
+        vectorizer = model.pipeline.named_steps["tfidf"]
+        classifier = model.pipeline.named_steps["classifier"]
+        if not isinstance(vectorizer, TfidfVectorizer) or not isinstance(classifier, LogisticRegression):
+            raise ValueError("Unexpected sentiment pipeline steps.")
+        check_is_fitted(vectorizer)
+        check_is_fitted(classifier)
+        if set(classifier.classes_) != set(SENTIMENT_LABELS):
+            raise ValueError("Unexpected sentiment classes.")
+        if not np.isfinite(model.confidence_threshold) or not 0 <= model.confidence_threshold <= 1:
+            raise ValueError("Invalid confidence threshold.")
+        # Exercise the fitted feature/classifier contract without user input.
+        probabilities = model.pipeline.predict_proba(["hotel room"])
+        if (probabilities.shape != (1, 3) or not np.isfinite(probabilities).all()
+                or (probabilities < 0).any() or (probabilities > 1).any()
+                or not np.allclose(probabilities.sum(axis=1), 1)):
+            raise ValueError("Invalid sentiment probabilities.")
+        return model
+    except Exception as error:
+        raise SentimentModelError("Cannot load a compatible sentiment artifact.") from error
+
+
+class SentimentModelError(RuntimeError):
+    """A trusted artifact is corrupt, incompatible, or violates the model contract."""
+
+
+def review_input_status(review: str) -> Literal["empty", "unsupported_language"] | None:
+    """Check text without loading a model; Cyrillic is only a language heuristic."""
+    text = clean_review(review)
+    if not text:
+        return "empty"
+    if CYRILLIC_CHARACTERS.search(text):
+        return "unsupported_language"
+    return None
 
 
 def predict_sentiment(review: str, *, model: SentimentModel | None = None) -> SentimentPrediction:
+    status = review_input_status(review)
+    if status:
+        return {"status": status, "label": None, "confidence": None}
     text = clean_review(review)
-    if not text:
-        return {"status": "empty", "label": None, "confidence": None}
-    if CYRILLIC_CHARACTERS.search(text):
-        return {"status": "unsupported_language", "label": None, "confidence": None}
 
     fitted = model if model is not None else load_sentiment_model()
     features = fitted.pipeline.named_steps["tfidf"].transform([text])

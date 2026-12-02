@@ -1,0 +1,74 @@
+{
+  "verified_on": "2026-12-02",
+  "method": "Actual VS Code integrated browser and Playwright against live Streamlit servers; separate from pytest",
+  "browser": "Chromium 150.0.7871.250 / Electron 43.8.10 on Windows",
+  "application": "http://127.0.0.1:8501",
+  "failure_fixture": {
+    "url": "http://127.0.0.1:8502",
+    "path": "data/processed/phase6-browser-w3zmxpcf",
+    "method": "Copied unchanged application sources and UI; initially no models, then invalid bytes, then trusted model copies. Original artifacts never renamed or changed."
+  },
+  "agent_observed": {
+    "five_countries": {
+      "status": "passed",
+      "booking": {"hotel": "City Hotel", "arrival_date": "2027-07-15", "lead_time": 30, "stays_in_week_nights": 1, "stays_in_weekend_nights": 0, "adults": 2, "children": 0, "babies": 0, "meal": "BB"},
+      "displayed_portugal_base_eur": "113,65",
+      "results": [
+        {"country": "Portugal", "displayed_adjusted_eur": "113,65", "displayed_factor": "1,000", "submit_enabled_after_response": true},
+        {"country": "Kyrgyzstan", "displayed_adjusted_eur": "60,86", "displayed_factor": "0,535", "submit_enabled_after_response": true},
+        {"country": "Turkey", "displayed_adjusted_eur": "83,42", "displayed_factor": "0,734", "submit_enabled_after_response": true},
+        {"country": "France", "displayed_adjusted_eur": "190,73", "displayed_factor": "1,678", "submit_enabled_after_response": true},
+        {"country": "Thailand", "displayed_adjusted_eur": "50,37", "displayed_factor": "0,443", "submit_enabled_after_response": true}
+      ],
+      "limitation": "Checks rendering and inference integration, not accuracy against international live prices."
+    },
+    "review_inputs": [
+      {"input": "", "observed": "empty-input message; result card hidden; button enabled", "status": "passed"},
+      {"input": "Excellent clean hotel room with friendly helpful staff.", "observed": "positive; result card visible; button enabled", "status": "passed"},
+      {"input": "Terrible dirty hotel, rude staff and awful service.", "observed": "negative; result card visible; button enabled", "status": "passed"},
+      {"input": "qzxvbnm qqqzzz", "observed": "uncertain message; result card hidden; button enabled", "status": "passed"},
+      {"input": "Номер чистый", "observed": "unsupported-language message; result card hidden; button enabled", "status": "passed"}
+    ],
+    "invalid_booking": {
+      "input": "lead_time=-1",
+      "native_html_validation": "Invalid control; request ID unchanged; submit remains enabled",
+      "server_validation": "With noValidate temporarily set on live DOM, server returned input error and restored submit",
+      "recovery": "lead_time restored to 30; noValidate removed; next request showed price result",
+      "status": "passed"
+    },
+    "mobile_viewport": {
+      "width": 390, "height": 844, "document_scroll_width": 390,
+      "observed": "Both tabs and all visible form controls fit horizontally; positive review submitted successfully; button recovered",
+      "status": "passed",
+      "limitation": "Desktop Chromium viewport emulation; no physical phone, touch keyboard, Safari or Firefox check"
+    },
+    "missing_artifacts": {
+      "price": "Missing model message; submit enabled",
+      "review": "Missing model message for valid English; submit enabled",
+      "empty_and_cyrillic_review": "Input warnings returned even with no model file",
+      "status": "passed"
+    },
+    "corrupted_artifacts": {
+      "price": "Unavailable/incompatible model message; submit enabled",
+      "review": "Unavailable/incompatible model message; submit enabled",
+      "fixture_payload": "Non-executable invalid bytes, not a malicious pickle",
+      "status": "passed"
+    },
+    "model_error_recovery": {
+      "observed": "Trusted model copies restored only in fixture; both price and sentiment succeeded on next submit without server restart",
+      "status": "passed"
+    },
+    "repeated_submissions_and_tabs": {
+      "observed": "Five review submissions had distinct request IDs; price/review tabs switched between submissions; buttons recovered",
+      "duplicate_submit_guard": "Two immediate DOM submit events retained one request ID; switching tabs while request completed preserved result",
+      "status": "passed"
+    }
+  },
+  "user_reported_manual_checks": {
+    "source": "User's Phase 6 request; not independent agent measurements",
+    "passed": ["Streamlit renders", "France price", "Country adjustment displayed", "Positive sentiment", "Negative sentiment", "Neutral example abstained", "Gibberish abstained", "Russian input unsupported-language warning"],
+    "neutral_example_text": null
+  },
+  "not_performed_in_browser": ["Physical mobile device", "Safari/Firefox matrix", "Real network disconnect and timeout recovery", "Concurrent multi-user load", "Independent neutral example replication with a known exact input"],
+  "automated_tests": "Reported separately in premerge_audit.md; JavaScript unit lifecycle tests are not browser E2E results"
+}

@@ -32,6 +32,9 @@ data/processed/*
 reports/evaluation_results/*
 !reports/evaluation_results/.gitkeep
 
+# Original Colab result archive contains a binary model; keep it local.
+/notebooks/nlp_colab_results.zip
+
 # OS and editor files
 .DS_Store
 Thumbs.db
