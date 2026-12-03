@@ -32,6 +32,10 @@ function fixture() {
       return results.get(selector);
     },
   };
+  // Mirror HTMLElement.dataset: it is a read-only accessor whose returned
+  // DOMStringMap remains mutable. Assigning ui.dataset must throw in modules.
+  const dataset = {};
+  Object.defineProperty(ui, "dataset", { configurable: false, enumerable: true, get: () => dataset });
   return { parentElement: { querySelector: () => ui }, forms, results };
 }
 

@@ -4,7 +4,6 @@ const percent = new Intl.NumberFormat("en", { style: "percent" });
 
 export default function ({ parentElement, data, setTriggerValue }) {
   const ui = parentElement.querySelector(".stay-rule");
-  ui.dataset = ui.dataset || {};
   const tabs = [...ui.querySelectorAll("[data-tab]")];
   const panels = [...ui.querySelectorAll("[data-panel]")];
   const forms = [...ui.querySelectorAll("[data-form]")];
@@ -26,5 +25,48 @@ export default function ({ parentElement, data, setTriggerValue }) {
   const rag=currentResponse("rag"); result("rag-card").hidden=!rag; showMessage("rag-message",rag?.status==="service_error"?statuses[ui.dataset.language].service_error:"", "error"); if(rag){setText("rag-status",statuses[ui.dataset.language][rag.status]||rag.status);setText("rag-answer",rag.answer||"");renderCitations(result("rag-citations"),rag.citations);setText("rag-limitations",(rag.applicable_limitations||[]).map((x)=>(x.conditions||[]).join("; ")).join("\n"));}
   const combined=currentResponse("combined"); result("combined-card").hidden=!combined; showMessage("combined-message",combined?.price?.error|| (combined?.rag?.status==="service_error"?statuses[ui.dataset.language].service_error:""),"error"); if(combined){const p=combined.price||{};setText("combined-price",p.error?p.error:p.country?`${p.country}: ${currency.format(p.adjusted_adr)} per night; ${currency.format(p.total_adr)} total (${p.nights} nights), historical estimate`:"Accommodation estimate unavailable.");setText("combined-rag",combined.rag?.answer||statuses[ui.dataset.language].service_error);renderCitations(result("combined-citations"),combined.rag?.citations);}
   for(const form of forms){const kind=form.dataset.form;const button=form.querySelector('button[type="submit"]');const release=()=>{delete form.dataset.pending;form.removeAttribute("aria-busy");button.disabled=false;};const watch=(id)=>{const timer=setTimeout(()=>{if(form.dataset.pending!==id)return;release();showMessage(kind+"-message",ui.dataset.language==="ru"?"Ответ не получен. Повторите запрос.":"No response received. Please try again.","error");},kind==="rag"||kind==="combined"?120000:30000);timers.add(timer);};if(form.dataset.pending===data?.[kind]?.request_id)release();if(form.dataset.pending)watch(form.dataset.pending);form.addEventListener("submit",async(e)=>{e.preventDefault();if(form.dataset.pending)return;const id=crypto.getRandomValues(new Uint32Array(2)).join("-");form.dataset.pending=id;form.dataset.latestRequest=id;form.setAttribute("aria-busy","true");button.disabled=true;watch(id);try{await setTriggerValue("submit",{id,kind,fields:Object.fromEntries(new FormData(form))});}catch{if(form.dataset.pending===id){release();showMessage(kind+"-message",ui.dataset.language==="ru"?"Не удалось отправить запрос.":"Could not submit the request.","error");}}},{signal:controller.signal});}
+  const optionLabels = {
+    country: { en: { Portugal: "Portugal", Kyrgyzstan: "Kyrgyzstan", Turkey: "Türkiye", France: "France", Thailand: "Thailand" }, ru: { Portugal: "Португалия", Kyrgyzstan: "Кыргызстан", Turkey: "Турция", France: "Франция", Thailand: "Таиланд" } },
+    hotel: { en: { "City Hotel": "City Hotel", "Resort Hotel": "Resort Hotel" }, ru: { "City Hotel": "Городской отель", "Resort Hotel": "Курортный отель" } },
+    meal: { en: { BB: "Breakfast", HB: "Half board", FB: "Full board", SC: "Self catering", Undefined: "Not specified" }, ru: { BB: "Завтрак", HB: "Полупансион", FB: "Полный пансион", SC: "Без питания", Undefined: "Не указано" } },
+    citizenship: { en: { USA: "United States", GBR: "United Kingdom", CAN: "Canada", AUS: "Australia", PRT: "Portugal", FRA: "France", DEU: "Germany", ESP: "Spain", ITA: "Italy", NLD: "Netherlands", POL: "Poland", TUR: "Türkiye", KGZ: "Kyrgyzstan", KAZ: "Kazakhstan", UZB: "Uzbekistan", CHN: "China", JPN: "Japan", KOR: "South Korea", IND: "India", ISR: "Israel", THA: "Thailand", ARE: "United Arab Emirates", SAU: "Saudi Arabia", BRA: "Brazil", MEX: "Mexico" }, ru: { USA: "США", GBR: "Великобритания", CAN: "Канада", AUS: "Австралия", PRT: "Португалия", FRA: "Франция", DEU: "Германия", ESP: "Испания", ITA: "Италия", NLD: "Нидерланды", POL: "Польша", TUR: "Турция", KGZ: "Кыргызстан", KAZ: "Казахстан", UZB: "Узбекистан", CHN: "Китай", JPN: "Япония", KOR: "Южная Корея", IND: "Индия", ISR: "Израиль", THA: "Таиланд", ARE: "ОАЭ", SAU: "Саудовская Аравия", BRA: "Бразилия", MEX: "Мексика" } },
+    passport_type: { en: { ordinary: "Ordinary passport", diplomatic: "Diplomatic passport" }, ru: { ordinary: "Обычный паспорт", diplomatic: "Дипломатический паспорт" } },
+    purpose: { en: { tourism: "Tourism", work: "Work" }, ru: { tourism: "Туризм", work: "Работа" } },
+    language: { en: { en: "English", ru: "Русский" }, ru: { en: "Английский", ru: "Русский" } },
+  };
+  const localizeOptionLabels = (language) => {
+    ui.querySelectorAll("select").forEach((select) => {
+      const map = optionLabels[select.name];
+      if (!map) return;
+      [...select.options].forEach((option) => {
+        const label = map[language]?.[option.value];
+        if (label) option.textContent = select.name === "citizenship" ? `${label} (${option.value})` : label;
+      });
+    });
+    const locale = language === "ru" ? "ru-RU" : "en-IE";
+    const money = (value) => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(value);
+    const number = (value) => new Intl.NumberFormat(locale, { maximumFractionDigits: 3, minimumFractionDigits: 3 }).format(value);
+    const percentValue = (value) => new Intl.NumberFormat(locale, { style: "percent" }).format(value);
+    const current = forms.find((form) => form.dataset.form === "price");
+    const priceData = currentResponse("price");
+    if (current && priceData && !priceData.error) {
+      setText("country", optionLabels.country[language]?.[priceData.country] || priceData.country);
+      setText("adjusted", money(priceData.adjusted_adr));
+      setText("total", money(priceData.total_adr));
+      setText("base", money(priceData.base_adr));
+      setText("factor", number(priceData.factor));
+    }
+    const reviewData = currentResponse("review");
+    if (reviewData?.status === "ok") setText("confidence", `${language === "ru" ? "Уверенность модели" : "Model confidence"}: ${percentValue(reviewData.confidence)}.`);
+    const combinedData = currentResponse("combined");
+    if (combinedData?.price && !combinedData.price.error) {
+      const p = combinedData.price;
+      const suffix = language === "ru" ? `за ночь; ${money(p.total_adr)} всего (${p.nights} ноч.)` : `per night; ${money(p.total_adr)} total (${p.nights} nights)`;
+      const country = optionLabels.country[language]?.[p.country] || p.country;
+      setText("combined-price", `${country}: ${money(p.adjusted_adr)} ${suffix}, ${language === "ru" ? "историческая оценка" : "historical estimate"}`);
+    }
+  };
+  ui.querySelectorAll(".language-button").forEach((button) => button.addEventListener("click", () => setTimeout(() => localizeOptionLabels(ui.dataset.language), 0), { signal: controller.signal }));
+  localizeOptionLabels(ui.dataset.language || "en");
   return ()=>{controller.abort();for(const t of timers)clearTimeout(t);};
 }
