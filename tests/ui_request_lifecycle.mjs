@@ -7,6 +7,8 @@ const markup = readFileSync(new URL("../ui/app.html", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../ui/app.css", import.meta.url), "utf8");
 assert.match(source, /sentiment_positive/);
 assert.match(source, /sentiment-neutral/);
+assert.match(source, /Негативный/);
+assert.match(source, /1 nights/);
 assert.match(markup, /sentiment-confidence/);
 assert.match(styles, /sentiment-value/);
 assert.match(styles, /data-form="price"/);

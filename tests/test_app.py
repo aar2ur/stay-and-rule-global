@@ -107,3 +107,10 @@ def test_combined_workflow_keeps_ml_result_when_rag_fails(monkeypatch):
     result = submit(monkeypatch, "combined", fields)
     assert result["price"]["adjusted_adr"] > 0
     assert result["rag"]["status"] == "service_error"
+
+
+def test_combined_and_standalone_rag_use_the_same_check_in_date():
+    standalone = app._rag_request({"destination": "KGZ", "citizenship": "USA", "question": "Is visa required?", "start_date": "2027-01-02"})
+    combined = app._rag_request({"destination": "KGZ", "citizenship": "USA", "question": "Is visa required?", "check_in_date": "2027-01-02"})
+    assert standalone.start_date == combined.start_date
+    assert standalone.start_date.isoformat() == "2027-01-02"

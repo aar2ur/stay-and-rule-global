@@ -314,7 +314,15 @@ class RAGService:
                 "insufficient_evidence": ("Недостаточно применимых проверенных сведений для ответа.", "There is insufficient applicable verified evidence to answer."),
                 "service_error": ("Локальный сервис недоступен или вернул непригодный ответ.", "The local service is unavailable or returned an unusable response.")}
             if status != "answered":
-                response["answer"] = messages[status][0 if ru else 1]
+                future_date_gap = isinstance(request.start_date, date) and request.start_date > as_of
+                if status == "insufficient_evidence" and (reason in {"no_current_applicable_evidence", "travel_interval_outside_evidence_review"} or (future_date_gap and reason == "evidence_not_applicable")):
+                    response["answer"] = (
+                        "Проверенные сведения не охватывают указанную будущую дату поездки. Это ограничение актуальности evidence, а не утверждение об окончании действия закона."
+                        if ru else
+                        "The verified evidence does not cover the requested future travel date. This is an evidence-review limitation, not a statement that the legal rule expires on that date."
+                    )
+                else:
+                    response["answer"] = messages[status][0 if ru else 1]
                 response["citations"] = []
             runtime["total_seconds"] = time.perf_counter() - start
             return response
@@ -339,6 +347,12 @@ class RAGService:
             selected = retrieval["results"]
             if not selected or len(selected) > 3:
                 return finish("insufficient_evidence", "invalid_retrieved_set")
+            # For a visa-requirement intent, do not expose passport/application
+            # context to generation when it cannot establish the determination.
+            if is_visa_requirement_question(request.question):
+                selected = visa_requirement_evidence(selected)
+                if not selected:
+                    return finish("insufficient_evidence", "nationality_visa_rule_missing")
             evidence = {}
             for item in selected:
                 record = item["metadata"]
@@ -365,11 +379,6 @@ class RAGService:
             if re.search(r"French (advisory|MFA)", request.question, re.I) and re.search(r"registration", request.question, re.I) and not any(
                     "France" in item["metadata"]["publisher"] and "registration" in item["metadata"]["topics"] for item in selected):
                 return finish("insufficient_evidence", "requested_source_topic_not_supported")
-            # Do not turn a visa-application FAQ into a nationality visa-exemption decision.
-            if is_visa_requirement_question(request.question):
-                selected = visa_requirement_evidence(selected)
-                if not selected:
-                    return finish("insufficient_evidence", "nationality_visa_rule_missing")
             response["supporting_evidence"] = [{"citation_id": key, "chunk_id": item["chunk_id"], "score": item["score"],
                 "record_id": item["record_id"], "summary": item["metadata"]["content"]["text"],
                 "source_url": item["metadata"]["source_url"], "publisher": item["metadata"]["publisher"],
