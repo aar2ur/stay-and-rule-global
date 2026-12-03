@@ -36,6 +36,21 @@ WORD_NUMBERS = {"one": 1, "two": 2, "six": 6, "thirty": 30, "sixty": 60, "ninety
                 "тридцать": 30, "тридцати": 30, "шестьдесят": 60, "девяносто": 90}
 RISK_CONCEPTS = [(r"страхов", r"insuran"), (r"вакцин", r"vaccin"), (r"сбор|налог", r"fee|tax"),
                  (r"билет", r"ticket"), (r"депозит", r"deposit")]
+VISA_REQUIREMENT_PATTERNS = (
+    re.compile(r"\b(?:is|are)\s+(?:a\s+)?visa\s+(?:required|necessary|needed)\b", re.I),
+    re.compile(r"\bdo\s+i\s+need\s+(?:a\s+)?visa\b", re.I),
+    re.compile(r"\bcan\s+i\s+(?:travel|enter|visit)\s+without\s+(?:a\s+)?visa\b", re.I),
+    re.compile(r"\bvisa[- ]free\s+(?:entry|travel|visit)\b", re.I),
+    re.compile(r"\b(?:нужна|требуется)\s+ли\s+виза\b|\bможно\s+ли\s+(?:въехать|поехать|посетить)\s+без\s+визы\b|\bбезвизов(?:ый|ого)\s+въезд\b", re.I),
+)
+VISA_DETAIL_EXCLUSIONS = re.compile(
+    r"e[- ]?visa|application|apply|applying|passport|validity|valid|duration|stay\s+length|"
+    r"required\s+documents|documents\s+(?:needed|required)|электронн\w*\s+виз|заявлен\w*|"
+    r"паспорт|срок\s+(?:действия|пребывания)|документ", re.I)
+VISA_DECISION_EVIDENCE = re.compile(
+    r"\b(?:require(?:s|d)?\s+(?:an?\s+)?visa|must\s+obtain\s+(?:an?\s+)?visa|"
+    r"visa[- ]free|visa\s+exemption|eligible\s+for\s+visa|visa\s+is\s+(?:not\s+)?required)\b|"
+    r"безвизов\w*|требу(?:ется|ют)\s+виз\w*|нужн\w*\s+виз\w*|виз\w*\s+не\s+нужн\w*", re.I)
 
 UNEXPECTED_SCRIPT = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\ufffd]")
 
@@ -154,6 +169,34 @@ def recognized_citizenship(code: str) -> bool:
     # Existing Babel/CLDR data, not a restriction to the five destinations.
     alias = get_global("territory_aliases").get(code)
     return bool(re.fullmatch(r"[A-Z]{3}", code) and alias and len(alias) == 1 and alias[0] != "ZZ")
+
+
+def is_visa_requirement_question(question: str) -> bool:
+    """Recognize visa-need/exemption intent without matching visa procedures."""
+    if not isinstance(question, str):
+        return False
+    normalized = " ".join(question.casefold().split())
+    if VISA_DETAIL_EXCLUSIONS.search(normalized):
+        return False
+    return any(pattern.search(normalized) for pattern in VISA_REQUIREMENT_PATTERNS)
+
+
+def has_visa_requirement_evidence(items: list[dict]) -> bool:
+    """Require a scoped determination, not merely a visa-related document."""
+    return bool(visa_requirement_evidence(items))
+
+
+def visa_requirement_evidence(items: list[dict]) -> list[dict]:
+    """Keep only evidence that states a visa requirement or exemption."""
+    relevant = []
+    for item in items:
+        metadata = item["metadata"]
+        if not set(metadata.get("topics", ())) & {"visa_exemptions", "visa_requirements"}:
+            continue
+        text = " ".join((metadata["content"]["text"], *metadata["scope"].get("conditions", ())))
+        if VISA_DECISION_EVIDENCE.search(text):
+            relevant.append(item)
+    return relevant
 
 
 def preflight(request: RAGRequest) -> tuple[str | None, str, list[str]]:
@@ -323,9 +366,10 @@ class RAGService:
                     "France" in item["metadata"]["publisher"] and "registration" in item["metadata"]["topics"] for item in selected):
                 return finish("insufficient_evidence", "requested_source_topic_not_supported")
             # Do not turn a visa-application FAQ into a nationality visa-exemption decision.
-            if re.search(r"visa.free|безвиз|нужна.{0,20}виза", request.question, re.I) and not any(
-                    set(item["metadata"]["topics"]) & {"visa_exemptions", "visa_requirements"} for item in selected):
-                return finish("insufficient_evidence", "nationality_visa_rule_missing")
+            if is_visa_requirement_question(request.question):
+                selected = visa_requirement_evidence(selected)
+                if not selected:
+                    return finish("insufficient_evidence", "nationality_visa_rule_missing")
             response["supporting_evidence"] = [{"citation_id": key, "chunk_id": item["chunk_id"], "score": item["score"],
                 "record_id": item["record_id"], "summary": item["metadata"]["content"]["text"],
                 "source_url": item["metadata"]["source_url"], "publisher": item["metadata"]["publisher"],
