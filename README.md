@@ -176,7 +176,7 @@ The final audited run passed **378 tests** with four existing ML extrapolation w
 9. Temporarily stop LM Studio, show graceful RAG error and preserved ML output, then restore the model.
 10. State retrieval metrics, answer-quality limitations, corpus gaps and historical-price limitations without overstating accuracy.
 
-Phase 8B adds a client-side English/Russian interface switch, ISO alpha-3 citizenship selectors, programmatic nightly and total estimates, localized RAG states, and safe official-source links. Selectors are convenience controls and do not imply verified evidence for every citizenship. The Kyrgyzstan/USA Russian visa question remains a safety abstention because the frozen Phase 6B output validator detects `translation_numbers_changed` after retrieval and applicability succeed; see [reports/phase8b_ui_polish.md](./reports/phase8b_ui_polish.md).
+Phase 8B adds a client-side English/Russian interface switch, ISO alpha-3 citizenship selectors, programmatic nightly and total estimates, localized RAG states, and safe official-source links. Selectors are convenience controls and do not imply verified evidence for every citizenship. The Kyrgyzstan/USA Russian visa question remains a safety abstention because the frozen Phase 6B output validator detects `translation_numbers_changed` after retrieval and applicability succeed. Interactive browser verification was partially limited by a Streamlit diagnostic overlay; see [reports/phase8b_ui_polish.md](./reports/phase8b_ui_polish.md).
 
 ## Known gaps
 

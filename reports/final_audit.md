@@ -39,7 +39,7 @@ Retrieval and answer quality are separate. Frozen E5 dense retrieval achieved Re
 
 ## Git readiness
 
-The working tree contains the complete staged-for-review project deliverables as untracked files because no commit was requested. Before a future commit, review the untracked list and add only source, tests, reports, notebooks, cards and locks. Keep ignored raw data, model binaries, GGUF weights, `.venv`, caches, generated indexes and temporary browser files out of Git. No commit, push or merge was performed.
+The complete reviewed project deliverables are committed on `feature/rag`. Ignored raw data, model binaries, GGUF weights, `.venv`, caches, generated indexes and temporary browser files remain outside Git. The branch was pushed without merging.
 
 ## Final verification
 
