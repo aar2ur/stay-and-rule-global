@@ -39,6 +39,12 @@ The ML export recreates the frozen XGBoost pipeline and writes the ignored `mode
 
 The corpus is tracked and protected by [documents/manifest.json](../documents/manifest.json).
 
+In a fresh clone, prepare the pinned tokenizer before building the index or generating grounded answers:
+
+```powershell
+python -m rag.answer_cli --prepare-tokenizer
+```
+
 ```powershell
 .\.venv\Scripts\python.exe -m rag.cli download-model
 .\.venv\Scripts\python.exe -m rag.cli build --as-of 2026-12-02

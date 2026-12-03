@@ -92,6 +92,14 @@ Corpus provenance, retrieval dates, sections, applicability, checksums and redis
 
 The frozen index contains 24 answer-eligible chunks across five destinations. Rebuild in an empty output directory:
 
+Prepare the pinned tokenizer first in a fresh clone:
+
+```powershell
+python -m rag.answer_cli --prepare-tokenizer
+```
+
+This downloads only the tokenizer files at the pinned revision and validates their SHA-256 values; it does not download Qwen model weights.
+
 ```powershell
 .\.venv\Scripts\python.exe -m rag.cli download-model
 .\.venv\Scripts\python.exe -m rag.cli build --as-of 2026-12-02
