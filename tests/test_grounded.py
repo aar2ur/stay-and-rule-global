@@ -13,7 +13,8 @@ import pytest
 
 from rag.context_budget import DEFAULT_TOKENIZER, QwenTokenCounter
 from rag.grounded import (CONFIG, InvalidGeneration, RAGRequest, RAGService, applicability_clarification, citation_id, infer,
-                          numbers, output_schema, preflight, validate_generation, whole_sentence_quote)
+                          has_visa_requirement_evidence, is_visa_requirement_question, numbers, output_schema, preflight,
+                          validate_generation, visa_requirement_evidence, whole_sentence_quote)
 from rag.index import corpus_hashes, load_records, make_chunks
 from rag.lmstudio import ChatResult, LMStudioConfig, LMStudioError
 
@@ -37,14 +38,15 @@ class Counter:
 
 
 class MockRetriever:
-    def __init__(self, chunks):
+    def __init__(self, chunks, record_id="kgz-evisa-passport-application"):
         self.index = SimpleNamespace(chunks=chunks, manifest={"corpus_hashes": corpus_hashes()})
         self.calls = 0
         self.mutate = None
+        self.record_id = record_id
     def search(self, query, profile, *, method, k, as_of):
         self.calls += 1
         assert method == "dense" and k == 3
-        chunk = next(c for c in self.index.chunks if c["record_id"] == "kgz-evisa-passport-application")
+        chunk = next(c for c in self.index.chunks if c["record_id"] == self.record_id)
         result = {"chunk_id": chunk["chunk_id"], "record_id": chunk["record_id"], "text": chunk["text"],
                   "metadata": copy.deepcopy(chunk["record"]), "score": 0.85}
         if self.mutate:
@@ -81,6 +83,56 @@ def engine():
     retriever, counter = MockRetriever(chunks), Counter()
     client = MockClient(counter)
     return RAGService(retriever, client, counter)
+
+
+@pytest.mark.parametrize("question", [
+    "Is visa required?",
+    "Is a visa required?",
+    "Do I need a visa to visit this country?",
+    "Can I travel without a visa?",
+    "Is visa-free entry allowed?",
+    "Нужна ли виза?",
+    "Требуется ли виза?",
+    "Можно ли въехать без визы?",
+])
+def test_visa_requirement_intent_recognizes_supported_paraphrases(question):
+    assert is_visa_requirement_question(question)
+
+
+@pytest.mark.parametrize("question", [
+    "What passport validity is required?",
+    "How do I apply for an e-Visa?",
+    "Which documents are needed for the visa application?",
+    "How long is the visa valid?",
+])
+def test_visa_requirement_intent_excludes_procedural_questions(question):
+    assert not is_visa_requirement_question(question)
+
+
+def test_conditional_evisa_evidence_cannot_answer_visa_requirement(engine):
+    result = engine.answer(replace(BASE, citizenship="GBR", question="Is visa required?"), as_of=TODAY)
+    assert result["status"] == "insufficient_evidence"
+    assert result["reason"] == "nationality_visa_rule_missing"
+    assert not engine.client.calls
+
+
+def test_supported_visa_exemption_evidence_can_answer_requirement():
+    chunks = make_chunks(load_records(), Counter(), as_of=TODAY)
+    retriever, counter = MockRetriever(chunks, "kgz-annex1-selected-visa-free"), Counter()
+    engine = RAGService(retriever, MockClient(counter), counter)
+    result = engine.answer(replace(BASE, question="Do I need a visa to visit Kyrgyzstan?"), as_of=TODAY)
+    assert result["status"] == "answered"
+    assert result["citations"][0]["record_id"] == "kgz-annex1-selected-visa-free"
+
+
+def test_visa_evidence_helper_requires_a_decision_not_a_topic():
+    chunks = make_chunks(load_records(), Counter(), as_of=TODAY)
+    evisa = next(c for c in chunks if c["record_id"] == "kgz-evisa-passport-application")
+    exemption = next(c for c in chunks if c["record_id"] == "kgz-annex1-selected-visa-free")
+    assert not has_visa_requirement_evidence([{"metadata": evisa["record"]}])
+    assert has_visa_requirement_evidence([{"metadata": exemption["record"]}])
+    assert [item["metadata"]["id"] for item in visa_requirement_evidence(
+        [{"metadata": evisa["record"]}, {"metadata": exemption["record"]}])] == ["kgz-annex1-selected-visa-free"]
 
 
 def test_complete_answer_application_citations_and_limits(engine):

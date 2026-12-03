@@ -104,6 +104,7 @@ def read_markup() -> str:
         hotel_options=options(sorted(ALLOWED_HOTELS), HOTEL_LABELS),
         meal_options=options(sorted(ALLOWED_MEALS), MEAL_LABELS),
         default_date=(date.today() + timedelta(days=30)).isoformat(),
+        default_checkout=(date.today() + timedelta(days=31)).isoformat(),
         buildings=icons["buildings-2-linear"],
         chat=icons["chat-round-line-linear"],
         arrow=icons["arrow-right-linear"],
@@ -111,10 +112,54 @@ def read_markup() -> str:
     )
 
 
+def _local_date(value, field):
+    try:
+        return date.fromisoformat(str(value))
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError(f"{field} must be an ISO calendar date") from error
+
+
+def stay_breakdown(check_in, check_out):
+    """Count nights using the dataset's Saturday/Sunday weekend definition."""
+    check_in = _local_date(check_in, "check_in_date")
+    check_out = _local_date(check_out, "check_out_date")
+    if check_out <= check_in:
+        raise ValueError("check-out date must be later than check-in date")
+    total = (check_out - check_in).days
+    weekend = sum((check_in + timedelta(days=offset)).weekday() >= 5 for offset in range(total))
+    return {"total_nights": total, "stays_in_weekend_nights": weekend,
+            "stays_in_week_nights": total - weekend}
+
+
+def booking_dates(fields, *, today=None):
+    """Normalize new date inputs while retaining the frozen backend contract."""
+    if "check_in_date" not in fields or "check_out_date" not in fields:
+        return {"arrival_date": fields["arrival_date"],
+                "lead_time": fields.get("lead_time", 0),
+                "stays_in_weekend_nights": fields["stays_in_weekend_nights"],
+                "stays_in_week_nights": fields["stays_in_week_nights"],
+                "check_in_date": fields.get("arrival_date"), "check_out_date": None}
+    check_in = _local_date(fields["check_in_date"], "check_in_date")
+    check_out = _local_date(fields["check_out_date"], "check_out_date")
+    breakdown = stay_breakdown(check_in, check_out)
+    override = str(fields.get("lead_time_override", "")).strip()
+    if override:
+        lead_time = override
+    else:
+        today = today or date.today()
+        lead_time = (check_in - today).days
+    return {"arrival_date": check_in.isoformat(), "lead_time": lead_time,
+            "stays_in_weekend_nights": breakdown["stays_in_weekend_nights"],
+            "stays_in_week_nights": breakdown["stays_in_week_nights"],
+            "check_in_date": check_in.isoformat(), "check_out_date": check_out.isoformat(),
+            "total_nights": breakdown["total_nights"]}
+
+
 def price_result(fields):
     try:
-        arrival = date.fromisoformat(fields["arrival_date"])
-        booking = {name: float(str(fields[name])) for name in BOOKING_NUMBERS}
+        dates = booking_dates(fields)
+        arrival = date.fromisoformat(dates["arrival_date"])
+        booking = {name: float(str(dates.get(name, fields[name]))) for name in BOOKING_NUMBERS}
         booking.update(
             hotel=fields["hotel"],
             meal=fields["meal"],
@@ -143,6 +188,11 @@ def price_result(fields):
         "extrapolation": any(issubclass(item.category, OutOfDistributionWarning) for item in captured),
         "nights": int(booking["stays_in_week_nights"] + booking["stays_in_weekend_nights"]),
         "total_adr": result["adjusted_adr"] * int(booking["stays_in_week_nights"] + booking["stays_in_weekend_nights"]),
+        "check_in_date": dates.get("check_in_date"), "check_out_date": dates.get("check_out_date"),
+        "lead_time": int(booking["lead_time"]), "week_nights": int(booking["stays_in_week_nights"]),
+        "weekend_nights": int(booking["stays_in_weekend_nights"]),
+        "hotel": fields.get("hotel"), "meal": fields.get("meal"),
+        "guests": int(booking["adults"] + booking["children"] + booking["babies"]),
     }
 
 

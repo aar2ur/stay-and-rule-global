@@ -3,6 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const source = readFileSync(new URL("../ui/app.js", import.meta.url), "utf8");
+const markup = readFileSync(new URL("../ui/app.html", import.meta.url), "utf8");
+const styles = readFileSync(new URL("../ui/app.css", import.meta.url), "utf8");
+assert.match(source, /sentiment_positive/);
+assert.match(source, /sentiment-neutral/);
+assert.match(markup, /sentiment-confidence/);
+assert.match(styles, /sentiment-value/);
+assert.match(styles, /data-form="price"/);
 const { default: mount } = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
 const timers = new Map();
 let nextTimer = 0;
