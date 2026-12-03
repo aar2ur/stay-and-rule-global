@@ -41,6 +41,23 @@ export default function ({ parentElement, data, setTriggerValue }) {
   function selectTab(selected,focus=false){tabs.forEach((tab)=>{const active=tab===selected;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;});panels.forEach((panel)=>{panel.hidden=panel.dataset.panel!==selected.dataset.tab;});if(focus)selected.focus();}
   tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>selectTab(tab),{signal:controller.signal});tab.addEventListener("keydown",(event)=>{const next={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[event.key];if(next===undefined)return;event.preventDefault();selectTab(tabs[next],true);},{signal:controller.signal});});
   forms.forEach((form)=>{const kind=form.dataset.form;form.querySelectorAll?.('input[name="check_in_date"],input[name="check_out_date"],input[name="lead_time_override"]').forEach((input)=>input.addEventListener("input",()=>syncStay(form),{signal:controller.signal}));const button=form.querySelector("button[type=submit]");const release=()=>{delete form.dataset.pending;form.removeAttribute("aria-busy");if(button)button.disabled=false;};const watch=(id)=>{const timer=setTimeout(()=>{if(form.dataset.pending!==id)return;release();showMessage(kind+"-message",ui.dataset.language==="ru"?"Ответ не получен. Повторите запрос.":"No response received. Please try again.","error");},kind==="rag"||kind==="combined"?120000:30000);timers.add(timer);};if(form.dataset.pending===data?.[kind]?.request_id)release();if(form.dataset.pending)watch(form.dataset.pending);form.addEventListener("submit",async(event)=>{event.preventDefault();if(form.dataset.pending)return;let fields;try{fields=buildPayload(form);}catch(error){showMessage(kind+"-message",error.message==="lead"?translations[ui.dataset.language].lead_error:translations[ui.dataset.language].date_error,"error");return;}const id=crypto.getRandomValues(new Uint32Array(2)).join("-");form.dataset.pending=id;form.dataset.latestRequest=id;form.setAttribute("aria-busy","true");if(button)button.disabled=true;watch(id);try{await setTriggerValue("submit",{id,kind,fields});}catch{if(form.dataset.pending===id){release();showMessage(kind+"-message",ui.dataset.language==="ru"?"Не удалось отправить запрос.":"Could not submit the request.","error");}}},{signal:controller.signal});});
+  const normalizeRenderedLabels = () => {
+    const language = ui.dataset.language || "en";
+    const sentiment = result("sentiment");
+    if (sentiment) {
+      const aliases = { positive: "positive", neutral: "neutral", negative: "negative", "Положительный": "positive", "Нейтральный": "neutral", "Отрицательный": "negative", "Негативный": "negative" };
+      const key = aliases[typeof sentiment.textContent === "string" ? sentiment.textContent.trim() : ""];
+      if (key) {
+        const labels = language === "ru" ? { positive: "Положительный", neutral: "Нейтральный", negative: "Негативный" } : { positive: "Positive", neutral: "Neutral", negative: "Negative" };
+        sentiment.textContent = labels[key];
+        sentiment.classList.remove("sentiment-positive", "sentiment-neutral", "sentiment-negative");
+        sentiment.classList.add(`sentiment-${key}`);
+      }
+    }
+    ui.querySelectorAll(".stay-summary,[data-result=\"combined-price\"]").forEach((el) => { el.textContent = el.textContent.replace(/\b1 nights\b/g, "1 night"); });
+  };
+  ui.querySelectorAll(".language-button").forEach((button) => button.addEventListener("click", () => queueMicrotask(normalizeRenderedLabels), { signal: controller.signal }));
   setLanguage(ui.dataset.language||"en");
+  normalizeRenderedLabels();
   return ()=>{controller.abort();for(const timer of timers)clearTimeout(timer);};
 }

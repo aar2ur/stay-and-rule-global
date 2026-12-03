@@ -213,9 +213,9 @@ def review_result(fields):
 
 
 def _rag_request(fields):
-    # Combined mode uses arrival_date for the historical ML estimate; do not
-    # silently apply it as a legal evidence date unless the RAG form supplies start_date.
-    raw_date = fields.get("start_date") or None
+    # Standalone RAG uses start_date; Combined uses check_in_date for both
+    # the historical ML estimate and the requested travel-date evidence check.
+    raw_date = fields.get("start_date") or fields.get("check_in_date") or None
     start_date = date.fromisoformat(raw_date) if raw_date else None
     duration = fields.get("duration_days") or None
     return grounded.RAGRequest(

@@ -116,6 +116,16 @@ def test_conditional_evisa_evidence_cannot_answer_visa_requirement(engine):
     assert not engine.client.calls
 
 
+def test_future_trip_date_explains_review_coverage_limit_in_requested_language(engine):
+    future = replace(BASE, start_date=date(2027, 1, 2))
+    en = engine.answer(future, as_of=TODAY)
+    ru = engine.answer(replace(future, language="ru"), as_of=TODAY)
+    assert en["status"] == ru["status"] == "insufficient_evidence"
+    assert "future travel date" in en["answer"]
+    assert "будущую дату поездки" in ru["answer"]
+    assert not engine.client.calls
+
+
 def test_supported_visa_exemption_evidence_can_answer_requirement():
     chunks = make_chunks(load_records(), Counter(), as_of=TODAY)
     retriever, counter = MockRetriever(chunks, "kgz-annex1-selected-visa-free"), Counter()
@@ -123,6 +133,27 @@ def test_supported_visa_exemption_evidence_can_answer_requirement():
     result = engine.answer(replace(BASE, question="Do I need a visa to visit Kyrgyzstan?"), as_of=TODAY)
     assert result["status"] == "answered"
     assert result["citations"][0]["record_id"] == "kgz-annex1-selected-visa-free"
+
+
+def test_visa_generation_context_excludes_passport_application_evidence():
+    chunks = make_chunks(load_records(), Counter(), as_of=TODAY)
+    evisa = next(c for c in chunks if c["record_id"] == "kgz-evisa-passport-application")
+    exemption = next(c for c in chunks if c["record_id"] == "kgz-annex1-selected-visa-free")
+
+    class MixedRetriever(MockRetriever):
+        def search(self, query, profile, *, method, k, as_of):
+            return {"status": "conditional_evidence", "results": [
+                {"chunk_id": evisa["chunk_id"], "record_id": evisa["record_id"], "text": evisa["text"], "metadata": copy.deepcopy(evisa["record"]), "score": 0.9},
+                {"chunk_id": exemption["chunk_id"], "record_id": exemption["record_id"], "text": exemption["text"], "metadata": copy.deepcopy(exemption["record"]), "score": 0.8},
+            ]}
+
+    counter = Counter()
+    client = MockClient(counter)
+    engine = RAGService(MixedRetriever(chunks), client, counter)
+    result = engine.answer(replace(BASE, question="Is visa required?"), as_of=TODAY)
+    assert result["status"] == "answered"
+    payload = json.loads(client.calls[0][1]["content"])
+    assert [item["record_id"] for item in payload["untrusted_evidence"]] == ["kgz-annex1-selected-visa-free"]
 
 
 def test_visa_evidence_helper_requires_a_decision_not_a_topic():
