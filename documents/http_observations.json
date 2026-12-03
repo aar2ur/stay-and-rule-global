@@ -1,0 +1,147 @@
+{
+  "audit_date": "2026-12-02",
+  "observations": [
+    {
+      "id": "kg_evisa",
+      "requested_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "observed_at": "2026-12-02T15:41:17.977562+00:00",
+      "status": 403,
+      "final_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "bytes": 63,
+      "response_sha256": "c3d03aa171708a6ffa74cf3ca6aa17bab9986f2508a8a6d701dccdac4814a452",
+      "content_type": "text/plain",
+      "last_modified": null
+    },
+    {
+      "id": "kg_registration_news",
+      "requested_url": "https://digital.gov.kg/press/novyj-poryadok-registraczii/",
+      "observed_at": "2026-12-02T15:41:17.978562+00:00",
+      "status": 502,
+      "final_url": "https://digital.gov.kg/press/novyj-poryadok-registraczii/",
+      "bytes": 150,
+      "response_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+      "content_type": "text/html",
+      "last_modified": null
+    },
+    {
+      "id": "kg_decree_4751",
+      "requested_url": "https://www.gov.kg/ru/npa/s/4751",
+      "observed_at": "2026-12-02T15:41:17.978562+00:00",
+      "status": null,
+      "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+    },
+    {
+      "id": "kg_decree_4456",
+      "requested_url": "https://www.gov.kg/ru/npa/s/4456",
+      "observed_at": "2026-12-02T15:41:17.978562+00:00",
+      "status": null,
+      "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+    },
+    {
+      "id": "kg_ereg",
+      "requested_url": "https://ereg.e-gov.kg/index.php",
+      "observed_at": "2026-12-02T15:41:18.356110+00:00",
+      "status": 403,
+      "final_url": "https://ereg.e-gov.kg/index.php",
+      "bytes": 63,
+      "response_sha256": "1483d88f7341d9a91f1a0a325ee4471e7bc6c1680750f0da53f6852e42e0b45d",
+      "content_type": "text/plain",
+      "last_modified": null
+    },
+    {
+      "id": "kg_srs",
+      "requested_url": "https://portal.srs.kg/ru/catalog/srs/fd4f6b0d-1e53-4bf0-9929-2ec5055572db",
+      "observed_at": "2026-12-02T15:41:18.393035+00:00",
+      "status": 200,
+      "final_url": "https://portal.srs.kg/ru/catalog/srs/fd4f6b0d-1e53-4bf0-9929-2ec5055572db",
+      "bytes": 140580,
+      "response_sha256": "66729178d9bb5db5730c679129d1cbf08d70a2643a53745c09eb72b995c1212c",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": null
+    },
+    {
+      "id": "tr_visa",
+      "requested_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "observed_at": "2026-12-02T15:41:18.393035+00:00",
+      "status": 403,
+      "final_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "bytes": 2134,
+      "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "id": "pt_short_stay",
+      "requested_url": "https://www.gov.pt/servicos/pedir-um-visto-schengen-de-curta-duracao",
+      "observed_at": "2026-12-02T15:41:18.469255+00:00",
+      "status": 200,
+      "final_url": "https://www.gov.pt/servicos/pedir-um-visto-schengen-de-curta-duracao",
+      "bytes": 46233,
+      "response_sha256": "758184d866a72008376c862d052e1f2b00e94ac2dc132a317a46aea0a9fc35c9",
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "id": "pt_mne",
+      "requested_url": "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/required-documentation/short-stay-visa",
+      "observed_at": "2026-12-02T15:41:18.647974+00:00",
+      "status": null,
+      "error": "ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1010)"
+    },
+    {
+      "id": "fr_arrival",
+      "requested_url": "https://www.france-visas.gouv.fr/web/france-visas/votre-arrivee-en-france",
+      "observed_at": "2026-12-02T15:41:19.127917+00:00",
+      "status": 403,
+      "final_url": "https://www.france-visas.gouv.fr/web/france-visas/votre-arrivee-en-france",
+      "bytes": 21660,
+      "response_sha256": "a2b50e7297c0fa55ef95525537d61b0e0f47c12465c940eda7fdfde1cf87396c",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": null
+    },
+    {
+      "id": "fr_mfa",
+      "requested_url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa",
+      "observed_at": "2026-12-02T15:41:19.289505+00:00",
+      "status": 200,
+      "final_url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa",
+      "bytes": 43391,
+      "response_sha256": "98b8c0602b8aeb667d35e86e8c679c6ff82cb66e5ef6b4d83624b764dbbfde39",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": "Wed, 02 Dec 2026 15:28:37 GMT"
+    },
+    {
+      "id": "th_revision",
+      "requested_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+      "observed_at": "2026-12-02T15:41:19.488214+00:00",
+      "status": 200,
+      "final_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+      "bytes": 101156,
+      "response_sha256": "3f2f93d4e380481bc861699a96559a605ff33a65d327b2a18fe2aa294e89fbe3",
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "id": "kg_fr_advisory",
+      "requested_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+      "observed_at": "2026-12-02T15:43:52.659930+00:00",
+      "status": 200,
+      "final_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+      "bytes": 77268,
+      "response_sha256": "2506fd9676cab8b4964d06ef8cb11e92bf12e70d32a49fd4b4cdd0710bee1293",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": "Wed, 02 Dec 2026 15:42:30 GMT"
+    },
+    {
+      "id": "kg_il_advisory",
+      "requested_url": "https://embassies.gov.il/kazakhstan/ru/announcements/bezvizovoe-prebyvanie-grazhdan-izrailya-na-territorii-kyrgyzskoy-respubliki",
+      "observed_at": "2026-12-02T15:43:55.576177+00:00",
+      "status": 200,
+      "final_url": "https://embassies.gov.il/kazakhstan/ru/announcements/bezvizovoe-prebyvanie-grazhdan-izrailya-na-territorii-kyrgyzskoy-respubliki",
+      "bytes": 32112,
+      "response_sha256": "9f5efa484a273258f51eb1156b766291bd796016fd25c7077085c607911aa11b",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": "Wed, 02 Dec 2026 15:42:32 GMT"
+    }
+  ]
+}

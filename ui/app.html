@@ -1,68 +1,13 @@
-<main class="stay-rule">
-  <header class="app-heading">
-    <span class="app-mark">$buildings</span>
-    <h1>Stay &amp; Rule Global</h1>
-  </header>
-
-  <nav class="view-tabs" role="tablist" aria-label="Инструменты">
-    <button type="button" id="tab-price" class="button button--ghost" role="tab" aria-selected="true" aria-controls="view-price" data-tab="price">
-      $buildings Стоимость проживания
-    </button>
-    <button type="button" id="tab-review" class="button button--ghost" role="tab" aria-selected="false" aria-controls="view-review" data-tab="review" tabindex="-1">
-      $chat Тональность отзыва
-    </button>
+<main class="stay-rule" data-language="en">
+  <header class="app-heading"><span class="app-mark">$buildings</span><h1>Stay &amp; Rule Global</h1><div class="language-switch" role="group"><button type="button" class="button button--ghost language-button" data-language="en">EN</button><button type="button" class="button button--ghost language-button" data-language="ru">RU</button></div></header>
+  <nav class="view-tabs" role="tablist" aria-label="Tools">
+    <button type="button" id="tab-price" class="button button--ghost" role="tab" aria-selected="true" aria-controls="view-price" data-tab="price" data-i18n="tab_price">$buildings Accommodation estimate</button>
+    <button type="button" id="tab-review" class="button button--ghost" role="tab" aria-selected="false" aria-controls="view-review" data-tab="review" tabindex="-1" data-i18n="tab_review">$chat Review sentiment</button>
+    <button type="button" id="tab-rag" class="button button--ghost" role="tab" aria-selected="false" aria-controls="view-rag" data-tab="rag" tabindex="-1" data-i18n="tab_rag">$info Travel &amp; Regulations</button>
+    <button type="button" id="tab-combined" class="button button--ghost" role="tab" aria-selected="false" aria-controls="view-combined" data-tab="combined" tabindex="-1" data-i18n="tab_combined">$arrow Combined assistant</button>
   </nav>
-
-  <section id="view-price" role="tabpanel" aria-labelledby="tab-price" data-panel="price">
-    <form class="card booking-form" data-form="price">
-      <div class="fields fields-2">
-        <label class="field">Страна<select class="input" name="country">$country_options</select></label>
-        <label class="field">Тип отеля<select class="input" name="hotel">$hotel_options</select></label>
-        <label class="field">Дата заезда<input class="input" type="date" name="arrival_date" value="$default_date" required></label>
-        <label class="field">Дней до заезда при бронировании<input class="input" type="number" name="lead_time" min="0" step="1" value="30" required></label>
-      </div>
-      <div class="fields fields-3">
-        <label class="field">Ночей в будни<input class="input" type="number" name="stays_in_week_nights" min="0" step="1" value="1" required></label>
-        <label class="field">Ночей в выходные<input class="input" type="number" name="stays_in_weekend_nights" min="0" step="1" value="0" required></label>
-        <label class="field">Питание<select class="input" name="meal">$meal_options</select></label>
-        <label class="field">Взрослые<input class="input" type="number" name="adults" min="1" step="1" value="2" required></label>
-        <label class="field">Дети<input class="input" type="number" name="children" min="0" step="1" value="0" required></label>
-        <label class="field">Младенцы<input class="input" type="number" name="babies" min="0" step="1" value="0" required></label>
-      </div>
-      <footer class="form-footer">
-        <button class="button button--primary" type="submit">Оценить стоимость $arrow</button>
-      </footer>
-    </form>
-    <div class="results" aria-live="polite">
-      <p class="message" data-result="price-message" hidden></p>
-      <section class="card result-card" data-result="price-card" hidden>
-        <h2 data-result="country"></h2>
-        <dl class="metrics">
-          <div><dt>Оценка за ночь</dt><dd data-result="adjusted"></dd></div>
-          <div><dt>База в Португалии</dt><dd data-result="base"></dd></div>
-          <div><dt>Коэффициент страны</dt><dd data-result="factor"></dd></div>
-        </dl>
-        <div class="result-note">
-          $info <p>Историческая учебная оценка в эквиваленте евро. Актуальную цену уточняйте у отеля.<span data-result="adjustment-note" hidden> Точность страновой поправки требует независимой проверки.</span></p>
-        </div>
-        <p class="message" data-level="warning" data-result="extrapolation" hidden>Некоторые параметры выходят за диапазон обучающих данных. Оценка менее надёжна.</p>
-      </section>
-    </div>
-  </section>
-
-  <section id="view-review" role="tabpanel" aria-labelledby="tab-review" data-panel="review" hidden>
-    <form class="card booking-form" data-form="review">
-      <label class="field">Отзыв об отеле на английском<textarea class="input" name="review" rows="7"></textarea></label>
-      <footer class="form-footer">
-        <button class="button button--primary" type="submit">Определить тональность $arrow</button>
-      </footer>
-    </form>
-    <div class="results" aria-live="polite">
-      <p class="message" data-result="review-message" hidden></p>
-      <section class="card result-card" data-result="review-card" hidden>
-        <dl class="metrics"><div><dt>Тональность</dt><dd data-result="sentiment"></dd></div></dl>
-        <p class="result-note" data-result="confidence"></p>
-      </section>
-    </div>
-  </section>
+  <section id="view-price" role="tabpanel" aria-labelledby="tab-price" data-panel="price"><form class="card booking-form" data-form="price"><div class="fields fields-2"><label class="field" data-i18n-label="country">Country<select class="input" name="country">$country_options</select></label><label class="field" data-i18n-label="hotel">Hotel type<select class="input" name="hotel">$hotel_options</select></label><label class="field" data-i18n-label="arrival">Arrival date<input class="input" type="date" name="arrival_date" value="$default_date" required></label><label class="field" data-i18n-label="lead">Lead time<input class="input" type="number" name="lead_time" min="0" step="1" value="30" required></label></div><div class="fields fields-3"><label class="field" data-i18n-label="week_nights">Week nights<input class="input" type="number" name="stays_in_week_nights" min="0" step="1" value="1" required></label><label class="field" data-i18n-label="weekend_nights">Weekend nights<input class="input" type="number" name="stays_in_weekend_nights" min="0" step="1" value="0" required></label><label class="field" data-i18n-label="meal">Meal plan<select class="input" name="meal">$meal_options</select></label><label class="field" data-i18n-label="adults">Adults<input class="input" type="number" name="adults" min="1" step="1" value="2" required></label><label class="field" data-i18n-label="children">Children<input class="input" type="number" name="children" min="0" step="1" value="0" required></label><label class="field" data-i18n-label="babies">Babies<input class="input" type="number" name="babies" min="0" step="1" value="0" required></label></div><footer class="form-footer"><button class="button button--primary" type="submit" data-i18n="estimate_button">Estimate accommodation $arrow</button></footer></form><div class="results" aria-live="polite"><p class="message" data-result="price-message" hidden></p><section class="card result-card" data-result="price-card" hidden><h2 data-result="country"></h2><dl class="metrics"><div><dt data-i18n="nightly">Nightly estimate</dt><dd data-result="adjusted"></dd></div><div><dt data-i18n="total">Total estimate</dt><dd data-result="total"></dd></div><div><dt data-i18n="base">Portugal baseline</dt><dd data-result="base"></dd></div><div><dt data-i18n="factor">Country factor</dt><dd data-result="factor"></dd></div></dl><p class="result-note" data-i18n="price_disclaimer">Historical educational estimate in EUR, not a live hotel quote.</p><p class="message" data-level="warning" data-result="extrapolation" hidden data-i18n="extrapolation">Some inputs are outside the training range; reliability may be lower.</p></section></div></section>
+  <section id="view-review" role="tabpanel" aria-labelledby="tab-review" data-panel="review" hidden><form class="card booking-form" data-form="review"><label class="field" data-i18n-label="review_label">Hotel review in English<textarea class="input" name="review" rows="7"></textarea></label><footer class="form-footer"><button class="button button--primary" type="submit" data-i18n="sentiment_button">Classify sentiment $arrow</button></footer></form><div class="results" aria-live="polite"><p class="message" data-result="review-message" hidden></p><section class="card result-card" data-result="review-card" hidden><dl class="metrics"><div><dt data-i18n="sentiment">Sentiment</dt><dd data-result="sentiment"></dd></div></dl><p class="result-note" data-result="confidence"></p></section></div></section>
+  <section id="view-rag" role="tabpanel" aria-labelledby="tab-rag" data-panel="rag" hidden><form class="card booking-form" data-form="rag"><div class="fields fields-2"><label class="field" data-i18n-label="destination">Destination<select class="input" name="destination">$country_options</select></label><label class="field" data-i18n-label="citizenship">Citizenship<select class="input" name="citizenship" required><option value="">Select citizenship</option>$citizenship_options</select></label><label class="field" data-i18n-label="passport">Passport type<select class="input" name="passport_type"><option value="ordinary">Ordinary passport</option><option value="diplomatic">Diplomatic passport</option></select></label><label class="field" data-i18n-label="purpose">Purpose<select class="input" name="purpose"><option value="tourism">Tourism</option><option value="work">Work</option></select></label><label class="field" data-i18n-label="answer_language">Answer language<select class="input" name="language"><option value="en">English</option><option value="ru">Русский</option></select></label><label class="field" data-i18n-label="travel_date">Travel date (optional)<input class="input" type="date" name="start_date"></label></div><label class="field" data-i18n-label="travel_question">Travel question<textarea class="input" name="question" rows="4" required placeholder="What entry rule should I check?"></textarea></label><p class="result-note" data-i18n="coverage_note">The list is a convenience selector; verified RAG coverage depends on destination and evidence.</p><footer class="form-footer"><button class="button button--primary" type="submit" data-i18n="guidance_button">Get grounded guidance $arrow</button></footer></form><div class="results" aria-live="polite"><p class="message" data-result="rag-message" hidden></p><section class="card result-card" data-result="rag-card" hidden><h2 data-result="rag-status"></h2><p data-result="rag-answer"></p><div data-result="rag-citations"></div><p class="result-note" data-result="rag-limitations"></p></section></div></section>
+  <section id="view-combined" role="tabpanel" aria-labelledby="tab-combined" data-panel="combined" hidden><form class="card booking-form" data-form="combined"><div class="fields fields-2"><label class="field" data-i18n-label="destination">Destination<select class="input" name="country">$country_options</select></label><label class="field" data-i18n-label="arrival">Arrival date<input class="input" type="date" name="arrival_date" value="$default_date" required></label><label class="field" data-i18n-label="hotel">Hotel type<select class="input" name="hotel">$hotel_options</select></label><label class="field" data-i18n-label="meal">Meal plan<select class="input" name="meal">$meal_options</select></label><label class="field" data-i18n-label="citizenship">Citizenship<select class="input" name="citizenship" required><option value="">Select citizenship</option>$citizenship_options</select></label><label class="field" data-i18n-label="answer_language">Answer language<select class="input" name="language"><option value="en">English</option><option value="ru">Русский</option></select></label></div><div class="fields fields-3"><label class="field" data-i18n-label="lead">Lead time<input class="input" type="number" name="lead_time" min="0" value="30" required></label><label class="field" data-i18n-label="week_nights">Week nights<input class="input" type="number" name="stays_in_week_nights" min="0" value="1" required></label><label class="field" data-i18n-label="weekend_nights">Weekend nights<input class="input" type="number" name="stays_in_weekend_nights" min="0" value="0" required></label><label class="field" data-i18n-label="adults">Adults<input class="input" type="number" name="adults" min="1" value="2" required></label><label class="field" data-i18n-label="children">Children<input class="input" type="number" name="children" min="0" value="0" required></label><label class="field" data-i18n-label="babies">Babies<input class="input" type="number" name="babies" min="0" value="0" required></label></div><label class="field" data-i18n-label="regulatory_question">Regulatory question<textarea class="input" name="question" rows="3" required placeholder="What entry rule should I check?"></textarea></label><p class="result-note scope-note" data-i18n="scope_note">RAG scope: ordinary passports and tourism only. Unsupported profiles are clarified or declined.</p><footer class="form-footer"><button class="button button--primary" type="submit" data-i18n="combined_button">Run combined assistant $arrow</button></footer></form><div class="results" aria-live="polite"><p class="message" data-result="combined-message" hidden></p><section class="card result-card" data-result="combined-card" hidden><h2 data-i18n="accommodation">Accommodation estimate</h2><p data-result="combined-price"></p><h2 data-i18n="guidance">Regulatory guidance</h2><p data-result="combined-rag"></p><div data-result="combined-citations"></div></section></div></section>
 </main>

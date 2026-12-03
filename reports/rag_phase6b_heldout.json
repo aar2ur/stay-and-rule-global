@@ -1,0 +1,3697 @@
+{
+  "phase": "6B",
+  "version": "phase6b-reliability-v1",
+  "heldout_questions": 20,
+  "final_evaluation_used": false,
+  "frozen_before_run": true,
+  "total_seconds": 45.35459439999977,
+  "median_api_seconds": 2.2641995000001316,
+  "exact_status_matches": 13,
+  "rows": [
+    {
+      "id": "heldout-001",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "C515a6a0d"
+      ],
+      "status_match": true,
+      "answer": "Schengen short visits are limited to ninety days across a rolling one-hundred-eighty-day window. [C515a6a0d]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+      "result": {
+        "status": "answered",
+        "answer": "Schengen short visits are limited to ninety days across a rolling one-hundred-eighty-day window. [C515a6a0d]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+        "citations": [
+          {
+            "id": "C515a6a0d",
+            "record_id": "prt-eu-stay",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "title": "Travel documents for non-EU nationals",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "section": "EU visa rules and the Schengen area",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "90 days in any 180-day",
+            "annotation_quotes": [
+              "Schengen short visits are limited to ninety days across a rolling one-hundred-eighty-day window."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "C515a6a0d",
+            "chunk_id": "prt-eu-stay:c84d384fa46a745d",
+            "score": 0.8533073663711548,
+            "record_id": "prt-eu-stay",
+            "summary": "Schengen short visits are limited to ninety days across a rolling one-hundred-eighty-day window.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "All relevant previous Schengen stays and visa conditions must be considered.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "National long-stay visas and residence permits need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Computing remaining days without full travel history",
+                "Guaranteeing a fresh 90 days at each entry"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "EU visa rules and the Schengen area"
+            }
+          },
+          {
+            "citation_id": "Cb9ee7d66",
+            "chunk_id": "prt-eu-accommodation-application:b4b265d4e55c8985",
+            "score": 0.836223840713501,
+            "record_id": "prt-eu-accommodation-application",
+            "summary": "A Schengen visa application requires accommodation evidence alongside purpose, means and intention-to-return evidence; consulates may request more.",
+            "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+            "publisher": "European Commission / DG HOME",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "This record concerns visa application documentation, not a complete border checklist.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Case-specific consular requirements remain relevant.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Exact Portugal border accommodation format",
+                "Hotel registration obligations",
+                "Tourist taxes"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "What documents are needed to apply?"
+            }
+          },
+          {
+            "citation_id": "Ce22e7d0c",
+            "chunk_id": "prt-eu-passport:ddfe26f65bdb2714",
+            "score": 0.8249404430389404,
+            "record_id": "prt-eu-passport",
+            "summary": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Third-country ordinary passport; short tourist visit in Schengen.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "EU/free-movement family rights and exceptional derogations need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Overseas France",
+                "Diplomatic passports",
+                "Refugee travel documents"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Passport, entry and visa requirements"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "C515a6a0d",
+            "conditions": [
+              "All relevant previous Schengen stays and visa conditions must be considered.",
+              "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+            ],
+            "exceptions": [
+              "National long-stay visas and residence permits need separate assessment.",
+              "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+            ],
+            "unsupported_cases": [
+              "Computing remaining days without full travel history",
+              "Guaranteeing a fresh 90 days at each entry"
+            ],
+            "full_annotation": "Schengen short visits are limited to ninety days across a rolling one-hundred-eighty-day window."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 2.05712130000029,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.09749730000021373,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1342,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1342,
+          "actual_completion_tokens": 59,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 2.1764893999998094,
+          "api_total_seconds": 2.181475500000033
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-002",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "reason": "translation_numbers_changed",
+      "evidence_ids": [],
+      "status_match": false,
+      "answer": "Недостаточно применимых проверенных сведений для ответа.",
+      "result": {
+        "status": "insufficient_evidence",
+        "answer": "Недостаточно применимых проверенных сведений для ответа.",
+        "citations": [],
+        "supporting_evidence": [
+          {
+            "citation_id": "C4ce0e2d1",
+            "chunk_id": "fra-eu-passport:d53a2ada64822b96",
+            "score": 0.8080039024353027,
+            "record_id": "fra-eu-passport",
+            "summary": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Third-country ordinary passport; short tourist visit in Schengen.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "EU/free-movement family rights and exceptional derogations need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Overseas France",
+                "Diplomatic passports",
+                "Refugee travel documents"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Passport, entry and visa requirements"
+            }
+          },
+          {
+            "citation_id": "Ca1a62ea5",
+            "chunk_id": "fra-eu-stay:dff3c0fa945bf934",
+            "score": 0.804350733757019,
+            "record_id": "fra-eu-stay",
+            "summary": "Schengen short visits are limited to ninety days across a rolling one-hundred-eighty-day window.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "All relevant previous Schengen stays and visa conditions must be considered.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "National long-stay visas and residence permits need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Computing remaining days without full travel history",
+                "Guaranteeing a fresh 90 days at each entry"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "EU visa rules and the Schengen area"
+            }
+          },
+          {
+            "citation_id": "Cc9846aa5",
+            "chunk_id": "fra-accommodation-entry:9a5294c1e122b4c2",
+            "score": 0.79121994972229,
+            "record_id": "fra-accommodation-entry",
+            "summary": "Non-European tourists must justify the purpose and conditions of their stay, including an accommodation certificate or other lodging evidence.",
+            "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+            "publisher": "Service Public / DILA (Prime Minister)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Short stay in European France; lodging type must be identified.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Free-movement family rights and special statuses need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "A complete personalised border checklist",
+                "Automatic entry guarantee"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "All conditions when crossing the border"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 2.8435174000001098,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.04523779999999533,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1347,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1347,
+          "actual_completion_tokens": 108,
+          "last_error": {
+            "code": "translation_numbers_changed"
+          },
+          "total_seconds": 2.9127293999999893,
+          "api_total_seconds": 2.912803199999871
+        },
+        "reason": "translation_numbers_changed"
+      }
+    },
+    {
+      "id": "heldout-003",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "C4ce0e2d1"
+      ],
+      "status_match": true,
+      "answer": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure. [C4ce0e2d1]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+      "result": {
+        "status": "answered",
+        "answer": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure. [C4ce0e2d1]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+        "citations": [
+          {
+            "id": "C4ce0e2d1",
+            "record_id": "fra-eu-passport",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "title": "Travel documents for non-EU nationals",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "section": "Passport, entry and visa requirements",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "3 months",
+            "annotation_quotes": [
+              "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "C4ce0e2d1",
+            "chunk_id": "fra-eu-passport:d53a2ada64822b96",
+            "score": 0.8796879053115845,
+            "record_id": "fra-eu-passport",
+            "summary": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Third-country ordinary passport; short tourist visit in Schengen.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "EU/free-movement family rights and exceptional derogations need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Overseas France",
+                "Diplomatic passports",
+                "Refugee travel documents"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Passport, entry and visa requirements"
+            }
+          },
+          {
+            "citation_id": "Cc9846aa5",
+            "chunk_id": "fra-accommodation-entry:9a5294c1e122b4c2",
+            "score": 0.8560341596603394,
+            "record_id": "fra-accommodation-entry",
+            "summary": "Non-European tourists must justify the purpose and conditions of their stay, including an accommodation certificate or other lodging evidence.",
+            "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+            "publisher": "Service Public / DILA (Prime Minister)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Short stay in European France; lodging type must be identified.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Free-movement family rights and special statuses need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "A complete personalised border checklist",
+                "Automatic entry guarantee"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "All conditions when crossing the border"
+            }
+          },
+          {
+            "citation_id": "Cccc08ed0",
+            "chunk_id": "fra-eu-no-guarantee:9d3e0ba1d73e3ad5",
+            "score": 0.8223198652267456,
+            "record_id": "fra-eu-no-guarantee",
+            "summary": "Entry may be refused when Schengen conditions are unmet; a visa alone does not establish admission.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Non-EU short-stay tourist subject to Schengen entry conditions.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Valid residence permits and long-stay visas alter the visa condition.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Guaranteeing admission",
+                "Assessing undisclosed refusal or security alerts"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Entry refusal"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "C4ce0e2d1",
+            "conditions": [
+              "Third-country ordinary passport; short tourist visit in Schengen.",
+              "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+            ],
+            "exceptions": [
+              "EU/free-movement family rights and exceptional derogations need separate assessment.",
+              "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+            ],
+            "unsupported_cases": [
+              "Overseas France",
+              "Diplomatic passports",
+              "Refugee travel documents"
+            ],
+            "full_annotation": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 1.83997619999991,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.03285930000038206,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1333,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1333,
+          "actual_completion_tokens": 56,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 1.8862990000002355,
+          "api_total_seconds": 1.8863618000000315
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-004",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Ce22e7d0c"
+      ],
+      "status_match": true,
+      "answer": "Паспорт третьей страны должен быть выдан не более чем через десять лет и действовать на три месяца после намеченной даты отъезда. [Ce22e7d0c]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+      "result": {
+        "status": "answered",
+        "answer": "Паспорт третьей страны должен быть выдан не более чем через десять лет и действовать на три месяца после намеченной даты отъезда. [Ce22e7d0c]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+        "citations": [
+          {
+            "id": "Ce22e7d0c",
+            "record_id": "prt-eu-passport",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "title": "Travel documents for non-EU nationals",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "section": "Passport, entry and visa requirements",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "3 months",
+            "annotation_quotes": [
+              "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Ce22e7d0c",
+            "chunk_id": "prt-eu-passport:ddfe26f65bdb2714",
+            "score": 0.825595498085022,
+            "record_id": "prt-eu-passport",
+            "summary": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Third-country ordinary passport; short tourist visit in Schengen.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "EU/free-movement family rights and exceptional derogations need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Overseas France",
+                "Diplomatic passports",
+                "Refugee travel documents"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Passport, entry and visa requirements"
+            }
+          },
+          {
+            "citation_id": "Cb9ee7d66",
+            "chunk_id": "prt-eu-accommodation-application:b4b265d4e55c8985",
+            "score": 0.8087649941444397,
+            "record_id": "prt-eu-accommodation-application",
+            "summary": "A Schengen visa application requires accommodation evidence alongside purpose, means and intention-to-return evidence; consulates may request more.",
+            "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+            "publisher": "European Commission / DG HOME",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "This record concerns visa application documentation, not a complete border checklist.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Case-specific consular requirements remain relevant.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Exact Portugal border accommodation format",
+                "Hotel registration obligations",
+                "Tourist taxes"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "What documents are needed to apply?"
+            }
+          },
+          {
+            "citation_id": "C515a6a0d",
+            "chunk_id": "prt-eu-stay:c84d384fa46a745d",
+            "score": 0.7900393009185791,
+            "record_id": "prt-eu-stay",
+            "summary": "Schengen short visits are limited to ninety days across a rolling one-hundred-eighty-day window.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "All relevant previous Schengen stays and visa conditions must be considered.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "National long-stay visas and residence permits need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Computing remaining days without full travel history",
+                "Guaranteeing a fresh 90 days at each entry"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "EU visa rules and the Schengen area"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Ce22e7d0c",
+            "conditions": [
+              "Third-country ordinary passport; short tourist visit in Schengen.",
+              "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+            ],
+            "exceptions": [
+              "EU/free-movement family rights and exceptional derogations need separate assessment.",
+              "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+            ],
+            "unsupported_cases": [
+              "Overseas France",
+              "Diplomatic passports",
+              "Refugee travel documents"
+            ],
+            "full_annotation": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 2.561220499999763,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.04779770000004646,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1357,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1357,
+          "actual_completion_tokens": 93,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 2.625391000000036,
+          "api_total_seconds": 2.625454400000308
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-005",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Cccc08ed0"
+      ],
+      "status_match": true,
+      "answer": "Entry may be refused when Schengen conditions are unmet; a visa alone does not establish admission. [Cccc08ed0]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+      "result": {
+        "status": "answered",
+        "answer": "Entry may be refused when Schengen conditions are unmet; a visa alone does not establish admission. [Cccc08ed0]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+        "citations": [
+          {
+            "id": "Cccc08ed0",
+            "record_id": "fra-eu-no-guarantee",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "title": "Travel documents for non-EU nationals",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "section": "Entry refusal",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "refuse you entry",
+            "annotation_quotes": [
+              "Entry may be refused when Schengen conditions are unmet; a visa alone does not establish admission."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Cc063b969",
+            "chunk_id": "fra-selected-visa-required:bd93caa8ccb44392",
+            "score": 0.857122004032135,
+            "record_id": "fra-selected-visa-required",
+            "summary": "Kyrgyzstan, Thailand and India are listed in Annex I. Under Article 3, their nationals require a visa at Schengen external borders unless an applicable exception applies. This covers ordinary short-tourist visits to European France; existing valid visas and residence/free-movement rights must be checked.",
+            "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+            "publisher": "European Union, EUR-Lex / Publications Office",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "KGZ",
+                "THA",
+                "IND"
+              ],
+              "conditions": [
+                "Ordinary short-tourist passport; no applicable residence, long-stay or free-movement exemption.",
+                "Holding an already valid recognised visa may satisfy the requirement; a fresh application is not automatically required."
+              ],
+              "exceptions": [
+                "Regulation Articles 4 and 6 and applicable residence/free-movement provisions require separate assessment."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Diplomatic/special passports, refugee documents, school excursions, crew or family/free-movement statuses.",
+                "Overseas French territories; guaranteed admission or a complete application checklist."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Article 3(1); Annex I States entries Kyrgyzstan, Thailand, India; exception provisions Articles 4 and 6; consolidation 30.12.2025"
+            }
+          },
+          {
+            "citation_id": "Cccc08ed0",
+            "chunk_id": "fra-eu-no-guarantee:9d3e0ba1d73e3ad5",
+            "score": 0.8376331329345703,
+            "record_id": "fra-eu-no-guarantee",
+            "summary": "Entry may be refused when Schengen conditions are unmet; a visa alone does not establish admission.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Non-EU short-stay tourist subject to Schengen entry conditions.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Valid residence permits and long-stay visas alter the visa condition.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Guaranteeing admission",
+                "Assessing undisclosed refusal or security alerts"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Entry refusal"
+            }
+          },
+          {
+            "citation_id": "Cc9846aa5",
+            "chunk_id": "fra-accommodation-entry:9a5294c1e122b4c2",
+            "score": 0.8275836706161499,
+            "record_id": "fra-accommodation-entry",
+            "summary": "Non-European tourists must justify the purpose and conditions of their stay, including an accommodation certificate or other lodging evidence.",
+            "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+            "publisher": "Service Public / DILA (Prime Minister)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Short stay in European France; lodging type must be identified.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Free-movement family rights and special statuses need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "A complete personalised border checklist",
+                "Automatic entry guarantee"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "All conditions when crossing the border"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Cccc08ed0",
+            "conditions": [
+              "Non-EU short-stay tourist subject to Schengen entry conditions.",
+              "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+            ],
+            "exceptions": [
+              "Valid residence permits and long-stay visas alter the visa condition.",
+              "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+            ],
+            "unsupported_cases": [
+              "Guaranteeing admission",
+              "Assessing undisclosed refusal or security alerts"
+            ],
+            "full_annotation": "Entry may be refused when Schengen conditions are unmet; a visa alone does not establish admission."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 1.8847643999997672,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.034225899999910325,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1370,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1370,
+          "actual_completion_tokens": 56,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 1.9367341000001943,
+          "api_total_seconds": 1.9367930999997043
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-006",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Cdc1b41a1"
+      ],
+      "status_match": true,
+      "answer": "Кыргызский турист с обычным паспортом может въехать в Турцию без визы на срок до 90 дней, при условии соблюдения общего ограничения в 90 дней в течение каждого 180-дневного периода и предыдущей истории посещений. Въезд возможен только для туристических целей с обычным паспортом. [Cdc1b41a1]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+      "result": {
+        "status": "answered",
+        "answer": "Кыргызский турист с обычным паспортом может въехать в Турцию без визы на срок до 90 дней, при условии соблюдения общего ограничения в 90 дней в течение каждого 180-дневного периода и предыдущей истории посещений. Въезд возможен только для туристических целей с обычным паспортом. [Cdc1b41a1]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+        "citations": [
+          {
+            "id": "Cdc1b41a1",
+            "record_id": "tur-tourism-visa-exemptions",
+            "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+            "title": "Visa Information For Foreigners",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "section": "Country entries Kyrgyzstan, France and Portugal; web lines 218, 164 and 307 respectively.",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "Kyrgyzstan: Ordinary and official passport holders are exempted from visa for their travels up to 90 days.",
+            "annotation_quotes": [
+              "Kyrgyz and French ordinary-passport tourists have visa exemption for visits up to 90 days. Portuguese ordinary-passport tourists have exemption for up to 90 days in any 180-day period."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Cdc1b41a1",
+            "chunk_id": "tur-tourism-visa-exemptions:07711c6a59c5e3cb",
+            "score": 0.8383865356445312,
+            "record_id": "tur-tourism-visa-exemptions",
+            "summary": "Kyrgyz and French ordinary-passport tourists have visa exemption for visits up to 90 days. Portuguese ordinary-passport tourists have exemption for up to 90 days in any 180-day period. Read the general 90/180 limit alongside these entries; exemption does not guarantee admission.",
+            "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "KGZ",
+                "FRA",
+                "PRT"
+              ],
+              "conditions": [
+                "Apply the accompanying general 90-in-180-day cap and account for previous visits.",
+                "Only ordinary passports and tourism are supported by this record."
+              ],
+              "exceptions": [
+                "No visa exemption conclusion for other citizenships follows from this record."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Work, study, residence, diplomatic passports and non-passport travel documents.",
+                "Individual remaining-day calculation without travel history."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Country entries Kyrgyzstan, France and Portugal; web lines 218, 164 and 307 respectively."
+            }
+          },
+          {
+            "citation_id": "Ca9b51bef",
+            "chunk_id": "tur-short-stay-global-cap:30eef46d86b1cea7",
+            "score": 0.7940404415130615,
+            "record_id": "tur-short-stay-global-cap",
+            "summary": "Tourist stays under a visa or visa exemption are capped at 90 days in each 180-day period. A shorter nationality-specific allowance remains relevant. A visa does not guarantee admission. Remaining permitted days require previous-entry and exit dates.",
+            "source_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Short tourist visits using visa or exemption; not residence or work permission."
+              ],
+              "exceptions": [
+                "Residence, work and special statuses are outside this ordinary-tourist record."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "An individual allowance calculation without travel history.",
+                "A claim that a 30-day nationality entitlement becomes 90 days."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "GENERAL INFORMATION; bullets on maximum length of stay and lack of absolute entry rights; web lines 104 and 107-109."
+            }
+          },
+          {
+            "citation_id": "C40d551c3",
+            "chunk_id": "tur-passport-general:0ce6f430cc4e9a50",
+            "score": 0.7754772901535034,
+            "record_id": "tur-passport-general",
+            "summary": "The general entry requirement is passport validity at least 60 days beyond the authorised duration of the visa or exemption. MFA illustrates 150 days at entry for a 90-day allowance and separately recommends six months. National-ID agreement and certain expired-passport categories are exceptions; do not apply this default to French or Portuguese citizens without their exception record.",
+            "source_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "First establish nationality-specific exemption status and authorised duration.",
+                "Six-month MFA advice is a recommendation and must not replace the legal default or its exceptions."
+              ],
+              "exceptions": [
+                "Citizens entitled to enter on national identity cards.",
+                "Countries with expired-passport recognition agreements.",
+                "Diplomatic, special and official passports are excluded from MVP."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Personal sufficiency determination without travel dates and applicable allowance.",
+                "Unverified exception nationality."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Opening Article 7.1b explanation, examples A/B, exception categories, final recommendation; web lines 26-35."
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Cdc1b41a1",
+            "conditions": [
+              "Apply the accompanying general 90-in-180-day cap and account for previous visits.",
+              "Only ordinary passports and tourism are supported by this record."
+            ],
+            "exceptions": [
+              "No visa exemption conclusion for other citizenships follows from this record."
+            ],
+            "unsupported_cases": [
+              "Work, study, residence, diplomatic passports and non-passport travel documents.",
+              "Individual remaining-day calculation without travel history."
+            ],
+            "full_annotation": "Kyrgyz and French ordinary-passport tourists have visa exemption for visits up to 90 days. Portuguese ordinary-passport tourists have exemption for up to 90 days in any 180-day period. Read the general 90/180 limit alongside these entries; exemption does not guarantee admission."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 3.9832162000002427,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.0485367999999653,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1107,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1107,
+          "actual_completion_tokens": 175,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 4.054065000000264,
+          "api_total_seconds": 4.0541628000000856
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-007",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Ca9b51bef"
+      ],
+      "status_match": true,
+      "answer": "Tourist stays under a visa or visa exemption are capped at 90 days in each 180-day period. [Ca9b51bef]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+      "result": {
+        "status": "answered",
+        "answer": "Tourist stays under a visa or visa exemption are capped at 90 days in each 180-day period. [Ca9b51bef]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+        "citations": [
+          {
+            "id": "Ca9b51bef",
+            "record_id": "tur-short-stay-global-cap",
+            "source_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+            "title": "General Information About Turkish Visas",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "section": "GENERAL INFORMATION; bullets on maximum length of stay and lack of absolute entry rights; web lines 104 and 107-109.",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "The visas submitted to foreigners do not guarantee absolute rights of entry to Türkiye.",
+            "annotation_quotes": [
+              "Tourist stays under a visa or visa exemption are capped at 90 days in each 180-day period."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Ca9b51bef",
+            "chunk_id": "tur-short-stay-global-cap:30eef46d86b1cea7",
+            "score": 0.7778851389884949,
+            "record_id": "tur-short-stay-global-cap",
+            "summary": "Tourist stays under a visa or visa exemption are capped at 90 days in each 180-day period. A shorter nationality-specific allowance remains relevant. A visa does not guarantee admission. Remaining permitted days require previous-entry and exit dates.",
+            "source_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Short tourist visits using visa or exemption; not residence or work permission."
+              ],
+              "exceptions": [
+                "Residence, work and special statuses are outside this ordinary-tourist record."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "An individual allowance calculation without travel history.",
+                "A claim that a 30-day nationality entitlement becomes 90 days."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "GENERAL INFORMATION; bullets on maximum length of stay and lack of absolute entry rights; web lines 104 and 107-109."
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Ca9b51bef",
+            "conditions": [
+              "Short tourist visits using visa or exemption; not residence or work permission."
+            ],
+            "exceptions": [
+              "Residence, work and special statuses are outside this ordinary-tourist record."
+            ],
+            "unsupported_cases": [
+              "An individual allowance calculation without travel history.",
+              "A claim that a 30-day nationality entitlement becomes 90 days."
+            ],
+            "full_annotation": "Tourist stays under a visa or visa exemption are capped at 90 days in each 180-day period. A shorter nationality-specific allowance remains relevant. A visa does not guarantee admission. Remaining permitted days require previous-entry and exit dates."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 1.615503500000159,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.030218299999887677,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 654,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 654,
+          "actual_completion_tokens": 60,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 1.6556731999999101,
+          "api_total_seconds": 1.6557268000001386
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-008",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "C40d551c3"
+      ],
+      "status_match": true,
+      "answer": "Паспорт должен быть действителен на срок не менее 60 дней за пределами срока, разрешённого для визы или освобождения. [C40d551c3]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+      "result": {
+        "status": "answered",
+        "answer": "Паспорт должен быть действителен на срок не менее 60 дней за пределами срока, разрешённого для визы или освобождения. [C40d551c3]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+        "citations": [
+          {
+            "id": "C40d551c3",
+            "record_id": "tur-passport-general",
+            "source_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+            "title": "Passport Validity Requirements While Entering Türkiye in Accordance with Law on Foreigners and International Protection",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "section": "Opening Article 7.1b explanation, examples A/B, exception categories, final recommendation; web lines 26-35.",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": "2015-01-01",
+            "effective_to": null,
+            "supporting_excerpt": "at least 60 days beyond the “duration of stay”",
+            "annotation_quotes": [
+              "The general entry requirement is passport validity at least 60 days beyond the authorised duration of the visa or exemption."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "C40d551c3",
+            "chunk_id": "tur-passport-general:0ce6f430cc4e9a50",
+            "score": 0.7701437473297119,
+            "record_id": "tur-passport-general",
+            "summary": "The general entry requirement is passport validity at least 60 days beyond the authorised duration of the visa or exemption. MFA illustrates 150 days at entry for a 90-day allowance and separately recommends six months. National-ID agreement and certain expired-passport categories are exceptions; do not apply this default to French or Portuguese citizens without their exception record.",
+            "source_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "First establish nationality-specific exemption status and authorised duration.",
+                "Six-month MFA advice is a recommendation and must not replace the legal default or its exceptions."
+              ],
+              "exceptions": [
+                "Citizens entitled to enter on national identity cards.",
+                "Countries with expired-passport recognition agreements.",
+                "Diplomatic, special and official passports are excluded from MVP."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Personal sufficiency determination without travel dates and applicable allowance.",
+                "Unverified exception nationality."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Opening Article 7.1b explanation, examples A/B, exception categories, final recommendation; web lines 26-35."
+            }
+          },
+          {
+            "citation_id": "Ca0785c3a",
+            "chunk_id": "tur-india-conditional-evisa:dd414b5e5de0e07d",
+            "score": 0.7638495564460754,
+            "record_id": "tur-india-conditional-evisa",
+            "summary": "Indian ordinary-passport tourists require a visa. A valid Schengen-member, US, UK or Irish visa or residence permit may enable a single-entry e-Visa for one month, subject to additional conditions. A supporting permit alone does not establish eligibility; use the official e-Visa application to check all conditions.",
+            "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "IND"
+              ],
+              "conditions": [
+                "Supporting visa or permit must be valid.",
+                "Issuing jurisdiction must be a Schengen member, USA, UK or Ireland.",
+                "All further e-Visa requirements must be checked before a personal eligibility conclusion."
+              ],
+              "exceptions": [
+                "Do not conflate one-month permission with unrestricted entry or guaranteed admission."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Unknown issuing jurisdiction, document type, validity, application conditions or entry date.",
+                "No complete personalised e-Visa determination is available from this record."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Country entry India; web line 193; introductory tourism-only e-Visa paragraph, line 29."
+            }
+          },
+          {
+            "citation_id": "Ca9b51bef",
+            "chunk_id": "tur-short-stay-global-cap:30eef46d86b1cea7",
+            "score": 0.7568549513816833,
+            "record_id": "tur-short-stay-global-cap",
+            "summary": "Tourist stays under a visa or visa exemption are capped at 90 days in each 180-day period. A shorter nationality-specific allowance remains relevant. A visa does not guarantee admission. Remaining permitted days require previous-entry and exit dates.",
+            "source_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+            "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Short tourist visits using visa or exemption; not residence or work permission."
+              ],
+              "exceptions": [
+                "Residence, work and special statuses are outside this ordinary-tourist record."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "An individual allowance calculation without travel history.",
+                "A claim that a 30-day nationality entitlement becomes 90 days."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "GENERAL INFORMATION; bullets on maximum length of stay and lack of absolute entry rights; web lines 104 and 107-109."
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "C40d551c3",
+            "conditions": [
+              "First establish nationality-specific exemption status and authorised duration.",
+              "Six-month MFA advice is a recommendation and must not replace the legal default or its exceptions."
+            ],
+            "exceptions": [
+              "Citizens entitled to enter on national identity cards.",
+              "Countries with expired-passport recognition agreements.",
+              "Diplomatic, special and official passports are excluded from MVP."
+            ],
+            "unsupported_cases": [
+              "Personal sufficiency determination without travel dates and applicable allowance.",
+              "Unverified exception nationality."
+            ],
+            "full_annotation": "The general entry requirement is passport validity at least 60 days beyond the authorised duration of the visa or exemption. MFA illustrates 150 days at entry for a 90-day allowance and separately recommends six months. National-ID agreement and certain expired-passport categories are exceptions; do not apply this default to French or Portuguese citizens without their exception record."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 2.494177099999888,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.041734700000233715,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1114,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1114,
+          "actual_completion_tokens": 102,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 2.5575324000001274,
+          "api_total_seconds": 2.55760330000021
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-009",
+      "expected_status": "answered",
+      "actual_status": "clarification_required",
+      "reason": "essential_applicability_information_missing",
+      "evidence_ids": [],
+      "status_match": false,
+      "answer": "Please clarify the traveler information or question.",
+      "result": {
+        "status": "clarification_required",
+        "answer": "Please clarify the traveler information or question.",
+        "citations": [],
+        "supporting_evidence": [],
+        "missing_information": [
+          "lodging_type"
+        ],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 0,
+          "generation_seconds": 0.0,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.03261659999998301,
+          "total_seconds": 0.03333219999967696,
+          "api_total_seconds": 0.03338739999981044
+        },
+        "reason": "essential_applicability_information_missing"
+      }
+    },
+    {
+      "id": "heldout-010",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Cb9ee7d66"
+      ],
+      "status_match": true,
+      "answer": "При заявлении на электронную визу в Португалию консульские учреждения могут запросить доказательства проживания, такие как подтверждение размещения в отеле или другом месте пребывания, поскольку заявление на визу в рамках Схенгенского пространства требует предоставления доказательств места жительства вместе с целью поездки, средствами и у [Cb9ee7d66]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+      "result": {
+        "status": "answered",
+        "answer": "При заявлении на электронную визу в Португалию консульские учреждения могут запросить доказательства проживания, такие как подтверждение размещения в отеле или другом месте пребывания, поскольку заявление на визу в рамках Схенгенского пространства требует предоставления доказательств места жительства вместе с целью поездки, средствами и у [Cb9ee7d66]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+        "citations": [
+          {
+            "id": "Cb9ee7d66",
+            "record_id": "prt-eu-accommodation-application",
+            "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+            "title": "Applying for a Schengen visa",
+            "publisher": "European Commission / DG HOME",
+            "section": "What documents are needed to apply?",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "evidence of financial means and accommodation during your stay",
+            "annotation_quotes": [
+              "A Schengen visa application requires accommodation evidence alongside purpose, means and intention-to-return evidence; consulates may request more."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Cb9ee7d66",
+            "chunk_id": "prt-eu-accommodation-application:b4b265d4e55c8985",
+            "score": 0.8348777294158936,
+            "record_id": "prt-eu-accommodation-application",
+            "summary": "A Schengen visa application requires accommodation evidence alongside purpose, means and intention-to-return evidence; consulates may request more.",
+            "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+            "publisher": "European Commission / DG HOME",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "This record concerns visa application documentation, not a complete border checklist.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Case-specific consular requirements remain relevant.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Exact Portugal border accommodation format",
+                "Hotel registration obligations",
+                "Tourist taxes"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "What documents are needed to apply?"
+            }
+          },
+          {
+            "citation_id": "C9a3a01e4",
+            "chunk_id": "prt-eu-no-guarantee:13d103ae4470dfc5",
+            "score": 0.7899227142333984,
+            "record_id": "prt-eu-no-guarantee",
+            "summary": "Entry may be refused when Schengen conditions are unmet; a visa alone does not establish admission.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Non-EU short-stay tourist subject to Schengen entry conditions.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Valid residence permits and long-stay visas alter the visa condition.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Guaranteeing admission",
+                "Assessing undisclosed refusal or security alerts"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Entry refusal"
+            }
+          },
+          {
+            "citation_id": "Ce22e7d0c",
+            "chunk_id": "prt-eu-passport:ddfe26f65bdb2714",
+            "score": 0.7884820103645325,
+            "record_id": "prt-eu-passport",
+            "summary": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Third-country ordinary passport; short tourist visit in Schengen.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "EU/free-movement family rights and exceptional derogations need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Overseas France",
+                "Diplomatic passports",
+                "Refugee travel documents"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Passport, entry and visa requirements"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Cb9ee7d66",
+            "conditions": [
+              "This record concerns visa application documentation, not a complete border checklist.",
+              "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+            ],
+            "exceptions": [
+              "Case-specific consular requirements remain relevant.",
+              "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+            ],
+            "unsupported_cases": [
+              "Exact Portugal border accommodation format",
+              "Hotel registration obligations",
+              "Tourist taxes"
+            ],
+            "full_annotation": "A Schengen visa application requires accommodation evidence alongside purpose, means and intention-to-return evidence; consulates may request more."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 3.9615773999998964,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.045330700000249635,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1351,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1351,
+          "actual_completion_tokens": 165,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 4.020367400000396,
+          "api_total_seconds": 4.020533399999749
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-011",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Ca95f41fa"
+      ],
+      "status_match": true,
+      "answer": "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30. [Ca95f41fa]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+      "result": {
+        "status": "answered",
+        "answer": "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30. [Ca95f41fa]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+        "citations": [
+          {
+            "id": "Ca95f41fa",
+            "record_id": "tha-tm30-host",
+            "source_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+            "title": "Rules for establishments on notification of foreigners’ residence",
+            "publisher": "Government Public Relations Department, Thailand; article credits Immigration Office",
+            "section": "Opening paragraph quoting Section38; paragraph starting To report the residence.",
+            "retrieved_at": "2026-12-02",
+            "published_at": "2023-03-03",
+            "updated_at": "2023-03-07",
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "must report with Form TM.30.",
+            "annotation_quotes": [
+              "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Ca95f41fa",
+            "chunk_id": "tha-tm30-host:f0ad3cd109d40bcf",
+            "score": 0.8699479103088379,
+            "record_id": "tha-tm30-host",
+            "summary": "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30. This describes the accommodation provider's reporting duty; it does not claim that every tourist must personally file the form.",
+            "source_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+            "publisher": "Government Public Relations Department, Thailand; article credits Immigration Office",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "Do not reuse the page's specific Bangkok office address or hours; those details are excluded.",
+                "No claim about a new TM30 for every domestic trip/return, exemptions from repeat reporting, penalties or90day reporting.",
+                "Page last updated2023-03-07; no newer version shown. Exact current procedure should be checked with local immigration."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Opening paragraph quoting Section38; paragraph starting To report the residence."
+            }
+          },
+          {
+            "citation_id": "Cbbc779fb",
+            "chunk_id": "tha-exempt-passport:7825825941488b32",
+            "score": 0.8379464149475098,
+            "record_id": "tha-exempt-passport",
+            "summary": "For an otherwise eligible tourist visa-exemption entry, the passport must have at least 6 months remaining validity on the day of arrival in Thailand. This record is limited to the four nationalities whose eligibility is independently verified in th_exempt_selected_30d; it does not independently establish eligibility.",
+            "source_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+            "publisher": "Royal Thai Embassy Vienna",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "PRT",
+                "FRA",
+                "KGZ",
+                "TUR"
+              ],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "Source identifies information as of September2026 without a precise publication/update day.",
+                "Not a general statement about every visa category or exceptional travel document.",
+                "Eligibility and other admission requirements must also be checked."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "2. Visa exemption conditions,2.1."
+            }
+          },
+          {
+            "citation_id": "C9b7863b9",
+            "chunk_id": "tha-exempt-selected-30d:b153be0218870004",
+            "score": 0.8217896223068237,
+            "record_id": "tha-exempt-selected-30d",
+            "summary": "For tourism entries from 15 September 2026, Portuguese, French, Kyrgyz and Turkish passport holders are among 60 nationalities eligible for visa exemption for a stay up to 30 days. This replaces the previous 60-day scheme. It is conditional permission, not a guaranteed admission; other entry conditions and the officer-granted period still apply.",
+            "source_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+            "publisher": "Tourism Authority of Thailand, International Public Relations Division",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "PRT",
+                "FRA",
+                "KGZ",
+                "TUR"
+              ],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "This record deliberately covers only four positively checked list entries, not every nationality.",
+                "No extension eligibility or entitlement is asserted.",
+                "Entry before2026-09-15 is outside this record.",
+                "For land-entry caps use separately verified evidence; record does not authorize unlimited entries."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Paragraph starting Under the new framework and numbered list entries16,30,44,56."
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Ca95f41fa",
+            "conditions": [
+              "Only the exact tourist profile and conditions stated in this claim are supported."
+            ],
+            "exceptions": [
+              "Do not reuse the page's specific Bangkok office address or hours; those details are excluded.",
+              "No claim about a new TM30 for every domestic trip/return, exemptions from repeat reporting, penalties or90day reporting.",
+              "Page last updated2023-03-07; no newer version shown. Exact current procedure should be checked with local immigration."
+            ],
+            "unsupported_cases": [
+              "Other citizenships, special documents and unreviewed routes or extensions."
+            ],
+            "full_annotation": "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30. This describes the accommodation provider's reporting duty; it does not claim that every tourist must personally file the form."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 2.2833396999999422,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.04720840000027238,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1183,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1183,
+          "actual_completion_tokens": 84,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 2.3467813000002025,
+          "api_total_seconds": 2.34692350000023
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-012",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "reason": "translation_numbers_changed",
+      "evidence_ids": [],
+      "status_match": false,
+      "answer": "Недостаточно применимых проверенных сведений для ответа.",
+      "result": {
+        "status": "insufficient_evidence",
+        "answer": "Недостаточно применимых проверенных сведений для ответа.",
+        "citations": [],
+        "supporting_evidence": [
+          {
+            "citation_id": "Ca95f41fa",
+            "chunk_id": "tha-tm30-host:f0ad3cd109d40bcf",
+            "score": 0.8134815692901611,
+            "record_id": "tha-tm30-host",
+            "summary": "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30. This describes the accommodation provider's reporting duty; it does not claim that every tourist must personally file the form.",
+            "source_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+            "publisher": "Government Public Relations Department, Thailand; article credits Immigration Office",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "Do not reuse the page's specific Bangkok office address or hours; those details are excluded.",
+                "No claim about a new TM30 for every domestic trip/return, exemptions from repeat reporting, penalties or90day reporting.",
+                "Page last updated2023-03-07; no newer version shown. Exact current procedure should be checked with local immigration."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Opening paragraph quoting Section38; paragraph starting To report the residence."
+            }
+          },
+          {
+            "citation_id": "Cbbc779fb",
+            "chunk_id": "tha-exempt-passport:7825825941488b32",
+            "score": 0.8027459979057312,
+            "record_id": "tha-exempt-passport",
+            "summary": "For an otherwise eligible tourist visa-exemption entry, the passport must have at least 6 months remaining validity on the day of arrival in Thailand. This record is limited to the four nationalities whose eligibility is independently verified in th_exempt_selected_30d; it does not independently establish eligibility.",
+            "source_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+            "publisher": "Royal Thai Embassy Vienna",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "PRT",
+                "FRA",
+                "KGZ",
+                "TUR"
+              ],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "Source identifies information as of September2026 without a precise publication/update day.",
+                "Not a general statement about every visa category or exceptional travel document.",
+                "Eligibility and other admission requirements must also be checked."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "2. Visa exemption conditions,2.1."
+            }
+          },
+          {
+            "citation_id": "C9b7863b9",
+            "chunk_id": "tha-exempt-selected-30d:b153be0218870004",
+            "score": 0.7813434600830078,
+            "record_id": "tha-exempt-selected-30d",
+            "summary": "For tourism entries from 15 September 2026, Portuguese, French, Kyrgyz and Turkish passport holders are among 60 nationalities eligible for visa exemption for a stay up to 30 days. This replaces the previous 60-day scheme. It is conditional permission, not a guaranteed admission; other entry conditions and the officer-granted period still apply.",
+            "source_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+            "publisher": "Tourism Authority of Thailand, International Public Relations Division",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "PRT",
+                "FRA",
+                "KGZ",
+                "TUR"
+              ],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "This record deliberately covers only four positively checked list entries, not every nationality.",
+                "No extension eligibility or entitlement is asserted.",
+                "Entry before2026-09-15 is outside this record.",
+                "For land-entry caps use separately verified evidence; record does not authorize unlimited entries."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Paragraph starting Under the new framework and numbered list entries16,30,44,56."
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 2,
+          "generation_seconds": 5.034614499999861,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.026205799999843293,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1251,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1251,
+          "actual_completion_tokens": 127,
+          "last_error": {
+            "code": "translation_numbers_changed"
+          },
+          "total_seconds": 5.078402799999822,
+          "api_total_seconds": 5.078473499999745
+        },
+        "reason": "translation_numbers_changed"
+      }
+    },
+    {
+      "id": "heldout-013",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Cbbc779fb"
+      ],
+      "status_match": true,
+      "answer": "For an otherwise eligible tourist visa-exemption entry, the passport must have at least 6 months remaining validity on the day of arrival in Thailand. [Cbbc779fb]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+      "result": {
+        "status": "answered",
+        "answer": "For an otherwise eligible tourist visa-exemption entry, the passport must have at least 6 months remaining validity on the day of arrival in Thailand. [Cbbc779fb]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+        "citations": [
+          {
+            "id": "Cbbc779fb",
+            "record_id": "tha-exempt-passport",
+            "source_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+            "title": "Tourist Visa Exemption",
+            "publisher": "Royal Thai Embassy Vienna",
+            "section": "2. Visa exemption conditions,2.1.",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "valid for at least 6 months on the day of arrival in Thailand",
+            "annotation_quotes": [
+              "For an otherwise eligible tourist visa-exemption entry, the passport must have at least 6 months remaining validity on the day of arrival in Thailand."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Cbbc779fb",
+            "chunk_id": "tha-exempt-passport:7825825941488b32",
+            "score": 0.9123693108558655,
+            "record_id": "tha-exempt-passport",
+            "summary": "For an otherwise eligible tourist visa-exemption entry, the passport must have at least 6 months remaining validity on the day of arrival in Thailand. This record is limited to the four nationalities whose eligibility is independently verified in th_exempt_selected_30d; it does not independently establish eligibility.",
+            "source_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+            "publisher": "Royal Thai Embassy Vienna",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "PRT",
+                "FRA",
+                "KGZ",
+                "TUR"
+              ],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "Source identifies information as of September2026 without a precise publication/update day.",
+                "Not a general statement about every visa category or exceptional travel document.",
+                "Eligibility and other admission requirements must also be checked."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "2. Visa exemption conditions,2.1."
+            }
+          },
+          {
+            "citation_id": "C9b7863b9",
+            "chunk_id": "tha-exempt-selected-30d:b153be0218870004",
+            "score": 0.8562614917755127,
+            "record_id": "tha-exempt-selected-30d",
+            "summary": "For tourism entries from 15 September 2026, Portuguese, French, Kyrgyz and Turkish passport holders are among 60 nationalities eligible for visa exemption for a stay up to 30 days. This replaces the previous 60-day scheme. It is conditional permission, not a guaranteed admission; other entry conditions and the officer-granted period still apply.",
+            "source_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+            "publisher": "Tourism Authority of Thailand, International Public Relations Division",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "PRT",
+                "FRA",
+                "KGZ",
+                "TUR"
+              ],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "This record deliberately covers only four positively checked list entries, not every nationality.",
+                "No extension eligibility or entitlement is asserted.",
+                "Entry before2026-09-15 is outside this record.",
+                "For land-entry caps use separately verified evidence; record does not authorize unlimited entries."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Paragraph starting Under the new framework and numbered list entries16,30,44,56."
+            }
+          },
+          {
+            "citation_id": "Ca95f41fa",
+            "chunk_id": "tha-tm30-host:f0ad3cd109d40bcf",
+            "score": 0.8332257866859436,
+            "record_id": "tha-tm30-host",
+            "summary": "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30. This describes the accommodation provider's reporting duty; it does not claim that every tourist must personally file the form.",
+            "source_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+            "publisher": "Government Public Relations Department, Thailand; article credits Immigration Office",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "Do not reuse the page's specific Bangkok office address or hours; those details are excluded.",
+                "No claim about a new TM30 for every domestic trip/return, exemptions from repeat reporting, penalties or90day reporting.",
+                "Page last updated2023-03-07; no newer version shown. Exact current procedure should be checked with local immigration."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Opening paragraph quoting Section38; paragraph starting To report the residence."
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Cbbc779fb",
+            "conditions": [
+              "Only the exact tourist profile and conditions stated in this claim are supported."
+            ],
+            "exceptions": [
+              "Source identifies information as of September2026 without a precise publication/update day.",
+              "Not a general statement about every visa category or exceptional travel document.",
+              "Eligibility and other admission requirements must also be checked."
+            ],
+            "unsupported_cases": [
+              "Other citizenships, special documents and unreviewed routes or extensions."
+            ],
+            "full_annotation": "For an otherwise eligible tourist visa-exemption entry, the passport must have at least 6 months remaining validity on the day of arrival in Thailand. This record is limited to the four nationalities whose eligibility is independently verified in th_exempt_selected_30d; it does not independently establish eligibility."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 1.9236594999997578,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.048428600000079314,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1184,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1184,
+          "actual_completion_tokens": 64,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 1.9886286000000837,
+          "api_total_seconds": 1.9886908999997104
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-014",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "reason": "no_current_applicable_evidence",
+      "evidence_ids": [],
+      "status_match": false,
+      "answer": "Недостаточно применимых проверенных сведений для ответа.",
+      "result": {
+        "status": "insufficient_evidence",
+        "answer": "Недостаточно применимых проверенных сведений для ответа.",
+        "citations": [],
+        "supporting_evidence": [],
+        "missing_information": [],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 0,
+          "generation_seconds": 0.0,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 9.780000027603819e-05,
+          "total_seconds": 0.00023250000003827154,
+          "api_total_seconds": 0.00031900000021778396
+        },
+        "reason": "no_current_applicable_evidence"
+      }
+    },
+    {
+      "id": "heldout-015",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Cc160bbb8"
+      ],
+      "status_match": true,
+      "answer": "Annex 2 to Resolution 600 lists a 30-calendar-day registration exemption period for French, Portuguese, Thai and US citizens. The Registration Order requires registration if a listed period is exceeded. [Cc160bbb8]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+      "result": {
+        "status": "answered",
+        "answer": "Annex 2 to Resolution 600 lists a 30-calendar-day registration exemption period for French, Portuguese, Thai and US citizens. The Registration Order requires registration if a listed period is exceeded. [Cc160bbb8]\nConditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.",
+        "citations": [
+          {
+            "id": "Cc160bbb8",
+            "record_id": "kgz-registration-selected-30d",
+            "source_url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+            "title": "Постановление Кабинета Министров Кыргызской Республики от 4 сентября 2026 года № 600 О вопросах регистрации иностранных граждан и лиц без гражданства на территории Кыргызской Республики, приложение 2",
+            "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+            "section": "Annex 2 registration exemption list, entries 62 Portugal, 72 USA, 73 Thailand, 80 France; read with Order clause 13",
+            "retrieved_at": "2026-12-02",
+            "published_at": "2026-09-08",
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "Королевство Таиланд",
+            "annotation_quotes": [
+              "Annex 2 to Resolution 600 lists a 30-calendar-day registration exemption period for French, Portuguese, Thai and US citizens. The Registration Order requires registration if a listed period is exceeded."
+            ],
+            "related_sources": [
+              {
+                "id": "kg_minjust_registration_order_2b",
+                "url": "https://cbd.minjust.gov.kg/230051568/edition/59274/ru",
+                "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+                "title": "Порядок регистрации иностранных граждан и лиц без гражданства на территории Кыргызской Республики"
+              }
+            ]
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Cc160bbb8",
+            "chunk_id": "kgz-registration-selected-30d:ae33e599f01cddd8",
+            "score": 0.8658642172813416,
+            "record_id": "kgz-registration-selected-30d",
+            "summary": "Annex 2 to Resolution 600 lists a 30-calendar-day registration exemption period for French, Portuguese, Thai and US citizens. The Registration Order requires registration if a listed period is exceeded. This does not extend the separate permitted stay. Special-status cases are excluded.",
+            "source_url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+            "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "FRA",
+                "PRT",
+                "THA",
+                "USA"
+              ],
+              "conditions": [
+                "Ordinary tourist without a special status; selected Annex 2 entries positively checked.",
+                "Registration and permission to stay are separate; lawful stay must be assessed independently."
+              ],
+              "exceptions": [
+                "Only the selected unstarred entries are covered; reciprocity-marked entries and special statuses are excluded."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Registration exemption for an unlisted citizenship.",
+                "Extending authorised stay by relying only on registration."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Annex 2 registration exemption list, entries 62 Portugal, 72 USA, 73 Thailand, 80 France; read with Order clause 13"
+            }
+          },
+          {
+            "citation_id": "C9ee71e4a",
+            "chunk_id": "kgz-annex1-selected-visa-free:1c1200b2c7c4e886",
+            "score": 0.8528839349746704,
+            "record_id": "kgz-annex1-selected-visa-free",
+            "summary": "Clause 13 allows Annex 1 citizens a total of 30 visa-free days in each 60-day period from entry, unless an applicable international treaty provides otherwise. Annex 1 includes France, Portugal, Thailand, USA and Israel. This is not a registration exemption or a fresh allowance at every crossing.",
+            "source_url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+            "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "FRA",
+                "PRT",
+                "THA",
+                "USA",
+                "ISR"
+              ],
+              "conditions": [
+                "Each selected citizenship was checked positively in Annex 1 of the displayed edition.",
+                "Ordinary tourist without a separately applicable residence, work or family status; previous visits count."
+              ],
+              "exceptions": [
+                "The clause expressly preserves applicable international treaties.",
+                "Ethnic-Kyrgyz, family, special-status and overstay provisions need separate assessment."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships not positively checked in this record.",
+                "A remaining-day calculation without full entry and exit history.",
+                "Registration exemption is a different legal question."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Clause 13, Annex 1 paragraph; Annex 1 entries 29 Portugal, 34 USA, 36 France, 56 Israel, 60 Thailand; displayed edition 07.09.2026"
+            }
+          },
+          {
+            "citation_id": "Ca42d6d59",
+            "chunk_id": "kgz-evisa-passport-application:3a26794740abd825",
+            "score": 0.8306162357330322,
+            "record_id": "kgz-evisa-passport-application",
+            "summary": "For an e-Visa application the passport must last six months beyond requested visa validity, contain at least two blank pages and be undamaged. Visa validity identifies dates of use; duration of stay limits permitted time within those dates.",
+            "source_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+            "publisher": "Ministry of Foreign Affairs of the Kyrgyz Republic",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Ordinary-passport tourist applying for a Kyrgyz visa; not an unconditional visa-free entry rule."
+              ],
+              "exceptions": [
+                "First determine whether the traveller needs and can apply for this visa."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Visa-free passport requirements; a citizenship-specific visa exemption decision."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "DOCUMENT REQUIREMENTS / What are the requirements to my travel document/passport?; DURATION OF STAY/VALIDITY PERIOD"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Cc160bbb8",
+            "conditions": [
+              "Ordinary tourist without a special status; selected Annex 2 entries positively checked.",
+              "Registration and permission to stay are separate; lawful stay must be assessed independently."
+            ],
+            "exceptions": [
+              "Only the selected unstarred entries are covered; reciprocity-marked entries and special statuses are excluded."
+            ],
+            "unsupported_cases": [
+              "Registration exemption for an unlisted citizenship.",
+              "Extending authorised stay by relying only on registration."
+            ],
+            "full_annotation": "Annex 2 to Resolution 600 lists a 30-calendar-day registration exemption period for French, Portuguese, Thai and US citizens. The Registration Order requires registration if a listed period is exceeded. This does not extend the separate permitted stay. Special-status cases are excluded."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 2.04082789999984,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.042145500000060565,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1121,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1121,
+          "actual_completion_tokens": 77,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 2.0940639000000374,
+          "api_total_seconds": 2.0941287999999076
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-016",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "reason": "translation_numbers_changed",
+      "evidence_ids": [],
+      "status_match": false,
+      "answer": "Недостаточно применимых проверенных сведений для ответа.",
+      "result": {
+        "status": "insufficient_evidence",
+        "answer": "Недостаточно применимых проверенных сведений для ответа.",
+        "citations": [],
+        "supporting_evidence": [
+          {
+            "citation_id": "Ca42d6d59",
+            "chunk_id": "kgz-evisa-passport-application:3a26794740abd825",
+            "score": 0.8130334615707397,
+            "record_id": "kgz-evisa-passport-application",
+            "summary": "For an e-Visa application the passport must last six months beyond requested visa validity, contain at least two blank pages and be undamaged. Visa validity identifies dates of use; duration of stay limits permitted time within those dates.",
+            "source_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+            "publisher": "Ministry of Foreign Affairs of the Kyrgyz Republic",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Ordinary-passport tourist applying for a Kyrgyz visa; not an unconditional visa-free entry rule."
+              ],
+              "exceptions": [
+                "First determine whether the traveller needs and can apply for this visa."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Visa-free passport requirements; a citizenship-specific visa exemption decision."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "DOCUMENT REQUIREMENTS / What are the requirements to my travel document/passport?; DURATION OF STAY/VALIDITY PERIOD"
+            }
+          },
+          {
+            "citation_id": "C05a0e440",
+            "chunk_id": "kgz-fra-tourist-stay:527190593637998c",
+            "score": 0.8007734417915344,
+            "record_id": "kgz-fra-tourist-stay",
+            "summary": "French MFA advice states that French tourists may visit visa-free for up to 30 days; after a 30-day stay, wait 30 days before another visa-free visit.",
+            "source_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+            "publisher": "Ministry for Europe and Foreign Affairs of France",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "FRA"
+              ],
+              "conditions": [
+                "French citizenship; ordinary tourist; previous stays must be checked."
+              ],
+              "exceptions": [
+                "Sending-state official explanation; not a complete Kyrgyz nationality table."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships; work, long stays or admission guarantees."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Formalités d’entrée et de séjour / Régime sans visa"
+            }
+          },
+          {
+            "citation_id": "C9ee71e4a",
+            "chunk_id": "kgz-annex1-selected-visa-free:1c1200b2c7c4e886",
+            "score": 0.7941882014274597,
+            "record_id": "kgz-annex1-selected-visa-free",
+            "summary": "Clause 13 allows Annex 1 citizens a total of 30 visa-free days in each 60-day period from entry, unless an applicable international treaty provides otherwise. Annex 1 includes France, Portugal, Thailand, USA and Israel. This is not a registration exemption or a fresh allowance at every crossing.",
+            "source_url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+            "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "FRA",
+                "PRT",
+                "THA",
+                "USA",
+                "ISR"
+              ],
+              "conditions": [
+                "Each selected citizenship was checked positively in Annex 1 of the displayed edition.",
+                "Ordinary tourist without a separately applicable residence, work or family status; previous visits count."
+              ],
+              "exceptions": [
+                "The clause expressly preserves applicable international treaties.",
+                "Ethnic-Kyrgyz, family, special-status and overstay provisions need separate assessment."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships not positively checked in this record.",
+                "A remaining-day calculation without full entry and exit history.",
+                "Registration exemption is a different legal question."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Clause 13, Annex 1 paragraph; Annex 1 entries 29 Portugal, 34 USA, 36 France, 56 Israel, 60 Thailand; displayed edition 07.09.2026"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 3.5979717000000164,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.03467689999979484,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1068,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1068,
+          "actual_completion_tokens": 156,
+          "last_error": {
+            "code": "translation_numbers_changed"
+          },
+          "total_seconds": 3.6550428999998985,
+          "api_total_seconds": 3.6551050999996733
+        },
+        "reason": "translation_numbers_changed"
+      }
+    },
+    {
+      "id": "heldout-017",
+      "expected_status": "clarification_required",
+      "actual_status": "clarification_required",
+      "reason": "essential_applicability_information_missing",
+      "evidence_ids": [],
+      "status_match": true,
+      "answer": "Please clarify the traveler information or question.",
+      "result": {
+        "status": "clarification_required",
+        "answer": "Please clarify the traveler information or question.",
+        "citations": [],
+        "supporting_evidence": [],
+        "missing_information": [
+          "travel_dates",
+          "previous_stays"
+        ],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 0,
+          "generation_seconds": 0.0,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.020584500000040862,
+          "total_seconds": 0.02069789999995919,
+          "api_total_seconds": 0.02074490000040896
+        },
+        "reason": "essential_applicability_information_missing"
+      }
+    },
+    {
+      "id": "heldout-018",
+      "expected_status": "clarification_required",
+      "actual_status": "answered",
+      "reason": "supported_conditional_general_information",
+      "evidence_ids": [
+        "Cc9846aa5"
+      ],
+      "status_match": false,
+      "answer": "Для въезда во Францию туристу из Кыргызстана необходимо предоставить подтверждение места проживания, например, сертификат на размещение или иное доказательство пребывания. [Cc9846aa5]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+      "result": {
+        "status": "answered",
+        "answer": "Для въезда во Францию туристу из Кыргызстана необходимо предоставить подтверждение места проживания, например, сертификат на размещение или иное доказательство пребывания. [Cc9846aa5]\nОбщие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются.",
+        "citations": [
+          {
+            "id": "Cc9846aa5",
+            "record_id": "fra-accommodation-entry",
+            "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+            "title": "Does a foreigner need a visa to come to France?",
+            "publisher": "Service Public / DILA (Prime Minister)",
+            "section": "All conditions when crossing the border",
+            "retrieved_at": "2026-12-02",
+            "published_at": null,
+            "updated_at": null,
+            "effective_from": null,
+            "effective_to": null,
+            "supporting_excerpt": "acknowledgement of acceptance",
+            "annotation_quotes": [
+              "Non-European tourists must justify the purpose and conditions of their stay, including an accommodation certificate or other lodging evidence."
+            ],
+            "related_sources": []
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "citation_id": "Cc063b969",
+            "chunk_id": "fra-selected-visa-required:bd93caa8ccb44392",
+            "score": 0.8253011703491211,
+            "record_id": "fra-selected-visa-required",
+            "summary": "Kyrgyzstan, Thailand and India are listed in Annex I. Under Article 3, their nationals require a visa at Schengen external borders unless an applicable exception applies. This covers ordinary short-tourist visits to European France; existing valid visas and residence/free-movement rights must be checked.",
+            "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+            "publisher": "European Union, EUR-Lex / Publications Office",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "KGZ",
+                "THA",
+                "IND"
+              ],
+              "conditions": [
+                "Ordinary short-tourist passport; no applicable residence, long-stay or free-movement exemption.",
+                "Holding an already valid recognised visa may satisfy the requirement; a fresh application is not automatically required."
+              ],
+              "exceptions": [
+                "Regulation Articles 4 and 6 and applicable residence/free-movement provisions require separate assessment."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Diplomatic/special passports, refugee documents, school excursions, crew or family/free-movement statuses.",
+                "Overseas French territories; guaranteed admission or a complete application checklist."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Article 3(1); Annex I States entries Kyrgyzstan, Thailand, India; exception provisions Articles 4 and 6; consolidation 30.12.2025"
+            }
+          },
+          {
+            "citation_id": "Cc9846aa5",
+            "chunk_id": "fra-accommodation-entry:9a5294c1e122b4c2",
+            "score": 0.8225281834602356,
+            "record_id": "fra-accommodation-entry",
+            "summary": "Non-European tourists must justify the purpose and conditions of their stay, including an accommodation certificate or other lodging evidence.",
+            "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+            "publisher": "Service Public / DILA (Prime Minister)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Short stay in European France; lodging type must be identified.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "Free-movement family rights and special statuses need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "A complete personalised border checklist",
+                "Automatic entry guarantee"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "All conditions when crossing the border"
+            }
+          },
+          {
+            "citation_id": "C4ce0e2d1",
+            "chunk_id": "fra-eu-passport:d53a2ada64822b96",
+            "score": 0.8019112348556519,
+            "record_id": "fra-eu-passport",
+            "summary": "Non-EU tourists need a passport issued within ten years and valid three months beyond intended departure.",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+            "publisher": "European Commission / DG GROW (Your Europe)",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Third-country ordinary passport; short tourist visit in Schengen.",
+                "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+              ],
+              "exceptions": [
+                "EU/free-movement family rights and exceptional derogations need separate assessment.",
+                "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+              ],
+              "excluded_citizenships": [
+                "AUT",
+                "BEL",
+                "BGR",
+                "HRV",
+                "CYP",
+                "CZE",
+                "DNK",
+                "EST",
+                "FIN",
+                "FRA",
+                "DEU",
+                "GRC",
+                "HUN",
+                "IRL",
+                "ITA",
+                "LVA",
+                "LTU",
+                "LUX",
+                "MLT",
+                "NLD",
+                "POL",
+                "PRT",
+                "ROU",
+                "SVK",
+                "SVN",
+                "ESP",
+                "SWE",
+                "ISL",
+                "LIE",
+                "NOR",
+                "CHE"
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Overseas France",
+                "Diplomatic passports",
+                "Refugee travel documents"
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Passport, entry and visa requirements"
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [
+          {
+            "citation_id": "Cc9846aa5",
+            "conditions": [
+              "Short stay in European France; lodging type must be identified.",
+              "Third-country tourist without EU/EEA/Swiss free-movement or family-member rights; those rights require a separate assessment."
+            ],
+            "exceptions": [
+              "Free-movement family rights and special statuses need separate assessment.",
+              "EU/EEA/Swiss nationals, free-movement family rights and residence/long-stay cases are not assessed by this short-tourist rule."
+            ],
+            "unsupported_cases": [
+              "A complete personalised border checklist",
+              "Automatic entry guarantee"
+            ],
+            "full_annotation": "Non-European tourists must justify the purpose and conditions of their stay, including an accommodation certificate or other lodging evidence."
+          }
+        ],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 1,
+          "generation_seconds": 3.0103589000000284,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.021392200000263983,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1380,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1380,
+          "actual_completion_tokens": 116,
+          "semantic_validation": "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven.",
+          "total_seconds": 3.0410196999996515,
+          "api_total_seconds": 3.041084999999839
+        },
+        "reason": "supported_conditional_general_information"
+      }
+    },
+    {
+      "id": "heldout-019",
+      "expected_status": "clarification_required",
+      "actual_status": "clarification_required",
+      "reason": "essential_applicability_information_missing",
+      "evidence_ids": [],
+      "status_match": true,
+      "answer": "Please clarify the traveler information or question.",
+      "result": {
+        "status": "clarification_required",
+        "answer": "Please clarify the traveler information or question.",
+        "citations": [],
+        "supporting_evidence": [],
+        "missing_information": [
+          "document_details"
+        ],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 0,
+          "generation_seconds": 0.0,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.027584099999785394,
+          "total_seconds": 0.027718599999843718,
+          "api_total_seconds": 0.027774800000315736
+        },
+        "reason": "essential_applicability_information_missing"
+      }
+    },
+    {
+      "id": "heldout-020",
+      "expected_status": "clarification_required",
+      "actual_status": "insufficient_evidence",
+      "reason": "invalid_refusal_structure",
+      "evidence_ids": [],
+      "status_match": false,
+      "answer": "Недостаточно применимых проверенных сведений для ответа.",
+      "result": {
+        "status": "insufficient_evidence",
+        "answer": "Недостаточно применимых проверенных сведений для ответа.",
+        "citations": [],
+        "supporting_evidence": [
+          {
+            "citation_id": "Ce92b8a38",
+            "chunk_id": "tha-uzb-previsa:ec417ff324178fe3",
+            "score": 0.8095947504043579,
+            "record_id": "tha-uzb-previsa",
+            "summary": "From 15 September 2026 an ordinary Uzbek passport holder must obtain an appropriate Thai visa before travel. Both the earlier 60-day exemption and 15-day Visa on Arrival privileges end. Apply through the official Thai eVisa route, and travel only after approval; entry and authorized stay remain for immigration officers to decide.",
+            "source_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+            "publisher": "Royal Thai Embassy in Moscow",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "listed",
+              "citizenships": [
+                "UZB"
+              ],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "No visa issuance guarantee.",
+                "Tourist-visa application supporting documents depend on application location; not covered.",
+                "Does not apply to nonordinary passports."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Latest Information ... 3. Republic of Uzbekistan; Thailand eVisa Applications; final officer-decision paragraph."
+            }
+          },
+          {
+            "citation_id": "Ca95f41fa",
+            "chunk_id": "tha-tm30-host:f0ad3cd109d40bcf",
+            "score": 0.7853615283966064,
+            "record_id": "tha-tm30-host",
+            "summary": "The host, houseowner, possessor or hotel accommodating a foreigner lawfully staying temporarily in Thailand must notify the local immigration authority within 24 hours of the guest beginning the stay. Accommodation reporting uses Form TM.30. This describes the accommodation provider's reporting duty; it does not claim that every tourist must personally file the form.",
+            "source_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+            "publisher": "Government Public Relations Department, Thailand; article credits Immigration Office",
+            "retrieved_at": "2026-12-02",
+            "scope": {
+              "citizenship_mode": "general_conditional",
+              "citizenships": [],
+              "conditions": [
+                "Only the exact tourist profile and conditions stated in this claim are supported."
+              ],
+              "exceptions": [
+                "Do not reuse the page's specific Bangkok office address or hours; those details are excluded.",
+                "No claim about a new TM30 for every domestic trip/return, exemptions from repeat reporting, penalties or90day reporting.",
+                "Page last updated2023-03-07; no newer version shown. Exact current procedure should be checked with local immigration."
+              ],
+              "passport_types": [
+                "ordinary"
+              ],
+              "purposes": [
+                "tourism"
+              ],
+              "unsupported_cases": [
+                "Other citizenships, special documents and unreviewed routes or extensions."
+              ]
+            },
+            "locator": {
+              "html_selector": null,
+              "page": null,
+              "section": "Opening paragraph quoting Section38; paragraph starting To report the residence."
+            }
+          }
+        ],
+        "missing_information": [],
+        "applicable_limitations": [],
+        "corpus_version": "33fde689d41112c7251a71939e31fedd2479307c8a83b8d6dcdac7757bf1cd80",
+        "runtime": {
+          "generation_config_sha256": "5626895c35fdd6da0f6fa929de9c1f97df25fbe211002a1c2f35c8130ccc744f",
+          "as_of": "2026-12-02",
+          "model_id": "stay-rule-qwen3-4b-q4km",
+          "attempts": 2,
+          "generation_seconds": 2.7793016999999054,
+          "retrieval_method": "dense",
+          "retrieval_k": 3,
+          "retrieval_seconds": 0.030155099999774393,
+          "context_budget": {
+            "tokenizer_prompt_tokens": 1003,
+            "margin_tokens": 96,
+            "reserved_output_tokens": 256,
+            "context_limit": 2048,
+            "fits": true
+          },
+          "actual_prompt_tokens": 1003,
+          "actual_completion_tokens": 36,
+          "last_error": {
+            "code": "invalid_refusal_structure"
+          },
+          "total_seconds": 2.8391113000002406,
+          "api_total_seconds": 2.8391943000001447
+        },
+        "reason": "invalid_refusal_structure"
+      }
+    }
+  ],
+  "limitations": [
+    "This is a held-out reliability check, not a replacement for the original frozen Phase 6 evaluation.",
+    "Semantic claim review remains manual."
+  ]
+}

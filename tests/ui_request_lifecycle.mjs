@@ -12,7 +12,7 @@ globalThis.FormData = class { *[Symbol.iterator]() { yield ["review", "Great hot
 
 function fixture() {
   const results = new Map();
-  const forms = ["price", "review"].map((kind) => {
+  const forms = ["price", "review", "rag", "combined"].map((kind) => {
     const form = {
       dataset: { form: kind }, button: { disabled: false }, attrs: {},
       querySelector() { return this.button; },
@@ -44,7 +44,7 @@ for (const rejected of [() => { throw Error("sync failure"); }, async () => { th
   cleanup();
 }
 
-for (const kind of ["price", "review"]) {
+for (const kind of ["price", "review", "rag", "combined"]) {
   const f = fixture();
   const form = f.forms.find((item) => item.dataset.form === kind);
   let request;

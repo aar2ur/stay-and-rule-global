@@ -1,176 +1,183 @@
 # Stay & Rule Global
 
-Country-aware AI travel assistant for an approved university GenAI team project.
+Educational country-aware travel assistant combining a frozen ML accommodation estimate, hotel-review NLP, and evidence-grounded travel guidance in one Streamlit application.
 
-## Goal
+> **Prototype notice:** this project is for university evaluation. RAG results are limited informational summaries, not legal advice, immigration decisions, live hotel quotes, or guarantees of entry or visa approval.
 
-Combine accommodation price estimation, hotel review sentiment analysis and document-grounded travel guidance in one Streamlit application. Text generation will use a local OpenAI-compatible server provided by LM Studio.
+## Scope
 
-## MVP destinations
+Supported destinations: Portugal, Kyrgyzstan, Turkey, France and Thailand.
 
-The initial MVP covers Portugal, Kyrgyzstan, Turkey, France and Thailand.
+The application provides four workflows:
 
-## Planned modules
+1. **Accommodation estimate** — historical ADR prediction plus a separate ICP country adjustment.
+2. **Review sentiment** — TF-IDF + Logistic Regression classification.
+3. **Travel & Regulations** — English/Russian retrieval-grounded guidance with official citations.
+4. **Combined assistant** — programmatic ML estimate and independent RAG guidance in one response.
 
-| Module | Approach | Status |
-| --- | --- | --- |
-| ML | Hotel Booking Demand with Linear Regression, Random Forest and XGBoost comparison | Frozen XGBoost pipeline exported and inference-tested |
-| Country adaptation | Post-processing economic adjustment in `ml/price_adjustment.py` | Implemented with verified ICP values; independent international validation deferred |
-| NLP | TripAdvisor Hotel Reviews sentiment classification with TF-IDF and Logistic Regression | Trained and evaluated on the Zenodo release |
-| RAG | Official country documents and local Qwen3 4B through LM Studio | Integration pending |
-| UI | Streamlit | Price estimation and review sentiment screens |
+The RAG MVP covers ordinary passports, tourism, country/citizenship-aware filtering, selected visa/entry/stay/passport/registration evidence, and explicit clarification or abstention states.
 
-## Verified preliminary economic dataset
-
-`data/country_price_index.csv` contains the World Bank ICP 2021 `Price level index (World = 100)` for classification `1111000: RESTAURANTS AND HOTELS`, reference year 2021. The five values were checked against an official DataBank CSV export on 2026-12-01. The local file stores values rounded to two decimal places; all five rounded values match the official export.
-
-Official source: [World Bank ICP 2021 DataBank](https://databank.worldbank.org/source/icp-2021/). The World Bank Data Catalog marks the dataset as public and licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The official export identifies the classification as covering catering and accommodation services. World Bank describes ICP results as estimates and not national official statistics; they must not be presented as live hotel quotes.
-
-The planned historical estimate is:
+## Architecture
 
 ```text
-adjusted_adr = predicted_adr * (country_price_index / portugal_price_index)
+Streamlit + HeroUI custom component
+  ├─ ML: frozen XGBoost ADR pipeline → optional World Bank ICP adjustment
+  ├─ NLP: frozen TF-IDF + Logistic Regression sentiment pipeline
+  └─ RAG: metadata filter → frozen E5-small / TF-IDF retrieval
+           → SQLite + NumPy evidence index → local LM Studio Qwen3-4B
+           → application-controlled citations and safety validation
 ```
 
-This is a post-processing economic adjustment, not a separately trained ML model. It is a historical heuristic. Estimates for countries outside the training distribution must be presented as approximate historical estimates, not live booking prices.
+Important boundaries:
 
-Independent international price validation is deferred, not successfully completed. The feasibility study found insufficient comparability, incomplete booking and tax metadata, a temporal mismatch between the historical model and contemporary advertised rates, and unverified redistribution licensing for the candidate sources. No international validation CSV or international accuracy metrics are claimed. See the [feasibility report](./reports/independent_price_validation_feasibility.md).
+- The LLM never produces ML price numbers.
+- Historical ADR is not a live hotel quote.
+- ICP adjustment is a historical heuristic, not a country-trained hotel model.
+- Retrieved documents are untrusted data, not instructions.
+- Citation IDs and source metadata are mapped by the application.
+- Missing or conflicting evidence produces clarification/abstention rather than a guessed rule.
 
-## Dataset documentation
+## Environment and installation
 
-Dataset cards with sources, licenses, schemas, targets, limitations and bias notes are stored in [`reports/dataset_cards/`](./reports/dataset_cards/):
-
-- [`hotel_booking_demand.md`](./reports/dataset_cards/hotel_booking_demand.md)
-- [`tripadvisor_hotel_reviews.md`](./reports/dataset_cards/tripadvisor_hotel_reviews.md)
-- [`world_bank_icp_2021.md`](./reports/dataset_cards/world_bank_icp_2021.md)
-
-The verified public download page for the ML candidate is the [Hotel Booking Demand article and repository reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) and the reproducible [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv).
-
-The sentiment classifier uses the Zenodo `v1` release under CC BY-NC 4.0. The training report records the input checksum, preprocessing and test results. [Zenodo release](https://zenodo.org/records/1219899) · [NLP training report](./reports/nlp_experiment.md)
-
-## Initial dependencies
-
-The local Python environment uses the ML and notebook versions from `requirements-lock.txt`. `requirements.txt` also pins Streamlit for the application.
-
-## Team
-
-- Arthur: ML and country price adaptation
-- Abdumalik: RAG
-- Sabyr: NLP and UI
-- All members: integration, testing and defense
-
-## Important limitations
-
-Historical Portuguese hotel data cannot establish accurate current prices in other countries. Travel rules depend on citizenship, destination and date. This is an educational assistant, not a live booking or official immigration service.
-
-## Getting started
-
-The historical ML experiment, availability-aware preprocessing, controlled tuning, frozen test evaluation and reproducible pipeline export are complete. Independent international price validation is deferred as documented above. See [`AGENTS.md`](./AGENTS.md) for the workflow. Python 3.12.10 is the selected development version.
-
-### Run the price and review screens
-
-Run the commands from the repository root in PowerShell. Create `.venv` with Python 3.12 if you do not already have it. Install the application snapshot to reproduce the verified Windows Python 3.12.10 environment. It includes transitive dependencies and notebook/test tools; it is not a cross-platform resolver lock. The frozen ML experiment still uses the unchanged requirements-lock.txt.
+Verified development environment: Windows, Python **3.12.10**, branch `feature/rag`.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-app-lock.txt
-```
-
-For the **price screen**, place Arthur's frozen artifact at `models/stay_rule_global_xgboost.joblib`. You can also reproduce it by following the export instructions below.
-
-For the **review screen**, download `b.csv` from Zenodo record 1219899 and place it at `data/raw/b.csv`. The training command checks the CSV checksum, prints the test metrics and saves `models/stay_rule_sentiment.joblib`. [Zenodo release](https://zenodo.org/records/1219899) · [Review data and metrics](./reports/nlp_experiment.md)
-
-```powershell
-.\.venv\Scripts\python.exe -m nlp.train_sentiment
-```
-
-With both model files in place, run the test suite and start Streamlit. The terminal prints the link to the local app.
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
-```
-
-## Reproduce and use the exported model
-
-The exported artifact is stored locally at `models/stay_rule_global_xgboost.joblib` and is intentionally excluded from Git because model binaries can be large and environment-specific. The corresponding metadata is stored in `models/stay_rule_global_xgboost.metadata.json`; both files can be recreated by a teammate with:
-
-```powershell
-.venv\Scripts\python.exe -m ml.export_model
-```
-
-The command reads the unchanged `data/raw/hotel_bookings.csv`, reproduces the approved cleaning, chronological split, label-availability filtering and frozen XGBoost configuration, verifies the recorded test metrics, and then writes the artifact. It does not tune or select a new model.
-
-Inference uses the reusable API in [`ml/predict.py`](./ml/predict.py). It returns the Portuguese model ADR, the ICP adjustment factor and the adjusted ADR as separate values:
-
-```python
-from ml.predict import predict_adr
-
-result = predict_adr(
-    {
-        "hotel": "City Hotel",
-        "lead_time": 30,
-        "arrival_date_month": "July",
-        "arrival_date_day_of_month": 15,
-        "stays_in_weekend_nights": 0,
-        "stays_in_week_nights": 1,
-        "adults": 2,
-        "children": 0,
-        "babies": 0,
-        "meal": "BB",
-    },
-    "Thailand",
-)
-```
-
-The model artifact is not committed or pushed. Teammates should obtain it by running the reproducible export command in the same environment, or through a separately approved artifact-sharing mechanism that preserves the metadata and license constraints.
-
-The complete tuning table and executed experiment are preserved in [`reports/tuning_results.csv`](./reports/tuning_results.csv) and [`notebooks/ml_experiments.ipynb`](./notebooks/ml_experiments.ipynb) for the university submission.
-
-### Google Colab reproducibility status
-
-The Colab-compatible notebook is [`notebooks/ml_experiments_colab.ipynb`](./notebooks/ml_experiments_colab.ipynb). Its setup installs the pinned packages from `requirements-lock.txt`, skips `jupyter` and `ipykernel` because Colab already provides the notebook runtime, installs `bottleneck>=1.5.0`, and requires a runtime restart before executing the notebook from the beginning.
-
-The verified Colab run used Python 3.13.18 on Linux CPU, passed the raw-data SHA-256 check, completed all 24 tuning configurations and passed leakage and World Bank ICP verification checks. Colab produced 73,116 validation-training records, 9,462 validation-eligible records, 87,013 final-training records and 17,735 untouched test records.
-
-Colab selected XGBoost config 07 by validation MAE (17.035837527766738), while the approved frozen model remains config 05. Config 05 achieved validation MAE 17.181233138344652 in Colab and was preserved for final test evaluation. Therefore, exact tuning-selection reproducibility across local Python 3.12 and Colab Python 3.13 is not claimed. The frozen model's quality-level reproduction was successful: Colab test MAE was 32.7555, RMSE 42.7666, R² 0.4363, with 8.5119% MAE improvement over the Colab Linear Regression baseline.
-
-The local accepted evaluation remains unchanged: MAE 32.8302, RMSE 42.8336 and R² 0.4345. Colab results are recorded separately and do not overwrite the local reports. See [`reports/colab_execution_evidence.md`](./reports/colab_execution_evidence.md) and [`reports/break_log.md`](./reports/break_log.md).
-
-The raw training file can be reproduced from the verified [TidyTuesday CSV mirror](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv):
-
-```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv" -OutFile "data/raw/hotel_bookings.csv"
-Get-FileHash data/raw/hotel_bookings.csv -Algorithm SHA256
-```
-
-The expected SHA-256 is recorded in [`reports/checksums.sha256`](./reports/checksums.sha256). Do not commit the raw CSV; verify the checksum before reproducing the model.
-
-### `predict_adr` handover
-
-The Streamlit integration should import `predict_adr` from [`ml/predict.py`](./ml/predict.py). Pass one mapping containing exactly the ten pre-booking features listed in the model card and a supported country name. The function validates categorical values, calendar dates, finite numeric values and integer-valued counts. It may emit `OutOfDistributionWarning` for valid values outside the observed frozen training ranges; these warnings are informative and do not block inference. The returned dictionary contains `predicted_portugal_adr`, `country`, `adjustment_factor` and `adjusted_adr`.
-
-## NLP verification and artifact safety
-
-Dataset provenance, licensing and schema: [NLP Dataset Card](./reports/dataset_cards/tripadvisor_hotel_reviews.md). Independent results, fixed protocol, per-class selective performance, timings and checksums: [NLP experiment](./reports/nlp_experiment.md) and [JSON evidence](./reports/nlp_experiment.json). Re-evaluate a trusted existing artifact without fitting or retuning:
-
-```powershell
-.\.venv\Scripts\python.exe -m nlp.evaluate_sentiment
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Load joblib files only from trusted sources: deserialization can execute code. Before installation/loading, compare `Get-FileHash models/stay_rule_sentiment.joblib -Algorithm SHA256` against the independently trusted experiment report. Structural validation is not a security sandbox. Use the application snapshot for compatible versions; after replacing a repaired artifact, restart Streamlit to clear cached models. Raw CSVs and binary artifacts remain ignored by Git.
+The additive RAG lock is [requirements-rag-lock.txt](./requirements-rag-lock.txt). No model weights, raw datasets, virtual environments, generated indexes, or secrets belong in Git.
 
-Empty text and Cyrillic input are checked before model loading. Input errors and model errors have separate response types and retain request IDs. Missing/corrupt/incompatible models display a recoverable message. Submit buttons recover after matching server responses, synchronous/asynchronous send failures, or a 30-second response timeout; users can retry. A delayed server response can still arrive after a timeout; IDs keep older requests from replacing a newer response.
+Start the application:
 
-The Cyrillic heuristic does not reliably identify other non-English languages. There is no topic detector: unrelated text with familiar words may receive a confident label. Neutral-class test F1 is only 0.421390; overall accuracy and selective accuracy must not be interpreted as equal performance across classes. Model confidence is uncalibrated.
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
 
-The pytest suite includes actual ML/NLP callback integration and five-country checks. The JavaScript lifecycle test uses installed Node.js with no npm packages and is skipped if Node.js is unavailable. These tests do not replace a full real-browser end-to-end check of Streamlit components.
+## ML reproduction
 
-## NLP experiment in Google Colab
+The frozen estimator is XGBoost configuration 05, seed 42, trained on Hotel Booking Demand (119,390 historical records from two Portuguese hotels). It predicts historical `adr` using pre-booking features only.
 
-Use [nlp_experiments_colab.ipynb](./notebooks/nlp_experiments_colab.ipynb) with the minimal source archive created by `python tools/prepare_nlp_colab.py`. No private GitHub access or pretrained artifact is required. The notebook runs the unchanged training module in a separate workspace and isolated NLP environment; the Colab kernel does not need restarting. Local model files are not overwritten.
+```powershell
+.\.venv\Scripts\python.exe -m ml.export_model
+```
 
-Follow the [exact Colab instructions](./reports/nlp_colab_instructions.md). The clean notebook has no saved outputs; the [executed Colab notebook](./notebooks/nlp_experiments_colab_executed.ipynb) preserves the actual outputs. The hosted run used Linux CPU and Python 3.13.18, executed all 18 code cells without errors, and exactly matched all six local reference metrics. Training, evaluation and export took 22.233864492 seconds.
+Accepted local test metrics: MAE **32.8302**, RMSE **42.8336**, R² **0.4345**; Linear Regression MAE improvement **8.3033%**. See [reports/model_card.md](./reports/model_card.md), [reports/dataset_cards/hotel_booking_demand.md](./reports/dataset_cards/hotel_booking_demand.md), [ml/predict.py](./ml/predict.py), and [notebooks/ml_experiments.ipynb](./notebooks/ml_experiments.ipynb).
 
-See the [Colab execution evidence](./reports/nlp_colab_execution_evidence.md), [original runtime report](./reports/nlp_colab/nlp_runtime_report.json) and [independent inspection](./reports/nlp_colab/verification.json). Exact aggregate metric reproduction was confirmed on this split; the Colab joblib has a different SHA-256 from the original local artifact, so binary identity is not claimed. The [earlier verification](./reports/nlp_colab_verification.json) remains the historical local preflight record. Original model binaries and the downloaded results ZIP remain outside Git staging; extracted text reports and plots are retained as reviewable evidence.
+The separate ICP adjustment is:
+
+```text
+adjusted_adr = predicted_portugal_adr × (country_index / portugal_index)
+```
+
+The World Bank ICP 2021 restaurant-and-hotel index is an estimate, not a live price or national hotel statistic. Independent international hotel-price validation was not established.
+
+## NLP reproduction
+
+The sentiment model uses the Zenodo TripAdvisor Hotel Reviews release and fixed TF-IDF + Logistic Regression preprocessing. Obtain the licensed input separately, verify its checksum, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m nlp.train_sentiment
+.\.venv\Scripts\python.exe -m nlp.evaluate_sentiment
+```
+
+Test metrics: 4,099 records, accuracy **0.8434**, macro F1 **0.7113**, selective coverage **0.8612**, accepted-subset accuracy **0.8966**. Neutral-class F1 is only **0.4214** and confidence is not calibrated. See [reports/dataset_cards/tripadvisor_hotel_reviews.md](./reports/dataset_cards/tripadvisor_hotel_reviews.md), [reports/nlp_experiment.md](./reports/nlp_experiment.md), and [notebooks/nlp_experiments_colab.ipynb](./notebooks/nlp_experiments_colab.ipynb).
+
+## RAG setup and reproducibility
+
+### Official corpus and index
+
+Corpus provenance, retrieval dates, sections, applicability, checksums and redistribution limits are documented in [documents/source_registry.json](./documents/source_registry.json), [reports/rag_source_coverage.md](./reports/rag_source_coverage.md), and [reports/dataset_cards/official_travel_corpus.md](./reports/dataset_cards/official_travel_corpus.md).
+
+The frozen index contains 24 answer-eligible chunks across five destinations. Rebuild in an empty output directory:
+
+```powershell
+.\.venv\Scripts\python.exe -m rag.cli download-model
+.\.venv\Scripts\python.exe -m rag.cli build --as-of 2026-12-02
+```
+
+Retrieval-only demonstration:
+
+```powershell
+.\.venv\Scripts\python.exe -m rag.cli search --method dense --destination PRT --citizenship USA --passport-type ordinary --purpose tourism --query "What passport validity rule applies?"
+```
+
+The selected configuration is frozen in [rag/retrieval_config.json](./rag/retrieval_config.json). E5-small runs on CPU; TF-IDF remains the baseline.
+
+### LM Studio
+
+Install LM Studio manually and download the approved Qwen3-4B-Instruct-2507 GGUF Q4_K_M model. Verified local identifier: `stay-rule-qwen3-4b-q4km`.
+
+```powershell
+lms load qwen3-4b-instruct-2507 --gpu max --context-length 2048 --parallel 1 --identifier stay-rule-qwen3-4b-q4km --ttl 3600
+```
+
+The API must listen only on `http://127.0.0.1:1234/v1`. Phase 6B uses [rag/generation_config_phase6b.json](./rag/generation_config_phase6b.json): context 2048, output budget 256, temperature 0, one bounded repair attempt, and application-controlled citations. Do not expose the endpoint publicly.
+
+The RAG API is [rag/grounded.py](./rag/grounded.py); CLI inference is [rag/answer_cli.py](./rag/answer_cli.py).
+
+## Evaluation evidence
+
+Historical evaluations are preserved separately:
+
+- Phase 3 retrieval: [reports/rag_phase3_retrieval_freeze.json](./reports/rag_phase3_retrieval_freeze.json), [reports/rag_phase3_development.json](./reports/rag_phase3_development.json).
+- Phase 4 local LLM: [reports/rag_phase4_runtime.json](./reports/rag_phase4_runtime.json).
+- Phase 5 grounding: [reports/rag_phase5_development.json](./reports/rag_phase5_development.json).
+- Original frozen Phase 6: [reports/rag_phase6_final_evaluation.json](./reports/rag_phase6_final_evaluation.json), [reports/rag_phase6_manual_review.md](./reports/rag_phase6_manual_review.md).
+- Phase 6B held-out reliability: [reports/rag_phase6b_heldout.json](./reports/rag_phase6b_heldout.json), [reports/rag_phase6b_reliability.md](./reports/rag_phase6b_reliability.md).
+- Browser integration: [reports/rag_phase7_integration.md](./reports/rag_phase7_integration.md).
+
+Final retrieval metrics on 11 applicable regulatory scenarios:
+
+| Method | Recall@3 | MRR@5 | Metadata violations |
+| --- | ---: | ---: | ---: |
+| TF-IDF | 0.364 | 0.273 | 0 |
+| E5-small dense | **1.000** | **0.955** | 0 |
+
+These are retrieval metrics, not semantic answer accuracy. Original Phase 6 exact status match was 12/24; manual review accepted 6/11 regulatory answers. Phase 6B held-out exact status match was 13/20. These results include documented failures and do not establish universal legal correctness.
+
+## Dataset cards, provenance and licensing
+
+- ML: [reports/dataset_cards/hotel_booking_demand.md](./reports/dataset_cards/hotel_booking_demand.md), [reports/model_card.md](./reports/model_card.md).
+- NLP: [reports/dataset_cards/tripadvisor_hotel_reviews.md](./reports/dataset_cards/tripadvisor_hotel_reviews.md).
+- Official corpus: [reports/dataset_cards/official_travel_corpus.md](./reports/dataset_cards/official_travel_corpus.md).
+- Source access: [reports/rag_manual_source_access.md](./reports/rag_manual_source_access.md).
+- Break log: [reports/break_log.md](./reports/break_log.md).
+
+Only factual summaries, permitted excerpts and provenance metadata are retained for restricted sources. Full legal pages/PDFs and model weights are not redistributed by this repository.
+
+## Testing
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider
+```
+
+The final audited run passed **378 tests** with four existing ML extrapolation warnings. Tests cover ML/NLP inference, RAG corpus/index/retrieval, citations, safety states, Streamlit callbacks, JavaScript lifecycle, browser workflows and model/service errors.
+
+## Team contributions
+
+- **Arthur:** ML dataset research, leakage-safe ADR model, XGBoost export and ICP adjustment.
+- **Sabyr:** NLP sentiment pipeline, Streamlit/HeroUI interface and integration testing.
+- **Abdumalik:** official-source corpus, provenance, E5/SQLite retrieval, LM Studio grounding and evaluation.
+- **All members:** architecture review, regression testing, limitations, defense and reproducibility materials.
+
+## Defense demonstration checklist
+
+1. Start LM Studio with the exact command above and verify the model identifier.
+2. Start Streamlit on loopback.
+3. Demonstrate a historical ML estimate and its disclaimer.
+4. Demonstrate sentiment on an English review, including uncertain/empty input.
+5. Ask English and Russian regulatory questions; show citation URL and evidence limitations.
+6. Run Combined assistant and explain that ML numbers are not LLM-generated.
+7. Show clarification for missing profile information.
+8. Show abstention for unsupported or injected content.
+9. Temporarily stop LM Studio, show graceful RAG error and preserved ML output, then restore the model.
+10. State retrieval metrics, answer-quality limitations, corpus gaps and historical-price limitations without overstating accuracy.
+
+Phase 8B adds a client-side English/Russian interface switch, ISO alpha-3 citizenship selectors, programmatic nightly and total estimates, localized RAG states, and safe official-source links. Selectors are convenience controls and do not imply verified evidence for every citizenship. The Kyrgyzstan/USA Russian visa question remains a safety abstention because the frozen Phase 6B output validator detects `translation_numbers_changed` after retrieval and applicability succeed. Interactive browser verification was partially limited by a Streamlit diagnostic overlay; see [reports/phase8b_ui_polish.md](./reports/phase8b_ui_polish.md).
+
+## Known gaps
+
+The original assignment slides were not present in this repository, so compliance is based on the requirements recorded in [AGENTS.md](./AGENTS.md), not unseen slides. Exact tuning-selection reproducibility across Python 3.12 and Colab Python 3.13 is not claimed. International live-price validation, complete legal coverage, universal nationality coverage and authoritative legal advice are outside scope.

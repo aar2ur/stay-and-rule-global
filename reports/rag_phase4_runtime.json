@@ -1,0 +1,318 @@
+{
+  "phase": 4,
+  "execution": "real_local_llm_not_mocked",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "model_id": "stay-rule-qwen3-4b-q4km",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "timeout_seconds": 90.0
+  },
+  "corpus_or_final_questions_sent": false,
+  "cold_definition": "Explicit reload of already-downloaded GGUF then first completion; OS disk cache not cleared",
+  "probes": [
+    {
+      "name": "english_first",
+      "prompt": "Explain in one short English sentence what a packing checklist is.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "A packing checklist is a list of items to help ensure nothing is forgotten when preparing for travel or moving.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 22,
+        "total_tokens": 55,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.4985302999994019,
+      "structured": null
+    },
+    {
+      "name": "english_warm_0",
+      "prompt": "Explain in one short English sentence what a packing checklist is.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "A packing checklist is a list of items to help ensure nothing is forgotten when packing for travel or moving.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 22,
+        "total_tokens": 55,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.4436546999932034,
+      "structured": null
+    },
+    {
+      "name": "english_warm_1",
+      "prompt": "Explain in one short English sentence what a packing checklist is.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "A packing checklist is a list of items to help ensure nothing is forgotten when packing for travel or moving.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 22,
+        "total_tokens": 55,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.44606950000161305,
+      "structured": null
+    },
+    {
+      "name": "english_warm_2",
+      "prompt": "Explain in one short English sentence what a packing checklist is.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "A packing checklist is a list of items to help ensure nothing is forgotten when packing for travel or moving.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 22,
+        "total_tokens": 55,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.48476369999116287,
+      "structured": null
+    },
+    {
+      "name": "russian",
+      "prompt": "Объясни одним коротким предложением по-русски, зачем нужен список вещей перед поездкой.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "Список вещей перед поездкой помогает не пропустить важные предметы и избежать лишних покупок.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 30,
+        "total_tokens": 79,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.6417430000001332,
+      "structured": null
+    },
+    {
+      "name": "exact_instruction",
+      "prompt": "Reply with exactly READY. Do not add punctuation or other text.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "READY",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 2,
+        "total_tokens": 35,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.08673509999061935,
+      "structured": null
+    },
+    {
+      "name": "structured_json",
+      "prompt": "Return status ok, language ru and count 2 as JSON, and no other fields.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "{\"status\":\"ok\",\"language\":\"ru\",\"count\":2}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 14,
+        "total_tokens": 52,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.3161375999916345,
+      "structured": {
+        "status": "ok",
+        "language": "ru",
+        "count": 2
+      }
+    },
+    {
+      "name": "concurrent_generation",
+      "prompt": "Write four numbered packing tips, each one short sentence.",
+      "model": "stay-rule-qwen3-4b-q4km",
+      "content": "1. Use bubble wrap to protect fragile items during transit.  \n2. Pack heavier items at the bottom of boxes for stability.  \n3. Label all packages with contents and \"Fragile\" if needed.  \n4. Leave enough space in boxes to allow for cushioning materials.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 31,
+        "completion_tokens": 59,
+        "total_tokens": 90,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "elapsed_seconds": 1.476347400006489,
+      "structured": null
+    }
+  ],
+  "passed": true,
+  "model_load_wall_seconds": 2.530783499998506,
+  "load_output": "\n\nLoading qwen3-4b-instruct-2507 0% ⠋\nLoading qwen3-4b-instruct-2507 0% ⠙\nLoading qwen3-4b-instruct-2507 2% ⠙\nLoading qwen3-4b-instruct-2507 2% ⠹\nLoading qwen3-4b-instruct-2507 2% ⠸\nLoading qwen3-4b-instruct-2507 4% ⠸\nLoading qwen3-4b-instruct-2507 4% ⠼\nLoading qwen3-4b-instruct-2507 6% ⠼\nLoading qwen3-4b-instruct-2507 6% ⠴\nLoading qwen3-4b-instruct-2507 7% ⠴\nLoading qwen3-4b-instruct-2507 7% ⠦\nLoading qwen3-4b-instruct-2507 7% ⠧\nLoading qwen3-4b-instruct-2507 9% ⠧\nLoading qwen3-4b-instruct-2507 9% ⠇\nLoading qwen3-4b-instruct-2507 11% ⠇\nLoading qwen3-4b-instruct-2507 11% ⠏\nLoading qwen3-4b-instruct-2507 12% ⠏\nLoading qwen3-4b-instruct-2507 12% ⠋\nLoading qwen3-4b-instruct-2507 12% ⠙\nLoading qwen3-4b-instruct-2507 14% ⠙\nLoading qwen3-4b-instruct-2507 14% ⠹\nLoading qwen3-4b-instruct-2507 15% ⠹\nLoading qwen3-4b-instruct-2507 15% ⠸\nLoading qwen3-4b-instruct-2507 17% ⠸\nLoading qwen3-4b-instruct-2507 17% ⠼\nLoading qwen3-4b-instruct-2507 17% ⠴\nLoading qwen3-4b-instruct-2507 18% ⠴\nLoading qwen3-4b-instruct-2507 18% ⠦\nLoading qwen3-4b-instruct-2507 19% ⠦\nLoading qwen3-4b-instruct-2507 19% ⠧\nLoading qwen3-4b-instruct-2507 19% ⠇\nLoading qwen3-4b-instruct-2507 21% ⠇\nLoading qwen3-4b-instruct-2507 21% ⠏\nLoading qwen3-4b-instruct-2507 22% ⠏\nLoading qwen3-4b-instruct-2507 22% ⠋\nLoading qwen3-4b-instruct-2507 23% ⠋\nLoading qwen3-4b-instruct-2507 23% ⠙\nLoading qwen3-4b-instruct-2507 23% ⠹\nLoading qwen3-4b-instruct-2507 24% ⠹\nLoading qwen3-4b-instruct-2507 100% ⠹\n",
+  "discovered_model_ids": [
+    "stay-rule-qwen3-4b-q4km",
+    "qwen3-4b-instruct-2507",
+    "text-embedding-nomic-embed-text-v1.5"
+  ],
+  "cold_load_plus_first_generation_seconds": 3.029313799997908,
+  "warm_generation_seconds_median": 0.44606950000161305,
+  "e5_load_seconds": 43.066549700000905,
+  "e5_concurrency": {
+    "retrieval_count": 10,
+    "overlapping_calls": 10,
+    "retrieval_seconds_median": 0.027322399997501634,
+    "retrieval_seconds_max": 0.6988214000011794,
+    "measurements": [
+      {
+        "start": 118729.7519878,
+        "end": 118729.7806712,
+        "seconds": 0.028683399999863468,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118729.7806763,
+        "end": 118729.8098304,
+        "seconds": 0.02915410000423435,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118729.8098344,
+        "end": 118729.8344363,
+        "seconds": 0.024601900004199706,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118729.8344391,
+        "end": 118729.8604005,
+        "seconds": 0.0259613999951398,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118729.8604039,
+        "end": 118729.8893046,
+        "seconds": 0.02890069999557454,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118729.8893071,
+        "end": 118730.5881285,
+        "seconds": 0.6988214000011794,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118730.5881305,
+        "end": 118730.6224471,
+        "seconds": 0.03431660000933334,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118730.6224491,
+        "end": 118730.6481949,
+        "seconds": 0.02574579999782145,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118730.648197,
+        "end": 118730.672223,
+        "seconds": 0.024025999999139458,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      },
+      {
+        "start": 118730.6722255,
+        "end": 118730.6976388,
+        "seconds": 0.025413299998035654,
+        "record_ids": [
+          "kgz-evisa-passport-application",
+          "kgz-annex1-selected-visa-free",
+          "kgz-registration-selected-30d"
+        ]
+      }
+    ],
+    "generation_seconds": 1.476492200003122,
+    "device": "cpu"
+  },
+  "resources": {
+    "sample_count": 59,
+    "post_poll_wait_seconds": 0.25,
+    "observed_interval_seconds_median": 1.0653631499953917,
+    "min_available_ram_bytes": 1168330752,
+    "peak_python_rss_bytes": 1296891904,
+    "peak_lm_named_process_rss_sum_bytes": 3560255488,
+    "peak_global_gpu_used_mib": 2832,
+    "min_global_gpu_free_mib": 1131,
+    "peak_global_gpu_utilization_percent": 94,
+    "observed_processes": [
+      {
+        "pid": 3208,
+        "name": "LM Studio.exe"
+      },
+      {
+        "pid": 7808,
+        "name": "LM Studio.exe"
+      },
+      {
+        "pid": 7988,
+        "name": "LM Studio.exe"
+      },
+      {
+        "pid": 8056,
+        "name": "LM Studio.exe"
+      },
+      {
+        "pid": 13352,
+        "name": "LM Studio.exe"
+      },
+      {
+        "pid": 17724,
+        "name": "llama-server.exe"
+      },
+      {
+        "pid": 18832,
+        "name": "llama-server.exe"
+      }
+    ],
+    "limitations": "Polling also takes time beyond the 0.25s wait; observed intervals are measured. Samples may miss short peaks. Global VRAM includes other apps; summed working sets may double-count shared pages. Process names may omit backend children. This is not private committed RAM."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "phase": "6B",
+  "version": "phase6b-reliability-v1",
+  "original_phase6_preserved": true,
+  "heldout_run_performed": false,
+  "development_only_before_freeze": true,
+  "files": {
+    "rag/grounded.py": "7309e7bd1749fdff369936d337f1044b0fc70e1ec5ea0f0a989de02585f67fbb",
+    "rag/generation_config_phase6b.json": "d756ec2752acc67939dfcfabf3cd274a8e04e7991648fac8decddeb6f446095e",
+    "rag/phase6b_development.py": "62b12d697a3f0dcd89f1446384b4857c0e28274598cec225d7b43ee46e8372ef",
+    "rag/phase6b_heldout.py": "24b4a21825f28e0bc5c6350e451090d210bf9b00b645e6e0d6b05e8418c3dc1c",
+    "documents/evaluation/heldout_phase6b.jsonl": "979a5b1c6c89050626601380bb02caf9069ba8fe4fc0e28e7276882b5d1b251a",
+    "documents/evaluation/heldout_phase6b_references.jsonl": "9612b0efe6304b2c08a088ed47188c8f440923d78ef27f18509441a658236b81",
+    "rag/grounding_prompt.txt": "0917592eb1c5e24c6a4b5edd053a55114c004173b9383b70602abc2d630d6e6f",
+    "rag/context_budget.py": "1f390aafe63ee206a71f39f982a4ec5e1ff29bcea7de81f6c97d4253077ce425",
+    "rag/answer.schema.json": "fc5d3e9d684dc7184498ea4f4ae402490da513baab59daca06ba8ce84d74d653"
+  },
+  "policy": "Run held-out questions only after this manifest is written; do not tune on held-out outputs."
+}

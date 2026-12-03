@@ -1,0 +1,112 @@
+{
+  "phase": "2B",
+  "audit_date": "2026-12-02",
+  "branch": "feature/rag",
+  "tests": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q -p no:cacheprovider",
+    "passed": 185,
+    "warnings": 4,
+    "seconds": 11.85,
+    "previous_tests_preserved": 160,
+    "new_tests": 25
+  },
+  "corpus": {
+    "legacy_ineligible": 5,
+    "answer_eligible": 24,
+    "eligible_by_destination": {
+      "FRA": 5,
+      "KGZ": 5,
+      "PRT": 5,
+      "THA": 4,
+      "TUR": 5
+    },
+    "registry_source_versions": 34,
+    "registry_unique_urls": 27
+  },
+  "references": {
+    "development": {
+      "answerable": 8,
+      "clarification_required": 1,
+      "unsupported": 1
+    },
+    "final": {
+      "answerable": 12,
+      "clarification_required": 8,
+      "unsupported": 4
+    }
+  },
+  "question_sha256": {
+    "development": "6bfd45a33c4778b4ce6b6453d38e6465a347785af7d6b4d3e4d0b3b7eff68192",
+    "final": "a9264cae6049b5e5b08f7f90ef7f623d88d7d48320b1415ea5983480ef6eaa7b"
+  },
+  "frozen_artifact_sha256": {
+    "XGBoost": "896a7b0c20f3c6c9ac7886b072c9062af09949f38d5283944432502d2f26f23f",
+    "sentiment": "04689a8b4ba30f40a6c0239eba0ba71d543878efce93c20bd66b697356fda586"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "pip_check": "No broken requirements found.",
+    "packages_installed": false
+  },
+  "protected_components_changed": false,
+  "modified_relative_to_accepted_phase2": [
+    "documents/README.md",
+    "documents/document.schema.json",
+    "documents/evaluation/README.md",
+    "documents/manifest.json",
+    "documents/source_registry.json",
+    "rag/corpus.py",
+    "reports/dataset_cards/official_travel_corpus.md",
+    "reports/rag_source_coverage.md"
+  ],
+  "added_relative_to_accepted_phase2": [
+    "documents/.gitattributes",
+    "documents/corpus/README.md",
+    "documents/corpus/fra.jsonl",
+    "documents/corpus/kgz.jsonl",
+    "documents/corpus/prt.jsonl",
+    "documents/corpus/tha.jsonl",
+    "documents/corpus/tur.jsonl",
+    "documents/evaluation/development_references.jsonl",
+    "documents/evaluation/final_references.jsonl",
+    "documents/evaluation/question_freeze.json",
+    "documents/phase2b_http_observations.json",
+    "documents/reference.schema.json",
+    "documents/source_recovery.json",
+    "reports/rag_manual_source_access.md",
+    "reports/rag_phase2b_audit.md",
+    "reports/rag_phase2b_validation.json",
+    "tests/test_rag_phase2b.py"
+  ],
+  "unchanged_phase2_inputs": [
+    "documents/evaluation/development.jsonl",
+    "documents/evaluation/final.jsonl",
+    "documents/http_observations.json",
+    "documents/pilot_kgz/records.jsonl",
+    "rag/__init__.py",
+    "reports/break_log.md",
+    "reports/browser_e2e_phase6.json",
+    "reports/colab_execution_evidence.md",
+    "reports/dataset_cards/hotel_booking_demand.md",
+    "reports/dataset_cards/tripadvisor_hotel_reviews.md",
+    "reports/dataset_cards/world_bank_icp_2021.md",
+    "reports/independent_price_validation_feasibility.md",
+    "reports/independent_price_validation_plan.md",
+    "reports/ml_integration_guide.md",
+    "reports/model_card.md",
+    "reports/nlp_colab/environment.json",
+    "reports/nlp_colab/nlp_runtime_report.json",
+    "reports/nlp_colab/verification.json",
+    "reports/nlp_colab/zenodo_record.json",
+    "reports/nlp_colab_execution_evidence.md",
+    "reports/nlp_colab_instructions.md",
+    "reports/nlp_colab_verification.json",
+    "reports/nlp_experiment.json",
+    "reports/nlp_experiment.md",
+    "reports/premerge_audit.md",
+    "reports/rag_dependency_compatibility.json",
+    "reports/rag_phase2_audit.md",
+    "tests/test_rag_corpus.py"
+  ],
+  "limitations": "Offline checks enforce integrity and scope, not independent legal accuracy. Final references prepared before retrieval experiments; no final-set tuning or generation metrics."
+}

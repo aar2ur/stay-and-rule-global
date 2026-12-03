@@ -1,0 +1,1691 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-12-02",
+  "sources": [
+    {
+      "id": "kg_evisa",
+      "destination_country": "KGZ",
+      "url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "publisher": "Ministry of Foreign Affairs of the Kyrgyz Republic",
+      "title": "e-Visa information and FAQs",
+      "language": "en",
+      "topics": [
+        "visa_requirements",
+        "passport_validity",
+        "registration",
+        "permitted_stay"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "Official e-Visa homepage identifies MFA; France Diplomatie links the portal.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "web_read_only",
+      "http_observation": {
+        "id": "kg_evisa",
+        "requested_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+        "observed_at": "2026-12-02T15:41:17.977562+00:00",
+        "status": 403,
+        "final_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+        "bytes": 63,
+        "response_sha256": "c3d03aa171708a6ffa74cf3ca6aa17bab9986f2508a8a6d701dccdac4814a452",
+        "content_type": "text/plain",
+        "last_modified": null
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "Service terms and privacy statement inspected via web read; no explicit full-text redistribution license found.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": "https://www.evisa.e-gov.kg/conditions.php",
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "kg_registration_news",
+      "destination_country": "KGZ",
+      "url": "https://digital.gov.kg/press/novyj-poryadok-registraczii/",
+      "publisher": "Ministry of Digital Development of the Kyrgyz Republic",
+      "title": "Registration announcement (historical lead only)",
+      "language": "ru",
+      "topics": [
+        "registration"
+      ],
+      "verification_status": "inaccessible",
+      "authority_evidence": "Government ministry domain; body not inspected. Search discovery is not verification.",
+      "reviewed_at": null,
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": null,
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "discovery_only",
+      "http_observation": {
+        "id": "kg_registration_news",
+        "requested_url": "https://digital.gov.kg/press/novyj-poryadok-registraczii/",
+        "observed_at": "2026-12-02T15:41:17.978562+00:00",
+        "status": 502,
+        "final_url": "https://digital.gov.kg/press/novyj-poryadok-registraczii/",
+        "bytes": 150,
+        "response_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "content_type": "text/html",
+        "last_modified": null
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "kg_decree_4751",
+      "destination_country": "KGZ",
+      "url": "https://www.gov.kg/ru/npa/s/4751",
+      "publisher": "Cabinet of Ministers of the Kyrgyz Republic",
+      "title": "Cabinet document 4751 (linked by Israeli MFA)",
+      "language": "ru",
+      "topics": [
+        "visa_exemptions",
+        "permitted_stay"
+      ],
+      "verification_status": "inaccessible",
+      "authority_evidence": "Official Cabinet host; Israeli MFA links this URL. Body and operative version unavailable.",
+      "reviewed_at": null,
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": null,
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "discovery_only",
+      "http_observation": {
+        "id": "kg_decree_4751",
+        "requested_url": "https://www.gov.kg/ru/npa/s/4751",
+        "observed_at": "2026-12-02T15:41:17.978562+00:00",
+        "status": null,
+        "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "kg_decree_4456",
+      "destination_country": "KGZ",
+      "url": "https://www.gov.kg/ru/npa/s/4456",
+      "publisher": "Cabinet of Ministers of the Kyrgyz Republic",
+      "title": "Cabinet document 4456 (historical registration lead)",
+      "language": "ru",
+      "topics": [
+        "registration"
+      ],
+      "verification_status": "inaccessible",
+      "authority_evidence": "Official Cabinet host; body and current validity not verified.",
+      "reviewed_at": null,
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": null,
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "discovery_only",
+      "http_observation": {
+        "id": "kg_decree_4456",
+        "requested_url": "https://www.gov.kg/ru/npa/s/4456",
+        "observed_at": "2026-12-02T15:41:17.978562+00:00",
+        "status": null,
+        "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "kg_ereg",
+      "destination_country": "KGZ",
+      "url": "https://ereg.e-gov.kg/index.php",
+      "publisher": "Kyrgyz Republic online registration portal",
+      "title": "Online registration of foreign citizens",
+      "language": "ru",
+      "topics": [
+        "registration",
+        "accommodation"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "Public government service linked from France Diplomatie; current operating agency not independently confirmed.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "web_read_only",
+      "http_observation": {
+        "id": "kg_ereg",
+        "requested_url": "https://ereg.e-gov.kg/index.php",
+        "observed_at": "2026-12-02T15:41:18.356110+00:00",
+        "status": 403,
+        "final_url": "https://ereg.e-gov.kg/index.php",
+        "bytes": 63,
+        "response_sha256": "1483d88f7341d9a91f1a0a325ee4471e7bc6c1680750f0da53f6852e42e0b45d",
+        "content_type": "text/plain",
+        "last_modified": null
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "kg_srs",
+      "destination_country": "KGZ",
+      "url": "https://portal.srs.kg/ru/catalog/srs/fd4f6b0d-1e53-4bf0-9929-2ec5055572db",
+      "publisher": "State Registration Service (publisher displayed on legacy portal)",
+      "title": "Foreign citizen registration service catalogue",
+      "language": "ru",
+      "topics": [
+        "registration",
+        "accommodation"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "Government service catalogue identifies the State Registration Service; current agency succession remains unverified.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "direct_http_and_web_read",
+      "http_observation": {
+        "id": "kg_srs",
+        "requested_url": "https://portal.srs.kg/ru/catalog/srs/fd4f6b0d-1e53-4bf0-9929-2ec5055572db",
+        "observed_at": "2026-12-02T15:41:18.393035+00:00",
+        "status": 200,
+        "final_url": "https://portal.srs.kg/ru/catalog/srs/fd4f6b0d-1e53-4bf0-9929-2ec5055572db",
+        "bytes": 140580,
+        "response_sha256": "66729178d9bb5db5730c679129d1cbf08d70a2643a53745c09eb72b995c1212c",
+        "content_type": "text/html; charset=UTF-8",
+        "last_modified": null
+      },
+      "source_content_sha256": "66729178d9bb5db5730c679129d1cbf08d70a2643a53745c09eb72b995c1212c",
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "Public service user agreement inspected; a full-text redistribution grant was not established.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": "https://portal.srs.kg/ru/termsofuse",
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "tr_visa",
+      "destination_country": "TUR",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+      "title": "Visa Information For Foreigners",
+      "language": "en",
+      "topics": [
+        "visa_requirements",
+        "visa_exemptions",
+        "passport_validity",
+        "permitted_stay"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "National MFA consular page explicitly distinguishes ordinary and official passports.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "web_read_only",
+      "http_observation": {
+        "id": "tr_visa",
+        "requested_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+        "observed_at": "2026-12-02T15:41:18.393035+00:00",
+        "status": 403,
+        "final_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+        "bytes": 2134,
+        "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": null
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "pt_short_stay",
+      "destination_country": "PRT",
+      "url": "https://www.gov.pt/servicos/pedir-um-visto-schengen-de-curta-duracao",
+      "publisher": "Direção-Geral dos Assuntos Consulares e das Comunidades Portuguesas via gov.pt",
+      "title": "Pedir um Visto Schengen para efeitos de curta duração",
+      "language": "pt",
+      "topics": [
+        "visa_requirements",
+        "entry_requirements",
+        "permitted_stay"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "gov.pt names the responsible consular authority and links its entity page.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": "2026-10-19",
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "direct_http_and_web_read",
+      "http_observation": {
+        "id": "pt_short_stay",
+        "requested_url": "https://www.gov.pt/servicos/pedir-um-visto-schengen-de-curta-duracao",
+        "observed_at": "2026-12-02T15:41:18.469255+00:00",
+        "status": 200,
+        "final_url": "https://www.gov.pt/servicos/pedir-um-visto-schengen-de-curta-duracao",
+        "bytes": 46233,
+        "response_sha256": "758184d866a72008376c862d052e1f2b00e94ac2dc132a317a46aea0a9fc35c9",
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": null
+      },
+      "source_content_sha256": "758184d866a72008376c862d052e1f2b00e94ac2dc132a317a46aea0a9fc35c9",
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "pt_mne",
+      "destination_country": "PRT",
+      "url": "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/required-documentation/short-stay-visa",
+      "publisher": "Ministry of Foreign Affairs of Portugal",
+      "title": "Short stay visa required documentation (unavailable)",
+      "language": "en",
+      "topics": [
+        "visa_requirements",
+        "accommodation",
+        "passport_validity"
+      ],
+      "verification_status": "inaccessible",
+      "authority_evidence": "Official MFA subdomain corroborated by gov.pt; document body unavailable.",
+      "reviewed_at": null,
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": null,
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "discovery_only",
+      "http_observation": {
+        "id": "pt_mne",
+        "requested_url": "https://vistos.mne.gov.pt/en/short-stay-visas-schengen/required-documentation/short-stay-visa",
+        "observed_at": "2026-12-02T15:41:18.647974+00:00",
+        "status": null,
+        "error": "ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1010)"
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "fr_arrival",
+      "destination_country": "FRA",
+      "url": "https://www.france-visas.gouv.fr/web/france-visas/votre-arrivee-en-france",
+      "publisher": "French Government France-Visas",
+      "title": "Votre arrivée en France",
+      "language": "fr",
+      "topics": [
+        "entry_requirements",
+        "passport_validity",
+        "accommodation"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "Government visa portal endorsed by France Diplomatie; webpage includes exceptions.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "web_read_only",
+      "http_observation": {
+        "id": "fr_arrival",
+        "requested_url": "https://www.france-visas.gouv.fr/web/france-visas/votre-arrivee-en-france",
+        "observed_at": "2026-12-02T15:41:19.127917+00:00",
+        "status": 403,
+        "final_url": "https://www.france-visas.gouv.fr/web/france-visas/votre-arrivee-en-france",
+        "bytes": 21660,
+        "response_sha256": "a2b50e7297c0fa55ef95525537d61b0e0f47c12465c940eda7fdfde1cf87396c",
+        "content_type": "text/html; charset=UTF-8",
+        "last_modified": null
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "restricted_reuse_terms_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "Separate France-Visas terms request contact for reuse, prohibit commercial/promotional reproduction and prefer deep links. No page body included in pilot.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": "https://france-visas.gouv.fr/web/france-visas/mentions-legales",
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "fr_mfa",
+      "destination_country": "FRA",
+      "url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa",
+      "publisher": "Ministry for Europe and Foreign Affairs of France",
+      "title": "Requesting a visa",
+      "language": "en",
+      "topics": [
+        "visa_requirements",
+        "entry_requirements",
+        "accommodation"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "National MFA page names France-Visas as the official visa portal.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": "2025-11-05",
+      "updated_at": "2026-05-12",
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "direct_http_and_web_read",
+      "http_observation": {
+        "id": "fr_mfa",
+        "requested_url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa",
+        "observed_at": "2026-12-02T15:41:19.289505+00:00",
+        "status": 200,
+        "final_url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa",
+        "bytes": 43391,
+        "response_sha256": "98b8c0602b8aeb667d35e86e8c679c6ff82cb66e5ef6b4d83624b764dbbfde39",
+        "content_type": "text/html; charset=UTF-8",
+        "last_modified": "Wed, 02 Dec 2026 15:28:37 GMT"
+      },
+      "source_content_sha256": "98b8c0602b8aeb667d35e86e8c679c6ff82cb66e5ef6b4d83624b764dbbfde39",
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": "Licence Ouverte 2.0 (April 2017)",
+        "status": "conditional_reuse_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "Site legal notice permits reuse except third-party material, with source and last update attribution and no misleading presentation. No images or third-party content copied.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": "https://www.diplomatie.gouv.fr/fr/mentions-legales",
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "th_revision",
+      "destination_country": "THA",
+      "url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+      "publisher": "Royal Thai Embassy in Moscow, Ministry of Foreign Affairs of Thailand",
+      "title": "Revision of Thailand’s Visa Exemption and Visa on Arrival Schemes",
+      "language": "en",
+      "topics": [
+        "visa_exemptions",
+        "visa_requirements",
+        "permitted_stay"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "Embassy page attributes national measures to the Department of Consular Affairs and distinguishes its consular jurisdiction.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": "2026-09-02",
+      "updated_at": "2026-09-02",
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "direct_http_and_web_read",
+      "http_observation": {
+        "id": "th_revision",
+        "requested_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+        "observed_at": "2026-12-02T15:41:19.488214+00:00",
+        "status": 200,
+        "final_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+        "bytes": 101156,
+        "response_sha256": "3f2f93d4e380481bc861699a96559a605ff33a65d327b2a18fe2aa294e89fbe3",
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": null
+      },
+      "source_content_sha256": "3f2f93d4e380481bc861699a96559a605ff33a65d327b2a18fe2aa294e89fbe3",
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "Visible source page inspected; no positive full-text redistribution grant established. Thai footer expressly reserves rights.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "conditional_or_unresolved",
+        "citizenships": [],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "kg_fr_advisory",
+      "destination_country": "KGZ",
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+      "publisher": "Ministry for Europe and Foreign Affairs of France",
+      "title": "Kirghizstan Entrée séjour",
+      "language": "fr",
+      "topics": [
+        "visa_exemptions",
+        "permitted_stay",
+        "passport_validity",
+        "registration",
+        "accommodation"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "Official sending-state travel advice; citizenship-specific supporting source, not Kyrgyz legislation.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": "2026-09-15",
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates.",
+      "verification_method": "direct_http_and_web_read",
+      "http_observation": {
+        "id": "kg_fr_advisory",
+        "requested_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+        "observed_at": "2026-12-02T15:43:52.659930+00:00",
+        "status": 200,
+        "final_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+        "bytes": 77268,
+        "response_sha256": "2506fd9676cab8b4964d06ef8cb11e92bf12e70d32a49fd4b4cdd0710bee1293",
+        "content_type": "text/html; charset=UTF-8",
+        "last_modified": "Wed, 02 Dec 2026 15:42:30 GMT"
+      },
+      "source_content_sha256": "2506fd9676cab8b4964d06ef8cb11e92bf12e70d32a49fd4b4cdd0710bee1293",
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": "Licence Ouverte 2.0 (April 2017)",
+        "status": "conditional_reuse_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "Site legal notice permits reuse except third-party material, with source and last update attribution and no misleading presentation. No images or third-party content copied.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": "https://www.diplomatie.gouv.fr/fr/mentions-legales",
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "applicability": {
+        "citizenship_mode": "listed",
+        "citizenships": [
+          "FRA"
+        ],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "kg_il_advisory",
+      "destination_country": "KGZ",
+      "url": "https://embassies.gov.il/kazakhstan/ru/announcements/bezvizovoe-prebyvanie-grazhdan-izrailya-na-territorii-kyrgyzskoy-respubliki",
+      "publisher": "Ministry of Foreign Affairs of Israel, Embassy in Astana",
+      "title": "Безвизовое пребывание граждан Израиля на территории Кыргызской Республики",
+      "language": "ru",
+      "topics": [
+        "visa_exemptions",
+        "permitted_stay"
+      ],
+      "verification_status": "content_verified",
+      "authority_evidence": "Official embassy announcement for Israeli citizens; cites Cabinet document 4751, whose body is unavailable.",
+      "reviewed_at": "2026-12-02",
+      "reviewed_by": "agent_source_review_not_independent_human_review",
+      "retrieved_at": "2026-12-02",
+      "published_at": null,
+      "updated_at": null,
+      "date_basis": "Visible page date only; footer year and HTTP Last-Modified are not publication dates. Visible last-change string 07/01/2026 retained without guessing its ambiguous numeric date format.",
+      "verification_method": "direct_http_and_web_read",
+      "http_observation": {
+        "id": "kg_il_advisory",
+        "requested_url": "https://embassies.gov.il/kazakhstan/ru/announcements/bezvizovoe-prebyvanie-grazhdan-izrailya-na-territorii-kyrgyzskoy-respubliki",
+        "observed_at": "2026-12-02T15:43:55.576177+00:00",
+        "status": 200,
+        "final_url": "https://embassies.gov.il/kazakhstan/ru/announcements/bezvizovoe-prebyvanie-grazhdan-izrailya-na-territorii-kyrgyzskoy-respubliki",
+        "bytes": 32112,
+        "response_sha256": "9f5efa484a273258f51eb1156b766291bd796016fd25c7077085c607911aa11b",
+        "content_type": "text/html; charset=UTF-8",
+        "last_modified": "Wed, 02 Dec 2026 15:42:32 GMT"
+      },
+      "source_content_sha256": "9f5efa484a273258f51eb1156b766291bd796016fd25c7077085c607911aa11b",
+      "snapshot_policy": "Full response retained only in ignored data/processed/rag_phase2; not redistributed.",
+      "rights": {
+        "license": null,
+        "status": "no_explicit_reuse_permission_verified",
+        "full_document_redistribution_allowed": false,
+        "review_basis": "No positive full-text redistribution grant established; public access is not a license.",
+        "allowed_project_material": "Source metadata, project-authored annotations and minimal attributed evidence excerpts for review only; no blanket source license asserted.",
+        "terms_url": null,
+        "terms_reviewed_at": null
+      },
+      "applicability": {
+        "citizenship_mode": "listed",
+        "citizenships": [
+          "ISR"
+        ],
+        "limitations": "Coverage describes the page, not guaranteed applicability to every ordinary-passport tourist. All exceptions require review."
+      }
+    },
+    {
+      "id": "eu_travel_prt_2b",
+      "destination_country": "PRT",
+      "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+      "publisher": "European Commission / DG GROW (Your Europe)",
+      "title": "Travel documents for non-EU nationals",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "EU institutional explanation applicable to Portugal and metropolitan France within Schengen",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": "2026-08-19",
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "eu_travel_prt_2b",
+        "requested_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+        "observed_at": "2026-12-02T16:18:26.870865+00:00",
+        "status": 200,
+        "final_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+        "bytes": 149483,
+        "response_sha256": "1172924201c44969fe0e6644569dfed473f03355a18cce4b50731a45ef86d5fd",
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_content_sha256": "1172924201c44969fe0e6644569dfed473f03355a18cce4b50731a45ef86d5fd",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": "CC BY 4.0",
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Page footer links to this notice; EU-owned content is CC BY 4.0 unless otherwise indicated. Attribute source and mark project summaries as adaptations; exclude logos/third-party content.",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "official_open_license",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-eu_travel_prt_2b",
+          "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "eu_apply_prt_2b",
+      "destination_country": "PRT",
+      "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+      "publisher": "European Commission / DG HOME",
+      "title": "Applying for a Schengen visa",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "EU institutional explanatory page",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "eu_apply_prt_2b",
+        "requested_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "observed_at": "2026-12-02T16:18:26.870865+00:00",
+        "status": 200,
+        "final_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "bytes": 187364,
+        "response_sha256": "2935b24f2067d6f052b27d094c3f5b0789d9b2464d7803c17b57681a6d867ff1",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": "2935b24f2067d6f052b27d094c3f5b0789d9b2464d7803c17b57681a6d867ff1",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": "CC BY 4.0",
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Page footer explicitly links to Commission notice, whose copyright section licenses EU-owned content CC BY 4.0 unless otherwise indicated.",
+        "terms_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "official_open_license",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-eu_apply_prt_2b",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "eu_travel_fra_2b",
+      "destination_country": "FRA",
+      "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+      "publisher": "European Commission / DG GROW (Your Europe)",
+      "title": "Travel documents for non-EU nationals",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "EU institutional explanation applicable to Portugal and metropolitan France within Schengen",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": "2026-08-19",
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "eu_travel_fra_2b",
+        "requested_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+        "observed_at": "2026-12-02T16:18:26.871912+00:00",
+        "status": 200,
+        "final_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+        "bytes": 149483,
+        "response_sha256": "1172924201c44969fe0e6644569dfed473f03355a18cce4b50731a45ef86d5fd",
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_content_sha256": "1172924201c44969fe0e6644569dfed473f03355a18cce4b50731a45ef86d5fd",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": "CC BY 4.0",
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Page footer links to this notice; EU-owned content is CC BY 4.0 unless otherwise indicated. Attribute source and mark project summaries as adaptations; exclude logos/third-party content.",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "official_open_license",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-eu_travel_fra_2b",
+          "url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "eu_apply_fra_2b",
+      "destination_country": "FRA",
+      "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+      "publisher": "European Commission / DG HOME",
+      "title": "Applying for a Schengen visa",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "EU institutional explanatory page",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "eu_apply_fra_2b",
+        "requested_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "observed_at": "2026-12-02T16:18:26.871912+00:00",
+        "status": 200,
+        "final_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "bytes": 187364,
+        "response_sha256": "2935b24f2067d6f052b27d094c3f5b0789d9b2464d7803c17b57681a6d867ff1",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": "2935b24f2067d6f052b27d094c3f5b0789d9b2464d7803c17b57681a6d867ff1",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": "CC BY 4.0",
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Page footer explicitly links to Commission notice, whose copyright section licenses EU-owned content CC BY 4.0 unless otherwise indicated.",
+        "terms_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "official_open_license",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-eu_apply_fra_2b",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "fr_service_entry_fra_2b",
+      "destination_country": "FRA",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+      "publisher": "Service Public / DILA (Prime Minister)",
+      "title": "Does a foreigner need a visa to come to France?",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "French government public administrative explanation",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": "2025-10-12",
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "fr_service_entry_fra_2b",
+        "requested_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+        "observed_at": "2026-12-02T16:18:27.727604+00:00",
+        "status": 200,
+        "final_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+        "bytes": 73070,
+        "response_sha256": "f015db7e2b1e6d6951f12032c4f72c2d8fe17255f45bb9d82d1b46b1ce099c56",
+        "content_type": "text/html;charset=UTF-8"
+      },
+      "source_content_sha256": "f015db7e2b1e6d6951f12032c4f72c2d8fe17255f45bb9d82d1b46b1ce099c56",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": "Licence Ouverte / Open Licence",
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "DILA reuse page states public information distributed in Service Public sections is available via data.gouv.fr under Open Licence, source and update date required. Store independently worded facts/minimal excerpt and source link; no logos. Bulk dataset not downloaded.",
+        "terms_url": "https://www.service-public.gouv.fr/P10004",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "official_open_license",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-fr_service_entry_fra_2b",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "fr_service_host_fra_2b",
+      "destination_country": "FRA",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2191?lang=en",
+      "publisher": "Service Public / DILA (Prime Minister)",
+      "title": "Certificate of acceptance",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "French government public administrative explanation",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": "2025-10-21",
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "fr_service_host_fra_2b",
+        "requested_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2191?lang=en",
+        "observed_at": "2026-12-02T16:18:27.761603+00:00",
+        "status": 200,
+        "final_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2191?lang=en",
+        "bytes": 90022,
+        "response_sha256": "4b46affe84fda4cdd79736eaed050fa07fb98f963f483c577af573a71f2490ee",
+        "content_type": "text/html;charset=UTF-8"
+      },
+      "source_content_sha256": "4b46affe84fda4cdd79736eaed050fa07fb98f963f483c577af573a71f2490ee",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": "Licence Ouverte / Open Licence",
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Same DILA policy as fr_service_entry. Retain source/update-date attribution. No full page or logos redistributed.",
+        "terms_url": "https://www.service-public.gouv.fr/P10004",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "official_open_license",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-fr_service_host_fra_2b",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2191?lang=en",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "tr_visa_2b",
+      "destination_country": "TUR",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+      "title": "Visa Information For Foreigners",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Destination national ministry official consular information; page header and domain identify MFA.",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "tr_visa_2b",
+        "requested_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+        "observed_at": "2026-12-02T16:18:27.888601+00:00",
+        "status": 403,
+        "final_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+        "bytes": 2134,
+        "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Only project-authored factual summaries and at most 25 quoted words from this page; no full HTML redistribution. Footer disclaimer inspected; no explicit reuse licence established.",
+        "terms_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-tr_visa_2b",
+          "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "tr_general_visa_2b",
+      "destination_country": "TUR",
+      "url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+      "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+      "title": "General Information About Turkish Visas",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Destination national ministry official consular information.",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "tr_general_visa_2b",
+        "requested_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+        "observed_at": "2026-12-02T16:18:27.931601+00:00",
+        "status": 403,
+        "final_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+        "bytes": 2134,
+        "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Project-authored factual summary with minimal attributed quotations; no full document redistribution. MFA disclaimer inspected; no explicit reuse licence established.",
+        "terms_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-tr_general_visa_2b",
+          "url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "tr_passport_validity_2b",
+      "destination_country": "TUR",
+      "url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+      "publisher": "Republic of Türkiye Ministry of Foreign Affairs",
+      "title": "Passport Validity Requirements While Entering Türkiye in Accordance with Law on Foreigners and International Protection",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Destination national ministry official explanation explicitly referencing Article 7.1b, Law 6458.",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "tr_passport_validity_2b",
+        "requested_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+        "observed_at": "2026-12-02T16:18:28.877354+00:00",
+        "status": 403,
+        "final_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+        "bytes": 2134,
+        "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Project-authored factual summary with a minimal attributed quotation; no full document redistribution. Footer disclaimer inspected; no explicit reuse licence established.",
+        "terms_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-tr_passport_validity_2b",
+          "url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "th_tat_revision_2026_2b",
+      "destination_country": "THA",
+      "url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+      "publisher": "Tourism Authority of Thailand, International Public Relations Division",
+      "title": "Thailand introduces new 30-day and 15-day visa exemption rules from 15 September",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "https://www.tatnews.org/tat-newsroom/ explicitly identifies official TAT newsroom.",
+      "published_at": "2026-09-01",
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "th_tat_revision_2026_2b",
+        "requested_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+        "observed_at": "2026-12-02T16:18:28.885772+00:00",
+        "status": 200,
+        "final_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+        "bytes": 199936,
+        "response_sha256": "6c5724308909011a00c7e1950a4c554c97e1b53ab9292439a5ad1cb7bdb6b2d4",
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_content_sha256": "6c5724308909011a00c7e1950a4c554c97e1b53ab9292439a5ad1cb7bdb6b2d4",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Copyright Tourism Authority of Thailand; no explicit open full-text reuse license identified. Store project-authored factual summaries and only small attributed quotation; no copied full page or images.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-th_tat_revision_2026_2b",
+          "url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "th_moscow_revision_2b",
+      "destination_country": "THA",
+      "url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+      "publisher": "Royal Thai Embassy in Moscow",
+      "title": "Revision of Thailand’s Visa Exemption and Visa on Arrival Schemes",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Official Embassy page, consular services, explicitly provides current rules for ordinary passports.",
+      "published_at": "2026-09-02",
+      "updated_at": "2026-09-02",
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "th_moscow_revision_2b",
+        "requested_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+        "observed_at": "2026-12-02T16:18:29.056961+00:00",
+        "status": 200,
+        "final_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+        "bytes": 101156,
+        "response_sha256": "52db4dfc33b1ff9ee4591d6072876a844acf541cf080ef8b9c9a416e6d6fa9b8",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": "52db4dfc33b1ff9ee4591d6072876a844acf541cf080ef8b9c9a416e6d6fa9b8",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Embassy reserves rights; no full redistribution permission identified. Only project-authored factual summary and short attributed excerpt retained.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-th_moscow_revision_2b",
+          "url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "th_vienna_exemption_2b",
+      "destination_country": "THA",
+      "url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+      "publisher": "Royal Thai Embassy Vienna",
+      "title": "Tourist Visa Exemption",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Official embassy-branded consular page, links Ministry of Foreign Affairs and current September2026 scheme.",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null. Information as of September 2026",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "th_vienna_exemption_2b",
+        "requested_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+        "observed_at": "2026-12-02T16:18:29.162130+00:00",
+        "status": 200,
+        "final_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+        "bytes": 39378,
+        "response_sha256": "da308fecce44b47fc1265e9c0e887ef02355053cb37e050fab95b99b03a0c670",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": "da308fecce44b47fc1265e9c0e887ef02355053cb37e050fab95b99b03a0c670",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Footer All Rights Reserved; no open license found. Only project-authored factual summaries and small attributed quotations retained; no page/images redistribution.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-th_vienna_exemption_2b",
+          "url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "th_prd_tm30_2b",
+      "destination_country": "THA",
+      "url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+      "publisher": "Government Public Relations Department, Thailand; article credits Immigration Office",
+      "title": "Rules for establishments on notification of foreigners’ residence",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Footer identifies official Thai government website under PRD responsibility; article cites Immigration Act1979 Section38 and Immigration Office.",
+      "published_at": "2023-03-03",
+      "updated_at": "2023-03-07",
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "th_prd_tm30_2b",
+        "requested_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+        "observed_at": "2026-12-02T16:18:29.640977+00:00",
+        "status": 200,
+        "final_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+        "bytes": 88227,
+        "response_sha256": "a35e82d470036813e8dbf193b9a8c1e82db2bf32eacbfabc6fe6989eec651fe0",
+        "content_type": "text/html; charset=utf-8"
+      },
+      "source_content_sha256": "a35e82d470036813e8dbf193b9a8c1e82db2bf32eacbfabc6fe6989eec651fe0",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Copyright Government Public Relations Department. Linked privacy policy https://thailand.go.th/public/privacy-policy reviewed, contains personal-data conditions and no full-document reuse license. Retain only own factual summary and minimal attributed excerpt.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-th_prd_tm30_2b",
+          "url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "kg_fr_advisory_2b",
+      "destination_country": "KGZ",
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+      "publisher": "Ministry for Europe and Foreign Affairs of France",
+      "title": "Kirghizstan Entrée séjour",
+      "language": "fr",
+      "verification_status": "content_verified",
+      "authority_evidence": "Official sending-state travel advice; citizenship-specific supporting source, not Kyrgyz legislation.",
+      "published_at": null,
+      "updated_at": "2026-09-15",
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "kg_fr_advisory_2b",
+        "requested_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+        "observed_at": "2026-12-02T16:18:30.258894+00:00",
+        "status": 200,
+        "final_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+        "bytes": 77268,
+        "response_sha256": "2506fd9676cab8b4964d06ef8cb11e92bf12e70d32a49fd4b4cdd0710bee1293",
+        "content_type": "text/html; charset=UTF-8"
+      },
+      "source_content_sha256": "2506fd9676cab8b4964d06ef8cb11e92bf12e70d32a49fd4b4cdd0710bee1293",
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": "Licence Ouverte 2.0 (April 2017)",
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Site legal notice permits reuse except third-party material, with source and last update attribution and no misleading presentation. No images or third-party content copied.",
+        "terms_url": "https://www.diplomatie.gouv.fr/fr/mentions-legales",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "official_open_license",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-kg_fr_advisory_2b",
+          "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "kg_evisa_2b",
+      "destination_country": "KGZ",
+      "url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "publisher": "Ministry of Foreign Affairs of the Kyrgyz Republic",
+      "title": "e-Visa information and FAQs",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Official e-Visa homepage identifies MFA; France Diplomatie links the portal.",
+      "published_at": null,
+      "updated_at": null,
+      "last_checked_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "date_basis": "Visible dates only. Last checked is kept separately; unknown publication/update/effective dates remain null.",
+      "verification_method": "web_body_review_with_direct_http_observation",
+      "http_observation": {
+        "id": "kg_evisa_2b",
+        "requested_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+        "observed_at": "2026-12-02T16:18:31.033538+00:00",
+        "status": 403,
+        "final_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+        "bytes": 63,
+        "response_sha256": "00c9d907c167bdbfe0d4c7c8d9391e7d0ba33f67ddf295dfe519e27fddf65bf5",
+        "content_type": "text/plain"
+      },
+      "source_content_sha256": null,
+      "snapshot_policy": "Response bytes kept only in ignored data/processed/rag_phase2b; web-only rendered content is not assigned a fabricated byte hash.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "review_basis": "Service terms and privacy statement inspected via web read; no explicit full-text redistribution license found.",
+        "terms_url": "https://www.evisa.e-gov.kg/conditions.php",
+        "terms_reviewed_at": "2026-12-02",
+        "use_basis": "project_authored_factual_summary",
+        "restriction": "No source-wide or full-document license is inferred. Short evidence quotations are attributed; source images and logos excluded."
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-web-kg_evisa_2b",
+          "url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+          "retrieved_at": "2026-12-02",
+          "method": "official_page_body_and_claim_scope_review",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "kg_minjust_stay_2b",
+      "destination_country": "KGZ",
+      "url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+      "title": "Положение о порядке пребывания иностранных граждан на территории Кыргызской Республики",
+      "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+      "language": "ru",
+      "verification_status": "content_verified",
+      "authority_evidence": "Government Ministry of Justice header; rendered legislative text and edition selector inspected in integrated Chromium without login or bypass.",
+      "published_at": null,
+      "updated_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "edition": {
+        "id": "58632",
+        "display_date": "07.09.2026",
+        "instrument": "Cabinet Resolution 541 of 10 October 2023, as amended through Resolution 602 of 7 September 2026"
+      },
+      "date_basis": "Edition date is recorded separately; publication and precise effective date not inferred from enactment or amendment dates.",
+      "http_observation": {
+        "id": "kg_minjust_stay_2b",
+        "requested_url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+        "status": null,
+        "error": "No direct HTTP payload captured; web reader returned JS shell, normal browser rendered public document."
+      },
+      "source_content_sha256": null,
+      "rendered_text_sha256": "700a95f8fa1a322d47af93fdc5db20477eb518ae85f9adbc18d759ec608c4a62",
+      "rendered_text_hash_basis": "Archived UTF-8 iframe body text with terminal LF; this is not a hash of original HTTP bytes or a PDF.",
+      "snapshot_policy": "Rendered body text archived locally in ignored data/processed/rag_phase2b/kg_cbd_rendered.txt; not redistributed as full text.",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "use_basis": "project_authored_factual_summary",
+        "review_basis": "Independently worded factual summary of a public official rule plus a minimal attributed excerpt; no site layout or full consolidated act redistributed.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-browser-kg_minjust_stay_2b",
+          "url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_rendered_iframe_review",
+          "edition": "58632",
+          "rendered_text_sha256": "700a95f8fa1a322d47af93fdc5db20477eb518ae85f9adbc18d759ec608c4a62",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "kg_minjust_registration_order_2b",
+      "destination_country": "KGZ",
+      "url": "https://cbd.minjust.gov.kg/230051568/edition/59274/ru",
+      "title": "Порядок регистрации иностранных граждан и лиц без гражданства на территории Кыргызской Республики",
+      "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+      "language": "ru",
+      "verification_status": "content_verified",
+      "authority_evidence": "Government Ministry of Justice header; rendered legislative text and edition selector inspected in integrated Chromium without login or bypass.",
+      "published_at": null,
+      "updated_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "edition": {
+        "id": "59274",
+        "display_date": "04.09.2026",
+        "instrument": "Cabinet Resolution 600 of 4 September 2026"
+      },
+      "date_basis": "Displayed edition 04.09.2026. Parent decree states publication in Erkin Too 08.09.2026 and commencement fifteen days after publication; no exact effective date invented.",
+      "http_observation": {
+        "id": "kg_minjust_registration_order_2b",
+        "requested_url": "https://cbd.minjust.gov.kg/230051568/edition/59274/ru",
+        "status": null,
+        "error": "Direct response not captured; public document iframe inspected in normal browser."
+      },
+      "source_content_sha256": null,
+      "rendered_text_sha256": "2c2c80de787b104d32086281540f1a725d784be1505b3c17114626b8adc3d827",
+      "rendered_text_hash_basis": "Archived UTF-8 iframe body text with terminal LF; this is not a hash of original HTTP bytes or a PDF.",
+      "snapshot_policy": "Rendered body archived in ignored data/processed/rag_phase2b/kg_registration_rendered.txt",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "use_basis": "project_authored_factual_summary",
+        "review_basis": "Independently worded factual summary of a public official rule plus a minimal attributed excerpt; no site layout or full consolidated act redistributed.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-browser-kg_minjust_registration_order_2b",
+          "url": "https://cbd.minjust.gov.kg/230051568/edition/59274/ru",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_rendered_iframe_review",
+          "edition": "59274",
+          "rendered_text_sha256": "2c2c80de787b104d32086281540f1a725d784be1505b3c17114626b8adc3d827",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "kg_minjust_registration_list_2b",
+      "destination_country": "KGZ",
+      "url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+      "title": "Постановление Кабинета Министров Кыргызской Республики от 4 сентября 2026 года № 600 О вопросах регистрации иностранных граждан и лиц без гражданства на территории Кыргызской Республики, приложение 2",
+      "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+      "language": "ru",
+      "verification_status": "content_verified",
+      "authority_evidence": "Government Ministry of Justice header; rendered legislative text and edition selector inspected in integrated Chromium without login or bypass.",
+      "published_at": "2026-09-08",
+      "updated_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "edition": {
+        "id": "58392",
+        "display_date": "04.09.2026",
+        "instrument": "Cabinet Resolution 600 of 4 September 2026"
+      },
+      "date_basis": "Displayed edition 04.09.2026. Parent decree states publication in Erkin Too 08.09.2026 and commencement fifteen days after publication; no exact effective date invented.",
+      "http_observation": {
+        "id": "kg_minjust_registration_list_2b",
+        "requested_url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+        "status": null,
+        "error": "Direct response not captured; public document iframe inspected in normal browser."
+      },
+      "source_content_sha256": null,
+      "rendered_text_sha256": "3903ee2a76cb92b7193fa2c481830c50a5c2a13aa2adc8f778af8a274ee6b0d8",
+      "rendered_text_hash_basis": "Archived UTF-8 iframe body text with terminal LF; this is not a hash of original HTTP bytes or a PDF.",
+      "snapshot_policy": "Rendered body archived in ignored data/processed/rag_phase2b/kg_decree600_rendered.txt",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "use_basis": "project_authored_factual_summary",
+        "review_basis": "Independently worded factual summary of a public official rule plus a minimal attributed excerpt; no site layout or full consolidated act redistributed.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-browser-kg_minjust_registration_list_2b",
+          "url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_rendered_iframe_review",
+          "edition": "58392",
+          "rendered_text_sha256": "3903ee2a76cb92b7193fa2c481830c50a5c2a13aa2adc8f778af8a274ee6b0d8",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "eu_visa_list_prt_2b",
+      "destination_country": "PRT",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+      "title": "Consolidated Regulation (EU) 2018/1806 listing visa-required and visa-exempt third countries",
+      "publisher": "European Union, EUR-Lex / Publications Office",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Official EUR-Lex consolidation; nationalities directly inspected in Annex I and Article 3. Commission visa application page links this exact dated consolidation; current-version link inspected.",
+      "published_at": null,
+      "updated_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "edition": {
+        "id": "02018R1806-20251230",
+        "display_date": "30/12/2025",
+        "current_version_label": "Access current version (30/12/2025)"
+      },
+      "date_basis": "Consolidation date is not publication or commencement date. Consolidated text is a documentation tool; authentic acts are published in the linked Official Journal.",
+      "http_observation": {
+        "id": "eu_visa_list_prt_2b",
+        "requested_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+        "status": null,
+        "error": "Web reader encountered robot verification; normal integrated browser rendered the public document without challenge interaction, login, or access bypass."
+      },
+      "source_content_sha256": null,
+      "rendered_text_sha256": "d68d409f7905d1e13738aaaf8a8aa642fd763a783d94010c11e78cc0b37cccc2",
+      "rendered_text_hash_basis": "Archived UTF-8 rendered EUR-Lex body text with terminal LF; not original HTTP or PDF bytes.",
+      "snapshot_policy": "Rendered body archived locally only in ignored data/processed/rag_phase2b/eu_lex_rendered.txt",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "use_basis": "project_authored_factual_summary",
+        "review_basis": "Independently worded factual summary with short attributed country-name excerpt; no full consolidated act, website layout or media distributed.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-browser-eu_visa_list_prt_2b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_consolidation_and_annex_review",
+          "edition": "02018R1806-20251230",
+          "rendered_text_sha256": "d68d409f7905d1e13738aaaf8a8aa642fd763a783d94010c11e78cc0b37cccc2",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "eu_visa_list_fra_2b",
+      "destination_country": "FRA",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+      "title": "Consolidated Regulation (EU) 2018/1806 listing visa-required and visa-exempt third countries",
+      "publisher": "European Union, EUR-Lex / Publications Office",
+      "language": "en",
+      "verification_status": "content_verified",
+      "authority_evidence": "Official EUR-Lex consolidation; nationalities directly inspected in Annex I and Article 3. Commission visa application page links this exact dated consolidation; current-version link inspected.",
+      "published_at": null,
+      "updated_at": null,
+      "retrieved_at": "2026-12-02",
+      "reviewed_at": "2026-12-02",
+      "edition": {
+        "id": "02018R1806-20251230",
+        "display_date": "30/12/2025",
+        "current_version_label": "Access current version (30/12/2025)"
+      },
+      "date_basis": "Consolidation date is not publication or commencement date. Consolidated text is a documentation tool; authentic acts are published in the linked Official Journal.",
+      "http_observation": {
+        "id": "eu_visa_list_fra_2b",
+        "requested_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+        "status": null,
+        "error": "Web reader encountered robot verification; normal integrated browser rendered the public document without challenge interaction, login, or access bypass."
+      },
+      "source_content_sha256": null,
+      "rendered_text_sha256": "d68d409f7905d1e13738aaaf8a8aa642fd763a783d94010c11e78cc0b37cccc2",
+      "rendered_text_hash_basis": "Archived UTF-8 rendered EUR-Lex body text with terminal LF; not original HTTP or PDF bytes.",
+      "snapshot_policy": "Rendered body archived locally only in ignored data/processed/rag_phase2b/eu_lex_rendered.txt",
+      "rights": {
+        "license": null,
+        "full_document_redistribution_allowed": false,
+        "status": "factual_summary_reviewed",
+        "factual_summary_usable": true,
+        "use_basis": "project_authored_factual_summary",
+        "review_basis": "Independently worded factual summary with short attributed country-name excerpt; no full consolidated act, website layout or media distributed.",
+        "terms_url": null,
+        "terms_reviewed_at": "2026-12-02"
+      },
+      "review_observations": [
+        {
+          "id": "phase2b-browser-eu_visa_list_fra_2b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_consolidation_and_annex_review",
+          "edition": "02018R1806-20251230",
+          "rendered_text_sha256": "d68d409f7905d1e13738aaaf8a8aa642fd763a783d94010c11e78cc0b37cccc2",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    }
+  ],
+  "audit_phase": "2B"
+}

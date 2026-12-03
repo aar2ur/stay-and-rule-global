@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Versioned official travel evidence with claim-level review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "version",
+    "source_id",
+    "source_url",
+    "title",
+    "publisher",
+    "destination_country",
+    "jurisdiction",
+    "authority_role",
+    "source_language",
+    "annotation_language",
+    "topics",
+    "published_at",
+    "updated_at",
+    "retrieved_at",
+    "reviewed_at",
+    "effective_from",
+    "effective_to",
+    "date_notes",
+    "review_status",
+    "freshness_status",
+    "answer_eligible",
+    "scope",
+    "locator",
+    "source_content_sha256",
+    "rights",
+    "content"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(prt|kgz|tur|fra|tha)-[a-z0-9-]+$"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination_country": {
+      "enum": [
+        "PRT",
+        "KGZ",
+        "TUR",
+        "FRA",
+        "THA"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_role": {
+      "enum": [
+        "destination_government",
+        "sending_state_advisory",
+        "legacy_service_portal",
+        "supranational_institution"
+      ]
+    },
+    "source_language": {
+      "enum": [
+        "ru",
+        "en",
+        "fr",
+        "pt",
+        "tr",
+        "ky",
+        "th"
+      ]
+    },
+    "annotation_language": {
+      "enum": [
+        "ru",
+        "en"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "visa_requirements",
+          "visa_exemptions",
+          "entry_requirements",
+          "permitted_stay",
+          "passport_validity",
+          "accommodation",
+          "registration"
+        ]
+      }
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effective_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "date_notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "enum": [
+        "reviewed_limited",
+        "pending",
+        "excluded",
+        "reviewed_claim"
+      ]
+    },
+    "freshness_status": {
+      "enum": [
+        "unverified",
+        "reviewed_as_of"
+      ]
+    },
+    "answer_eligible": {
+      "type": "boolean"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citizenship_mode",
+        "citizenships",
+        "passport_types",
+        "purposes",
+        "conditions",
+        "exceptions",
+        "unsupported_cases"
+      ],
+      "properties": {
+        "citizenship_mode": {
+          "enum": [
+            "general_conditional",
+            "listed",
+            "unknown"
+          ]
+        },
+        "citizenships": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "passport_types": {
+          "const": [
+            "ordinary"
+          ]
+        },
+        "purposes": {
+          "const": [
+            "tourism"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unsupported_cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excluded_citizenships": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      }
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section",
+        "page",
+        "html_selector"
+      ],
+      "properties": {
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "html_selector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source_content_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "full_document_redistribution_allowed",
+        "basis"
+      ],
+      "properties": {
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "full_document_redistribution_allowed": {
+          "const": false
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "use_basis": {
+          "enum": [
+            "official_open_license",
+            "project_authored_factual_summary"
+          ]
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "text",
+        "text_sha256",
+        "evidence_excerpt",
+        "evidence_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "project_annotation_with_minimal_evidence"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_excerpt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "answer_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "checked_at",
+        "review_expires_at",
+        "expiry_basis",
+        "source_observation_id",
+        "evidence_verified",
+        "applicability_verified",
+        "rights_verified",
+        "conflict_status",
+        "method"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_expires_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "expiry_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_verified": {
+          "type": "boolean"
+        },
+        "applicability_verified": {
+          "type": "boolean"
+        },
+        "rights_verified": {
+          "type": "boolean"
+        },
+        "conflict_status": {
+          "const": "no_material_conflict_for_scoped_claim"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supporting_source_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "answer_review"
+        ]
+      }
+    }
+  ]
+}

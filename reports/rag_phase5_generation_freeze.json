@@ -1,0 +1,25 @@
+{
+  "phase": 5,
+  "version": "phase5-development-v2",
+  "final_evaluation_used": false,
+  "model_id": "stay-rule-qwen3-4b-q4km",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "context_tokens": 2048,
+  "output_tokens": 256,
+  "prompt_margin_tokens": 96,
+  "temperature": 0.0,
+  "seed": 42,
+  "timeout_seconds": 90.0,
+  "max_repair_attempts": 1,
+  "max_claims": 2,
+  "retrieval_config": "phase3-development-v1",
+  "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "files": {
+    "rag/generation_config.json": "7e5e68718d6f3414d7e33ad16551daf49b09406c8615158d5fe7510c4bbf6177",
+    "rag/grounding_prompt.txt": "0917592eb1c5e24c6a4b5edd053a55114c004173b9383b70602abc2d630d6e6f",
+    "rag/grounded.py": "fd68b691fc12d1218f671fc8c7220e81a0eb2c350bdb755e75570b1da50b2758",
+    "rag/context_budget.py": "1f390aafe63ee206a71f39f982a4ec5e1ff29bcea7de81f6c97d4253077ce425",
+    "rag/answer.schema.json": "fc5d3e9d684dc7184498ea4f4ae402490da513baab59daca06ba8ce84d74d653"
+  },
+  "policy": "No silent truncation; application-controlled citation mapping; one repair attempt; sequential local generation."
+}

@@ -1,0 +1,154 @@
+{
+  "observations": [
+    {
+      "id": "eu_travel_prt_2b",
+      "requested_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+      "observed_at": "2026-12-02T16:18:26.870865+00:00",
+      "status": 200,
+      "final_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+      "bytes": 149483,
+      "response_sha256": "1172924201c44969fe0e6644569dfed473f03355a18cce4b50731a45ef86d5fd",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "eu_apply_prt_2b",
+      "requested_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+      "observed_at": "2026-12-02T16:18:26.870865+00:00",
+      "status": 200,
+      "final_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+      "bytes": 187364,
+      "response_sha256": "2935b24f2067d6f052b27d094c3f5b0789d9b2464d7803c17b57681a6d867ff1",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "eu_travel_fra_2b",
+      "requested_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+      "observed_at": "2026-12-02T16:18:26.871912+00:00",
+      "status": 200,
+      "final_url": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm",
+      "bytes": 149483,
+      "response_sha256": "1172924201c44969fe0e6644569dfed473f03355a18cce4b50731a45ef86d5fd",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "eu_apply_fra_2b",
+      "requested_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+      "observed_at": "2026-12-02T16:18:26.871912+00:00",
+      "status": 200,
+      "final_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+      "bytes": 187364,
+      "response_sha256": "2935b24f2067d6f052b27d094c3f5b0789d9b2464d7803c17b57681a6d867ff1",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "fr_service_entry_fra_2b",
+      "requested_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+      "observed_at": "2026-12-02T16:18:27.727604+00:00",
+      "status": 200,
+      "final_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21921?lang=en",
+      "bytes": 73070,
+      "response_sha256": "f015db7e2b1e6d6951f12032c4f72c2d8fe17255f45bb9d82d1b46b1ce099c56",
+      "content_type": "text/html;charset=UTF-8"
+    },
+    {
+      "id": "fr_service_host_fra_2b",
+      "requested_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2191?lang=en",
+      "observed_at": "2026-12-02T16:18:27.761603+00:00",
+      "status": 200,
+      "final_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2191?lang=en",
+      "bytes": 90022,
+      "response_sha256": "4b46affe84fda4cdd79736eaed050fa07fb98f963f483c577af573a71f2490ee",
+      "content_type": "text/html;charset=UTF-8"
+    },
+    {
+      "id": "tr_visa_2b",
+      "requested_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "observed_at": "2026-12-02T16:18:27.888601+00:00",
+      "status": 403,
+      "final_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "bytes": 2134,
+      "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "tr_general_visa_2b",
+      "requested_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+      "observed_at": "2026-12-02T16:18:27.931601+00:00",
+      "status": 403,
+      "final_url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+      "bytes": 2134,
+      "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "tr_passport_validity_2b",
+      "requested_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+      "observed_at": "2026-12-02T16:18:28.877354+00:00",
+      "status": 403,
+      "final_url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+      "bytes": 2134,
+      "response_sha256": "d4c2e351cccbebea4b8100ef2b5fe9d7ccb6c23acffde572f623d296dffaada4",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "th_tat_revision_2026_2b",
+      "requested_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+      "observed_at": "2026-12-02T16:18:28.885772+00:00",
+      "status": 200,
+      "final_url": "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/",
+      "bytes": 199936,
+      "response_sha256": "6c5724308909011a00c7e1950a4c554c97e1b53ab9292439a5ad1cb7bdb6b2d4",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "th_moscow_revision_2b",
+      "requested_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+      "observed_at": "2026-12-02T16:18:29.056961+00:00",
+      "status": 200,
+      "final_url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+      "bytes": 101156,
+      "response_sha256": "52db4dfc33b1ff9ee4591d6072876a844acf541cf080ef8b9c9a416e6d6fa9b8",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "th_vienna_exemption_2b",
+      "requested_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+      "observed_at": "2026-12-02T16:18:29.162130+00:00",
+      "status": 200,
+      "final_url": "https://www.thaiembassy.at/en/tourist-visa-exemption.html",
+      "bytes": 39378,
+      "response_sha256": "da308fecce44b47fc1265e9c0e887ef02355053cb37e050fab95b99b03a0c670",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "th_prd_tm30_2b",
+      "requested_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+      "observed_at": "2026-12-02T16:18:29.640977+00:00",
+      "status": 200,
+      "final_url": "https://thailand.go.th/public/issue-focus-detail/001_01_060?hl=en",
+      "bytes": 88227,
+      "response_sha256": "a35e82d470036813e8dbf193b9a8c1e82db2bf32eacbfabc6fe6989eec651fe0",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "id": "kg_fr_advisory_2b",
+      "requested_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+      "observed_at": "2026-12-02T16:18:30.258894+00:00",
+      "status": 200,
+      "final_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+      "bytes": 77268,
+      "response_sha256": "2506fd9676cab8b4964d06ef8cb11e92bf12e70d32a49fd4b4cdd0710bee1293",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "kg_evisa_2b",
+      "requested_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "observed_at": "2026-12-02T16:18:31.033538+00:00",
+      "status": 403,
+      "final_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "bytes": 63,
+      "response_sha256": "00c9d907c167bdbfe0d4c7c8d9391e7d0ba33f67ddf295dfe519e27fddf65bf5",
+      "content_type": "text/plain"
+    }
+  ]
+}

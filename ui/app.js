@@ -1,129 +1,30 @@
-const currency = new Intl.NumberFormat("ru-RU", {
-  style: "currency",
-  currency: "EUR",
-  minimumFractionDigits: 2,
-});
-const factor = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3, minimumFractionDigits: 3 });
-const percent = new Intl.NumberFormat("ru-RU", { style: "percent" });
+const currency = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
+const factor = new Intl.NumberFormat("en", { maximumFractionDigits: 3, minimumFractionDigits: 3 });
+const percent = new Intl.NumberFormat("en", { style: "percent" });
 
 export default function ({ parentElement, data, setTriggerValue }) {
   const ui = parentElement.querySelector(".stay-rule");
+  ui.dataset = ui.dataset || {};
   const tabs = [...ui.querySelectorAll("[data-tab]")];
   const panels = [...ui.querySelectorAll("[data-panel]")];
   const forms = [...ui.querySelectorAll("[data-form]")];
   const controller = new AbortController();
   const timers = new Set();
-  const currentResponse = (kind) => {
-    const latest = forms.find((form) => form.dataset.form === kind)?.dataset.latestRequest;
-    return !latest || data?.[kind]?.request_id === latest ? data?.[kind] : undefined;
-  };
-
-  const result = (name) => ui.querySelector('[data-result="' + name + '"]');
-  const setText = (name, value) => {
-    result(name).textContent = value;
-  };
-  const showMessage = (name, message, level) => {
-    const element = result(name);
-    element.hidden = !message;
-    element.textContent = message || "";
-    element.dataset.level = level;
-  };
-
-  function selectTab(selected, focus = false) {
-    for (const tab of tabs) {
-      const active = tab === selected;
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-    }
-    for (const panel of panels) {
-      panel.hidden = panel.dataset.panel !== selected.dataset.tab;
-    }
-    if (focus) selected.focus();
-  }
-
-  for (const [index, tab] of tabs.entries()) {
-    tab.addEventListener("click", () => selectTab(tab), { signal: controller.signal });
-    tab.addEventListener("keydown", (event) => {
-      const targetIndex = {
-        ArrowRight: (index + 1) % tabs.length,
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1,
-      }[event.key];
-      if (targetIndex === undefined) return;
-      event.preventDefault();
-      selectTab(tabs[targetIndex], true);
-    }, { signal: controller.signal });
-  }
-
-  const price = currentResponse("price");
-  result("price-card").hidden = !price || Boolean(price.error);
-  showMessage("price-message", price?.error, "error");
-  if (price && !price.error) {
-    setText("country", price.country);
-    setText("adjusted", currency.format(price.adjusted_adr));
-    setText("base", currency.format(price.base_adr));
-    setText("factor", factor.format(price.factor));
-    result("adjustment-note").hidden = !price.adjusted_country;
-    result("extrapolation").hidden = !price.extrapolation;
-  }
-
-  const review = currentResponse("review");
-  const reviewMessages = {
-    empty: "Введите текст отзыва.",
-    unsupported_language: "Текущая модель проверена на англоязычных отзывах. Введите отзыв на английском.",
-    uncertain: "Недостаточно уверенности для оценки. Попробуйте более подробный отзыв.",
-  };
-  result("review-card").hidden = review?.status !== "ok";
-  showMessage("review-message", review?.error || reviewMessages[review?.status],
-    review?.error ? "error" : review?.status === "uncertain" ? "warning" : "info");
-  if (review?.status === "ok") {
-    setText("sentiment", review.label);
-    setText("confidence", "Оценка уверенности модели — " + percent.format(review.confidence) + ".");
-  }
-
-  for (const form of forms) {
-    const kind = form.dataset.form;
-    const button = form.querySelector('button[type="submit"]');
-    const release = () => {
-      delete form.dataset.pending;
-      form.removeAttribute("aria-busy");
-      button.disabled = false;
-    };
-    const watchRequest = (id) => {
-      const timer = setTimeout(() => {
-        if (form.dataset.pending !== id) return;
-        release();
-        showMessage(kind + "-message", "Ответ не получен. Повторите запрос.", "error");
-      }, 30000);
-      timers.add(timer);
-    };
-    if (form.dataset.pending === data?.[kind]?.request_id) {
-      release();
-    }
-    if (form.dataset.pending) watchRequest(form.dataset.pending);
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (form.dataset.pending) return;
-      const id = crypto.getRandomValues(new Uint32Array(2)).join("-");
-      form.dataset.pending = id;
-      form.dataset.latestRequest = id;
-      form.setAttribute("aria-busy", "true");
-      button.disabled = true;
-      watchRequest(id);
-      try {
-        await setTriggerValue("submit", { id, kind, fields: Object.fromEntries(new FormData(form)) });
-      } catch {
-        if (form.dataset.pending === id) {
-          release();
-          showMessage(kind + "-message", "Не удалось отправить запрос. Повторите попытку.", "error");
-        }
-      }
-    }, { signal: controller.signal });
-  }
-
-  return () => {
-    controller.abort();
-    for (const timer of timers) clearTimeout(timer);
-  };
+  const translations = { en: { tab_price:"Accommodation estimate",tab_review:"Review sentiment",tab_rag:"Travel & Regulations",tab_combined:"Combined assistant",country:"Country",destination:"Destination",hotel:"Hotel type",arrival:"Arrival date",lead:"Lead time",week_nights:"Week nights",weekend_nights:"Weekend nights",meal:"Meal plan",adults:"Adults",children:"Children",babies:"Babies",citizenship:"Citizenship",passport:"Passport type",purpose:"Purpose",answer_language:"Answer language",travel_date:"Travel date (optional)",travel_question:"Travel question",regulatory_question:"Regulatory question",review_label:"Hotel review in English",estimate_button:"Estimate accommodation",sentiment_button:"Classify sentiment",guidance_button:"Get grounded guidance",combined_button:"Run combined assistant",nightly:"Nightly estimate",total:"Total estimate",base:"Portugal baseline",factor:"Country factor",price_disclaimer:"Historical educational estimate in EUR, not a live hotel quote.",extrapolation:"Some inputs are outside the training range; reliability may be lower.",sentiment:"Sentiment",coverage_note:"The list is a convenience selector; verified RAG coverage depends on destination and evidence.",scope_note:"RAG scope: ordinary passports and tourism only. Unsupported profiles are clarified or declined.",accommodation:"Accommodation estimate",guidance:"Regulatory guidance" }, ru: { tab_price:"Оценка проживания",tab_review:"Тональность отзыва",tab_rag:"Правила поездки",tab_combined:"Комбинированный помощник",country:"Страна",destination:"Направление",hotel:"Тип отеля",arrival:"Дата заезда",lead:"Срок до заезда",week_nights:"Будние ночи",weekend_nights:"Выходные ночи",meal:"Питание",adults:"Взрослые",children:"Дети",babies:"Младенцы",citizenship:"Гражданство",passport:"Тип паспорта",purpose:"Цель поездки",answer_language:"Язык ответа",travel_date:"Дата поездки (необязательно)",travel_question:"Вопрос о поездке",regulatory_question:"Вопрос о правилах",review_label:"Отзыв об отеле на английском",estimate_button:"Оценить проживание",sentiment_button:"Определить тональность",guidance_button:"Получить ответ по источникам",combined_button:"Запустить помощника",nightly:"Оценка за ночь",total:"Итоговая оценка",base:"База Португалии",factor:"Коэффициент страны",price_disclaimer:"Историческая учебная оценка в EUR, не текущая цена отеля.",extrapolation:"Часть параметров вне диапазона обучения; надёжность может быть ниже.",sentiment:"Тональность",coverage_note:"Список является удобным выбором; подтверждённое покрытие RAG зависит от страны и источников.",scope_note:"Область RAG: обычные паспорта и туризм. Для неподдерживаемых профилей запрашивается уточнение или отказ.",accommodation:"Оценка проживания",guidance:"Регуляторная справка" } };
+  const statuses = { en:{answered:"Grounded answer",clarification_required:"More information is required",insufficient_evidence:"Reliable evidence is insufficient",unsupported_profile:"This traveler profile is not supported",service_error:"Local guidance service is unavailable"}, ru:{answered:"Ответ по официальным источникам",clarification_required:"Нужно уточнить данные",insufficient_evidence:"Надёжных подтверждений недостаточно",unsupported_profile:"Профиль путешественника не поддерживается",service_error:"Локальный сервис справки недоступен"} };
+  const currentResponse = (kind) => { const latest = forms.find((f)=>f.dataset.form===kind)?.dataset.latestRequest; return !latest || data?.[kind]?.request_id===latest ? data?.[kind] : undefined; };
+  const result = (name) => ui.querySelector(`[data-result="${name}"]`);
+  const setText = (name, value) => { const el=result(name); if(el) el.textContent=value ?? ""; };
+  const showMessage = (name, message, level) => { const el=result(name); if(!el)return; el.hidden=!message; el.textContent=message||""; el.dataset.level=level; };
+  const setLanguage = (language) => { ui.dataset.language=language; for(const el of ui.querySelectorAll("[data-i18n]")){ const value=translations[language][el.dataset.i18n]; if(value) { const text=[...el.childNodes].find((n)=>n.nodeType===Node.TEXT_NODE); if(text) text.nodeValue=value; else el.textContent=value; } } for(const el of ui.querySelectorAll("[data-i18n-label]")){ const value=translations[language][el.dataset.i18nLabel]; if(value){ const text=[...el.childNodes].find((n)=>n.nodeType===Node.TEXT_NODE); if(text) text.nodeValue=value; } } ui.querySelectorAll('textarea[name="question"]').forEach((el)=>{el.placeholder=language==="ru"?"Какое правило въезда нужно проверить?":"What entry rule should I check?";}); ui.querySelectorAll('textarea[name="review"]').forEach((el)=>{el.placeholder=language==="ru"?"Введите отзыв на английском языке":"Enter an English hotel review";}); for(const el of ui.querySelectorAll("[data-language]")) el.classList.toggle("is-active",el.dataset.language===language); };
+  ui.querySelectorAll(".language-button").forEach((b)=>b.addEventListener("click",()=>setLanguage(b.dataset.language),{signal:controller.signal})); setLanguage("en");
+  function selectTab(selected, focus=false){ tabs.forEach((tab)=>{const active=tab===selected;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;}); panels.forEach((p)=>{p.hidden=p.dataset.panel!==selected.dataset.tab;}); if(focus)selected.focus(); }
+  tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>selectTab(tab),{signal:controller.signal});tab.addEventListener("keydown",(e)=>{const i={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(i===undefined)return;e.preventDefault();selectTab(tabs[i],true);},{signal:controller.signal});});
+  const price=currentResponse("price"); result("price-card").hidden=!price||Boolean(price.error); showMessage("price-message",price?.error,"error"); if(price&&!price.error){setText("country",price.country);setText("adjusted",currency.format(price.adjusted_adr));setText("total",currency.format(price.total_adr));setText("base",currency.format(price.base_adr));setText("factor",factor.format(price.factor));result("extrapolation").hidden=!price.extrapolation;}
+  const review=currentResponse("review"); const reviewMessages={empty:"Enter a review.",unsupported_language:"This model supports English reviews.",uncertain:"Confidence is too low for a reliable sentiment label."}; result("review-card").hidden=review?.status!=="ok"; showMessage("review-message",review?.error||reviewMessages[review?.status],review?.error?"error": "warning"); if(review?.status==="ok"){setText("sentiment",review.label);setText("confidence",`Model confidence: ${percent.format(review.confidence)}.`);}
+  const renderCitations=(container,items)=>{if(typeof container.replaceChildren!=="function"){container.textContent="";return;}container.replaceChildren();(items||[]).forEach((item)=>{const p=document.createElement("p");const a=document.createElement("a");a.href=item.source_url||"#";a.target="_blank";a.rel="noopener noreferrer";a.textContent=`${item.id}: ${item.title||"Official source"}`;p.append(a);if(item.supporting_excerpt){const e=document.createElement("span");e.textContent=` — ${item.supporting_excerpt}`;p.append(e);}container.append(p);});};
+  const rag=currentResponse("rag"); result("rag-card").hidden=!rag; showMessage("rag-message",rag?.status==="service_error"?statuses[ui.dataset.language].service_error:"", "error"); if(rag){setText("rag-status",statuses[ui.dataset.language][rag.status]||rag.status);setText("rag-answer",rag.answer||"");renderCitations(result("rag-citations"),rag.citations);setText("rag-limitations",(rag.applicable_limitations||[]).map((x)=>(x.conditions||[]).join("; ")).join("\n"));}
+  const combined=currentResponse("combined"); result("combined-card").hidden=!combined; showMessage("combined-message",combined?.price?.error|| (combined?.rag?.status==="service_error"?statuses[ui.dataset.language].service_error:""),"error"); if(combined){const p=combined.price||{};setText("combined-price",p.error?p.error:p.country?`${p.country}: ${currency.format(p.adjusted_adr)} per night; ${currency.format(p.total_adr)} total (${p.nights} nights), historical estimate`:"Accommodation estimate unavailable.");setText("combined-rag",combined.rag?.answer||statuses[ui.dataset.language].service_error);renderCitations(result("combined-citations"),combined.rag?.citations);}
+  for(const form of forms){const kind=form.dataset.form;const button=form.querySelector('button[type="submit"]');const release=()=>{delete form.dataset.pending;form.removeAttribute("aria-busy");button.disabled=false;};const watch=(id)=>{const timer=setTimeout(()=>{if(form.dataset.pending!==id)return;release();showMessage(kind+"-message",ui.dataset.language==="ru"?"Ответ не получен. Повторите запрос.":"No response received. Please try again.","error");},kind==="rag"||kind==="combined"?120000:30000);timers.add(timer);};if(form.dataset.pending===data?.[kind]?.request_id)release();if(form.dataset.pending)watch(form.dataset.pending);form.addEventListener("submit",async(e)=>{e.preventDefault();if(form.dataset.pending)return;const id=crypto.getRandomValues(new Uint32Array(2)).join("-");form.dataset.pending=id;form.dataset.latestRequest=id;form.setAttribute("aria-busy","true");button.disabled=true;watch(id);try{await setTriggerValue("submit",{id,kind,fields:Object.fromEntries(new FormData(form))});}catch{if(form.dataset.pending===id){release();showMessage(kind+"-message",ui.dataset.language==="ru"?"Не удалось отправить запрос.":"Could not submit the request.","error");}}},{signal:controller.signal});}
+  return ()=>{controller.abort();for(const t of timers)clearTimeout(t);};
 }

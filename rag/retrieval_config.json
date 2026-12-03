@@ -1,0 +1,12 @@
+{
+  "version": "phase3-development-v1",
+  "selected_method": "dense",
+  "top_k": 3,
+  "dense_minimum_score_exclusive": 0.75,
+  "tfidf_minimum_score_exclusive": 0.0,
+  "tfidf_ngram_range": [1, 2],
+  "tfidf_lowercase": true,
+  "assessment_mode": "general_rules",
+  "selection_basis": "Four applicable development regulatory scenarios; no final evaluation. Dense Recall@3=1.0 versus TF-IDF=0.875. No hybrid experiment needed.",
+  "warning": "A cosine score is not a calibrated probability of relevance or legal applicability. Personal eligibility remains clarification-required."
+}

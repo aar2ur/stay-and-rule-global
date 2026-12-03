@@ -1,0 +1,50 @@
+{
+  "command": ".venv/Scripts/python.exe -X utf8 -m rag.cli search --destination KGZ --citizenship USA --method dense --query <Russian passport/eVisa question> --as-of 2026-12-02",
+  "query": "Какие требования к паспорту для заявления на электронную визу?",
+  "status": "conditional_evidence",
+  "candidate_count": 3,
+  "results": [
+    {
+      "record_id": "kgz-evisa-passport-application",
+      "chunk_id": "kgz-evisa-passport-application:3a26794740abd825",
+      "score": 0.8443542718887329,
+      "source_url": "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "section": "DOCUMENT REQUIREMENTS / What are the requirements to my travel document/passport?; DURATION OF STAY/VALIDITY PERIOD",
+      "conditions": [
+        "Ordinary-passport tourist applying for a Kyrgyz visa; not an unconditional visa-free entry rule."
+      ],
+      "exceptions": [
+        "First determine whether the traveller needs and can apply for this visa."
+      ]
+    },
+    {
+      "record_id": "kgz-annex1-selected-visa-free",
+      "chunk_id": "kgz-annex1-selected-visa-free:1c1200b2c7c4e886",
+      "score": 0.7841655015945435,
+      "source_url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+      "section": "Clause 13, Annex 1 paragraph; Annex 1 entries 29 Portugal, 34 USA, 36 France, 56 Israel, 60 Thailand; displayed edition 07.09.2026",
+      "conditions": [
+        "Each selected citizenship was checked positively in Annex 1 of the displayed edition.",
+        "Ordinary tourist without a separately applicable residence, work or family status; previous visits count."
+      ],
+      "exceptions": [
+        "The clause expressly preserves applicable international treaties.",
+        "Ethnic-Kyrgyz, family, special-status and overstay provisions need separate assessment."
+      ]
+    },
+    {
+      "record_id": "kgz-registration-selected-30d",
+      "chunk_id": "kgz-registration-selected-30d:ae33e599f01cddd8",
+      "score": 0.770677387714386,
+      "source_url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+      "section": "Annex 2 registration exemption list, entries 62 Portugal, 72 USA, 73 Thailand, 80 France; read with Order clause 13",
+      "conditions": [
+        "Ordinary tourist without a special status; selected Annex 2 entries positively checked.",
+        "Registration and permission to stay are separate; lawful stay must be assessed independently."
+      ],
+      "exceptions": [
+        "Only the selected unstarred entries are covered; reciprocity-marked entries and special statuses are excluded."
+      ]
+    }
+  ]
+}
