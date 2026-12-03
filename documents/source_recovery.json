@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "review_date": "2026-12-02",
+  "method": "Normal public browser rendering after web-reader shell or verification response; no authentication, challenge solving, or access bypass.",
+  "reviewer": "agent_source_review",
+  "independent_human_review": false,
+  "rights_note": "Full snapshots stay local and ignored. Corpus distributes attributed short evidence and independently worded factual summaries; see source-level rights.",
+  "recovered_documents": [
+    {
+      "id": "kg_minjust_stay_2b",
+      "url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+      "title": "Положение о порядке пребывания иностранных граждан на территории Кыргызской Республики",
+      "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+      "edition": {
+        "id": "58632",
+        "display_date": "07.09.2026",
+        "instrument": "Cabinet Resolution 541 of 10 October 2023, as amended through Resolution 602 of 7 September 2026"
+      },
+      "retrieved_at": "2026-12-02",
+      "date_basis": "Edition date is recorded separately; publication and precise effective date not inferred from enactment or amendment dates.",
+      "source_content_sha256": null,
+      "rendered_text_sha256": "700a95f8fa1a322d47af93fdc5db20477eb518ae85f9adbc18d759ec608c4a62",
+      "rendered_text_hash_basis": "Archived UTF-8 iframe body text with terminal LF; this is not a hash of original HTTP bytes or a PDF.",
+      "snapshot_policy": "Rendered body text archived locally in ignored data/processed/rag_phase2b/kg_cbd_rendered.txt; not redistributed as full text.",
+      "review_observations": [
+        {
+          "id": "phase2b-browser-kg_minjust_stay_2b",
+          "url": "https://cbd.minjust.gov.kg/160476/edition/58632/ru",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_rendered_iframe_review",
+          "edition": "58632",
+          "rendered_text_sha256": "700a95f8fa1a322d47af93fdc5db20477eb518ae85f9adbc18d759ec608c4a62",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "kg_minjust_registration_order_2b",
+      "url": "https://cbd.minjust.gov.kg/230051568/edition/59274/ru",
+      "title": "Порядок регистрации иностранных граждан и лиц без гражданства на территории Кыргызской Республики",
+      "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+      "edition": {
+        "id": "59274",
+        "display_date": "04.09.2026",
+        "instrument": "Cabinet Resolution 600 of 4 September 2026"
+      },
+      "retrieved_at": "2026-12-02",
+      "date_basis": "Displayed edition 04.09.2026. Parent decree states publication in Erkin Too 08.09.2026 and commencement fifteen days after publication; no exact effective date invented.",
+      "source_content_sha256": null,
+      "rendered_text_sha256": "2c2c80de787b104d32086281540f1a725d784be1505b3c17114626b8adc3d827",
+      "rendered_text_hash_basis": "Archived UTF-8 iframe body text with terminal LF; this is not a hash of original HTTP bytes or a PDF.",
+      "snapshot_policy": "Rendered body archived in ignored data/processed/rag_phase2b/kg_registration_rendered.txt",
+      "review_observations": [
+        {
+          "id": "phase2b-browser-kg_minjust_registration_order_2b",
+          "url": "https://cbd.minjust.gov.kg/230051568/edition/59274/ru",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_rendered_iframe_review",
+          "edition": "59274",
+          "rendered_text_sha256": "2c2c80de787b104d32086281540f1a725d784be1505b3c17114626b8adc3d827",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "kg_minjust_registration_list_2b",
+      "url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+      "title": "Постановление Кабинета Министров Кыргызской Республики от 4 сентября 2026 года № 600 О вопросах регистрации иностранных граждан и лиц без гражданства на территории Кыргызской Республики, приложение 2",
+      "publisher": "Ministry of Justice of the Kyrgyz Republic, Centralised Legal Information Database",
+      "edition": {
+        "id": "58392",
+        "display_date": "04.09.2026",
+        "instrument": "Cabinet Resolution 600 of 4 September 2026"
+      },
+      "retrieved_at": "2026-12-02",
+      "date_basis": "Displayed edition 04.09.2026. Parent decree states publication in Erkin Too 08.09.2026 and commencement fifteen days after publication; no exact effective date invented.",
+      "source_content_sha256": null,
+      "rendered_text_sha256": "3903ee2a76cb92b7193fa2c481830c50a5c2a13aa2adc8f778af8a274ee6b0d8",
+      "rendered_text_hash_basis": "Archived UTF-8 iframe body text with terminal LF; this is not a hash of original HTTP bytes or a PDF.",
+      "snapshot_policy": "Rendered body archived in ignored data/processed/rag_phase2b/kg_decree600_rendered.txt",
+      "review_observations": [
+        {
+          "id": "phase2b-browser-kg_minjust_registration_list_2b",
+          "url": "https://cbd.minjust.gov.kg/7-57819/edition/58392/ru",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_rendered_iframe_review",
+          "edition": "58392",
+          "rendered_text_sha256": "3903ee2a76cb92b7193fa2c481830c50a5c2a13aa2adc8f778af8a274ee6b0d8",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    },
+    {
+      "id": "eu_visa_list_prt_2b",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+      "title": "Consolidated Regulation (EU) 2018/1806 listing visa-required and visa-exempt third countries",
+      "publisher": "European Union, EUR-Lex / Publications Office",
+      "edition": {
+        "id": "02018R1806-20251230",
+        "display_date": "30/12/2025",
+        "current_version_label": "Access current version (30/12/2025)"
+      },
+      "retrieved_at": "2026-12-02",
+      "date_basis": "Consolidation date is not publication or commencement date. Consolidated text is a documentation tool; authentic acts are published in the linked Official Journal.",
+      "source_content_sha256": null,
+      "rendered_text_sha256": "d68d409f7905d1e13738aaaf8a8aa642fd763a783d94010c11e78cc0b37cccc2",
+      "rendered_text_hash_basis": "Archived UTF-8 rendered EUR-Lex body text with terminal LF; not original HTTP or PDF bytes.",
+      "snapshot_policy": "Rendered body archived locally only in ignored data/processed/rag_phase2b/eu_lex_rendered.txt",
+      "review_observations": [
+        {
+          "id": "phase2b-browser-eu_visa_list_prt_2b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230",
+          "retrieved_at": "2026-12-02",
+          "method": "normal_browser_consolidation_and_annex_review",
+          "edition": "02018R1806-20251230",
+          "rendered_text_sha256": "d68d409f7905d1e13738aaaf8a8aa642fd763a783d94010c11e78cc0b37cccc2",
+          "reviewer": "agent_source_review",
+          "independent_human_review": false
+        }
+      ]
+    }
+  ]
+}

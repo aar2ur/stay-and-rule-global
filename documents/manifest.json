@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.1",
+  "files": {
+    "documents/.gitattributes": "5d9f13602253ebbee067612ff7bff1dd757451aea8731c3fd7cdf3ca88821f2f",
+    "documents/corpus/fra.jsonl": "c1837277ccfccb156eec89510f747543ecad200a08b1501e9b8d17d1f521ba6e",
+    "documents/corpus/kgz.jsonl": "2e3b995eb83f97f15ec66f8a2048e7a7c0cb35443bdd9e8f9731eaaccbd7ebd1",
+    "documents/corpus/prt.jsonl": "b4270c6a240a2872612765f7263a9ba81d779fa9642638192fdedf4d9cf7f668",
+    "documents/corpus/README.md": "f464c35921227a93d051993825b0a6dc8f95da70c230621c183924fc6dc78e1f",
+    "documents/corpus/tha.jsonl": "f33d99006b2118a3d624307a2ad1904749c6d0fb93238afb8f562b5b91ab9048",
+    "documents/corpus/tur.jsonl": "6ce27dce02254de9e6da4cc07d6c1d29ef0cb37032ac7f30ef532996994805cf",
+    "documents/document.schema.json": "4bf86a5075fb0397085adebb32c6da77a94bcdd02e5c04c927b0fa9fda52d981",
+    "documents/evaluation/development.jsonl": "6bfd45a33c4778b4ce6b6453d38e6465a347785af7d6b4d3e4d0b3b7eff68192",
+    "documents/evaluation/development_references.jsonl": "90f65a818e91b35685602361a504d0debfc89d69a3a0e2eeae43d3ef657441d6",
+    "documents/evaluation/final.jsonl": "a9264cae6049b5e5b08f7f90ef7f623d88d7d48320b1415ea5983480ef6eaa7b",
+    "documents/evaluation/final_references.jsonl": "99adedfc308b44bcb94be8fa47e83c252d6e500ba3669ef5d9868862348c96c7",
+    "documents/evaluation/question_freeze.json": "1fcb02686b8595efec3f09dd91fb623e84c42db598d041754d7f6e46bc262b4a",
+    "documents/evaluation/README.md": "4845ed1b1b8af8add1d1c4dccbbf5fcbfd066a75daf5f6517ddf2f35743a836f",
+    "documents/http_observations.json": "a75adf2a7a8f839fdf5e5a366ae251dc3a877854efdb5e43b3aa81bfb961ee36",
+    "documents/phase2b_http_observations.json": "633de1f16ed7e9c0162acf180624970e7a84caff54657084a541c170a2b856f9",
+    "documents/pilot_kgz/records.jsonl": "baac6421ef6adad9e319525b34e14408c9e3188142ca6b66f652e1fa62fb199d",
+    "documents/README.md": "0767c3a89744827ecdee280967538af0388e9b50b2c5fe94b7701237a9e8682f",
+    "documents/reference.schema.json": "c8f70980c5163fea5f77fe794db425e36158523e912ba71dfacbe7fbc3f1e37a",
+    "documents/source_recovery.json": "a82fcba5961fbf58d41594e3a5046f17237bfbe887ef244f6bcfb1419752dded",
+    "documents/source_registry.json": "dd87ace2fb2d93960edc10c9fe49566b997248673761f387fb32e3382726740a"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "repository": "lmstudio-community/Qwen3-4B-Instruct-2507-GGUF",
+  "revision": "4edb920b6f14e3b9284d4502a6485103d72cde05",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "file_name": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "bytes": 2497280448,
+  "sha256": "8cdb57cbb880d313736a9bc4e3d3d2485f145b5e19cf33783746e753e82641fc",
+  "official_lfs_match": true,
+  "base_revision_inspected": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "quantizer_input_revision": null,
+  "base_license": "apache-2.0",
+  "base_license_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/blob/cdbee75f17c01a7cc42f958dc650907174af0554/LICENSE",
+  "base_license_snapshot_sha256": "b907c8234b565e5ecefff8232dbb6f1d603fbf9a47a3176db734dcae27175d08",
+  "gguf_readme_sha256": "e3c2afff34802bfaf929068f4027c551ffdb237017c13bf49a2ba82386bdd294",
+  "quantizer": "bartowski; README names llama.cpp b6096",
+  "gguf_separate_license_declaration": null,
+  "new_weight_downloaded": false,
+  "inspected_at": "2026-12-02T17:30:48.171687+00:00",
+  "native_model_key": "qwen3-4b-instruct-2507",
+  "verified_api_id": "stay-rule-qwen3-4b-q4km",
+  "kv_cache_fp16_estimate_bytes_at_2048": 301989888,
+  "runtime_estimate_at_2048_gpu_max_gib": 2.55,
+  "smaller_alternative_unexecuted": {
+    "repository": "lmstudio-community/Qwen3-1.7B-GGUF",
+    "revision": "e5e31bf4d96de5da2ce124fa86673f0be7c82346",
+    "card_data": {
+      "quantized_by": "bartowski",
+      "pipeline_tag": "text-generation",
+      "base_model": "Qwen/Qwen3-1.7B",
+      "base_model_relation": "quantized"
+    },
+    "q4_k_m": [
+      {
+        "rfilename": "Qwen3-1.7B-Q4_K_M.gguf",
+        "blobId": "88fdd0beaf35d45b31f94e0c9de6820740657079",
+        "size": 1282439328,
+        "lfs": {
+          "sha256": "e0801cbda7e2f3fd00bea4d73b53b422b14b13aa130e778f6414b6b641920b7e",
+          "size": 1282439328,
+          "pointerSize": 135
+        }
+      }
+    ],
+    "downloaded": false,
+    "runtime_tested": false
+  }
+}

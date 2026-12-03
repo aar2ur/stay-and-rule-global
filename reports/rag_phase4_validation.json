@@ -1,0 +1,60 @@
+{
+  "python": "3.12.10",
+  "branch": "feature/rag",
+  "tests": {
+    "passed": 304,
+    "previous": 241,
+    "new_mock_cases": 63,
+    "warnings": 4,
+    "skipped": 0,
+    "seconds": 34.9
+  },
+  "real_smoke_passed": true,
+  "real_unavailable_endpoint_probe": {
+    "code": "timeout",
+    "message": "Local model request timed out",
+    "retryable": true,
+    "http_status": null
+  },
+  "negative_probe_note": "Bound non-listening loopback port; Windows may reject or time out. The exact observed client error is recorded, not forced into a server_unavailable label.",
+  "existing_versions_unchanged": true,
+  "new_python_packages": [],
+  "corpus_manifest_sha256_unchanged": "039161b16548f9f2d0ef62adaf59a74b0f8d708c15a3a0741f55da60f3561f03",
+  "retrieval_code_hashes_unchanged": {
+    "rag/embeddings.py": "aa9f1a1374843c919bfe924a6939f1d35039623cbe1f9de8e8322441e72b047b",
+    "rag/index.py": "e3eb14a56d3f3dad06c48fbd67f2cadf7860dc88547f04de00dd2113b6634e26",
+    "rag/retrieval.py": "ddf6c8f761557575e1e03f0227daee5d2d6b4d32bd73d675eb99de1afbe3f301",
+    "rag/retrieval_config.json": "0736e2a91a6440b07c44e169e4804bd1ec8cc4fb986cc2d22da5d278252f291a",
+    "rag/evaluate.py": "5ed730d6312741ca2fdf0c9865aad5dd972a45e583f6fc33273f595a14841cf6",
+    "rag/cli.py": "69cc9cedac86ca8d8b757fc526777a2d935dffe77d39072f0f8024775e0ee8af"
+  },
+  "retrieval_freeze_sha256": "0f2e04600e679e790118d44e360d3af0c1c01a990959ab3c9f9fd16fe644addf",
+  "frozen_artifacts_unchanged": {
+    "models/stay_rule_global_xgboost.joblib": "896a7b0c20f3c6c9ac7886b072c9062af09949f38d5283944432502d2f26f23f",
+    "models/stay_rule_sentiment.joblib": "04689a8b4ba30f40a6c0239eba0ba71d543878efce93c20bd66b697356fda586"
+  },
+  "protected_git_diff_to_main_empty": true,
+  "final_questions_used": false,
+  "files_added_relative_to_phase3": [
+    "rag/lmstudio.py",
+    "rag/lmstudio_smoke.py",
+    "tests/test_lmstudio.py",
+    "reports/rag_phase4.md",
+    "reports/rag_phase4_model.json",
+    "reports/rag_phase4_hardware.json",
+    "reports/rag_phase4_runtime.json",
+    "reports/rag_phase4_measurements.md",
+    "reports/rag_phase4_validation.json"
+  ],
+  "existing_project_files_modified": [],
+  "earlier_exploratory_smoke_observations": {
+    "passed": true,
+    "min_available_ram_bytes": 472821760,
+    "e5_load_seconds": 54.8068717999995,
+    "warm_generation_seconds_median": 0.46167820000846405,
+    "note": "First real run, observed before sampler interval reporting fix. Final standalone run is saved in runtime JSON."
+  },
+  "desktop_software_or_weight_download_requested": false,
+  "llm_pipeline_or_streamlit_changed": false,
+  "commit_push_merge": false
+}

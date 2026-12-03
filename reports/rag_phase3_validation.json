@@ -1,0 +1,71 @@
+{
+  "branch": "feature/rag",
+  "tests": {
+    "passed": 241,
+    "existing": 185,
+    "new": 56,
+    "warnings": 4,
+    "seconds": 45.58,
+    "skipped": 0,
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q -p no:cacheprovider"
+  },
+  "frozen_artifacts": {
+    "models/stay_rule_global_xgboost.joblib": "896a7b0c20f3c6c9ac7886b072c9062af09949f38d5283944432502d2f26f23f",
+    "models/stay_rule_sentiment.joblib": "04689a8b4ba30f40a6c0239eba0ba71d543878efce93c20bd66b697356fda586"
+  },
+  "documents_manifest_verified_unchanged": true,
+  "documents_manifest_sha256": "039161b16548f9f2d0ef62adaf59a74b0f8d708c15a3a0741f55da60f3561f03",
+  "index_files": {
+    "evidence.sqlite3": {
+      "bytes": 131072,
+      "sha256": "f3fc9619efbf1b1715a3ff4a257584f5406449156ab3ed51d2a7825fc3faf418"
+    },
+    "manifest.json": {
+      "bytes": 1511,
+      "sha256": "345271ad5554fd7d8a94add72ce3a8bc286d6026c26e0f66feed033e09f5960c"
+    },
+    "vectors.npy": {
+      "bytes": 36992,
+      "sha256": "640f99ed8cc8b72ae94de925b6a1371b43b39efd7c7be4e45f32d1d82ce9e504"
+    }
+  },
+  "rebuild_byte_identical": {
+    "vectors.npy": true,
+    "evidence.sqlite3": true,
+    "manifest.json": true
+  },
+  "model_weight_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "model_bytes": 493292828,
+  "metadata_violations": {
+    "tfidf": 0,
+    "dense": 0
+  },
+  "protected_diff_to_main_empty": true,
+  "changed_files_relative_to_phase2b": [
+    ".gitignore",
+    "requirements-rag-lock.txt",
+    "rag/embeddings.py",
+    "rag/index.py",
+    "rag/retrieval.py",
+    "rag/retrieval_config.json",
+    "rag/evaluate.py",
+    "rag/cli.py",
+    "tests/test_rag_retrieval.py",
+    "reports/rag_phase3.md",
+    "reports/rag_phase3_development.json",
+    "reports/rag_phase3_dependencies.json",
+    "reports/rag_phase3_retrieval_freeze.json",
+    "reports/rag_phase3_validation.json",
+    "reports/rag_phase3_measurements.md",
+    "reports/rag_phase3_examples.json"
+  ],
+  "final_evaluation": "Not run or inspected for tuning. Existing integrity tests only.",
+  "resolved_failure": "SQLite context manager commits but does not close connections; contextlib.closing now releases Windows file handles. The failing delete/index integrity test now passes.",
+  "restrictions": {
+    "corpus_expanded": false,
+    "streamlit_changed": false,
+    "llm_implemented": false,
+    "commit_push_merge": false
+  }
+}

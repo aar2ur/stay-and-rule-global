@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source-grounded reference answer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "split",
+    "question_sha256",
+    "oracle_version",
+    "reviewed_at",
+    "status",
+    "claim_type",
+    "reference_answer",
+    "evidence",
+    "missing_information",
+    "policy_basis",
+    "limitations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(development|final)-[0-9]{3}$"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "final"
+      ]
+    },
+    "question_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "oracle_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "answerable",
+        "clarification_required",
+        "unsupported"
+      ]
+    },
+    "claim_type": {
+      "enum": [
+        "regulatory",
+        "documentary",
+        "policy"
+      ]
+    },
+    "reference_answer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "source_id",
+          "url",
+          "section",
+          "basis"
+        ],
+        "properties": {
+          "record_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "enum": [
+              "reviewed_claim",
+              "document_observation"
+            ]
+          }
+        }
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "policy_basis": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

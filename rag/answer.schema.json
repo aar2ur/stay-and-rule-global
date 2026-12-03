@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stay and Rule grounded inference result",
+  "type": "object",
+  "required": ["status", "reason", "answer", "citations", "supporting_evidence", "missing_information", "applicable_limitations", "corpus_version", "runtime"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {"enum": ["answered", "clarification_required", "insufficient_evidence", "unsupported_profile", "service_error"]},
+    "reason": {"type": "string"},
+    "answer": {"type": "string", "minLength": 1},
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "record_id", "source_url", "title", "publisher", "section", "retrieved_at", "supporting_excerpt", "annotation_quotes"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^C[0-9a-f]{8}$"},
+          "record_id": {"type": "string"},
+          "source_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+          "title": {"type": "string"},
+          "publisher": {"type": "string"},
+          "section": {"type": "string"},
+          "retrieved_at": {"type": "string", "format": "date"},
+          "supporting_excerpt": {"type": "string"},
+          "annotation_quotes": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        }
+      }
+    },
+    "supporting_evidence": {"type": "array", "items": {"type": "object"}},
+    "missing_information": {"type": "array", "items": {"type": "string"}},
+    "applicable_limitations": {"type": "array", "items": {"type": "object"}},
+    "corpus_version": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "runtime": {"type": "object", "required": ["attempts"], "properties": {"attempts": {"type": "integer", "minimum": 0, "maximum": 2}}}
+  },
+  "allOf": [{"if": {"properties": {"status": {"const": "answered"}}}, "then": {"properties": {"citations": {"minItems": 1}, "supporting_evidence": {"minItems": 1}}}, "else": {"properties": {"citations": {"maxItems": 0}}}}]
+}

@@ -1,0 +1,18 @@
+{
+  "version": "phase5-development-v2",
+  "model_id": "stay-rule-qwen3-4b-q4km",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "context_tokens": 2048,
+  "output_tokens": 256,
+  "prompt_margin_tokens": 96,
+  "temperature": 0.0,
+  "timeout_seconds": 90.0,
+  "seed": 42,
+  "max_repair_attempts": 1,
+  "max_claims": 2,
+  "english_mode": "exact_whole_sentence_extraction",
+  "russian_mode": "faithful_translation_with_numeric_negation_and_qualifier_checks_not_semantic_proof",
+  "retrieval_config": "phase3-development-v1",
+  "supported_languages": ["en", "ru"],
+  "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+}

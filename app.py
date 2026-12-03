@@ -17,9 +17,20 @@ from ml.predict import (
 )
 from ml.price_adjustment import SUPPORTED_COUNTRIES, validate_country
 from nlp.sentiment import load_sentiment_model, predict_sentiment, review_input_status
+import rag.grounded as grounded
 
 UI_PATH = Path(__file__).resolve().parent / "ui"
 COMPONENT_KEY = "stay_rule_forms"
+RAG_COUNTRY_CODES = {"Portugal": "PRT", "Kyrgyzstan": "KGZ", "Turkey": "TUR", "France": "FRA", "Thailand": "THA"}
+# Citizenship options intentionally cover common profiles only; backend still validates evidence applicability.
+CITIZENSHIP_OPTIONS = {
+    "USA": "United States", "GBR": "United Kingdom", "CAN": "Canada", "AUS": "Australia",
+    "PRT": "Portugal", "FRA": "France", "DEU": "Germany", "ESP": "Spain", "ITA": "Italy",
+    "NLD": "Netherlands", "POL": "Poland", "TUR": "Türkiye", "KGZ": "Kyrgyzstan",
+    "KAZ": "Kazakhstan", "UZB": "Uzbekistan", "CHN": "China", "JPN": "Japan",
+    "KOR": "South Korea", "IND": "India", "ISR": "Israel", "THA": "Thailand",
+    "ARE": "United Arab Emirates", "SAU": "Saudi Arabia", "BRA": "Brazil", "MEX": "Mexico",
+}
 COUNTRY_LABELS = {
     "Portugal": "Португалия",
     "Kyrgyzstan": "Кыргызстан",
@@ -34,6 +45,11 @@ BOOKING_NUMBERS = (
     "lead_time", "stays_in_weekend_nights", "stays_in_week_nights", "adults", "children", "babies",
 )
 
+# Readable option labels; the interface switch translates surrounding labels.
+COUNTRY_LABELS = {"Portugal": "Portugal", "Kyrgyzstan": "Kyrgyzstan", "Turkey": "Türkiye", "France": "France", "Thailand": "Thailand"}
+HOTEL_LABELS = {"City Hotel": "City Hotel", "Resort Hotel": "Resort Hotel"}
+MEAL_LABELS = {"BB": "Breakfast", "HB": "Half board", "FB": "Full board", "SC": "Self catering", "Undefined": "Not specified"}
+
 
 @st.cache_resource
 def get_price_model():
@@ -43,6 +59,14 @@ def get_price_model():
 @st.cache_resource
 def get_sentiment_model():
     return load_sentiment_model()
+
+
+@st.cache_resource
+def get_rag_service():
+    """Load the approved Phase 6B service once, only after a valid RAG request."""
+    config_path = Path(__file__).resolve().parent / "rag" / "generation_config_phase6b.json"
+    grounded.CONFIG = json.loads(config_path.read_text(encoding="utf-8"))
+    return grounded.get_default_service()
 
 
 @st.cache_data
@@ -65,10 +89,18 @@ def options(values, labels):
     return "".join(f'<option value="{escape(value)}">{escape(labels[value])}</option>' for value in values)
 
 
+def citizenship_options() -> str:
+    return "".join(
+        f'<option value="{escape(code)}">{escape(label)} ({escape(code)})</option>'
+        for code, label in CITIZENSHIP_OPTIONS.items()
+    )
+
+
 def read_markup() -> str:
     icons = json.loads((UI_PATH / "vendor" / "solar.json").read_text(encoding="utf-8"))
     return Template((UI_PATH / "app.html").read_text(encoding="utf-8")).substitute(
         country_options=options(SUPPORTED_COUNTRIES, COUNTRY_LABELS),
+        citizenship_options=citizenship_options(),
         hotel_options=options(sorted(ALLOWED_HOTELS), HOTEL_LABELS),
         meal_options=options(sorted(ALLOWED_MEALS), MEAL_LABELS),
         default_date=(date.today() + timedelta(days=30)).isoformat(),
@@ -109,6 +141,8 @@ def price_result(fields):
         "factor": result["adjustment_factor"],
         "adjusted_country": result["country"] != "Portugal",
         "extrapolation": any(issubclass(item.category, OutOfDistributionWarning) for item in captured),
+        "nights": int(booking["stays_in_week_nights"] + booking["stays_in_weekend_nights"]),
+        "total_adr": result["adjusted_adr"] * int(booking["stays_in_week_nights"] + booking["stays_in_weekend_nights"]),
     }
 
 
@@ -128,10 +162,62 @@ def review_result(fields):
     return {**result, "label": SENTIMENT_NAMES.get(result["label"])}
 
 
+def _rag_request(fields):
+    # Combined mode uses arrival_date for the historical ML estimate; do not
+    # silently apply it as a legal evidence date unless the RAG form supplies start_date.
+    raw_date = fields.get("start_date") or None
+    start_date = date.fromisoformat(raw_date) if raw_date else None
+    duration = fields.get("duration_days") or None
+    return grounded.RAGRequest(
+        RAG_COUNTRY_CODES.get(fields.get("destination") or fields.get("country"), fields.get("destination") or fields.get("country")),
+        str(fields.get("citizenship", "")).strip().upper() or None,
+        str(fields.get("question", "")),
+        fields.get("passport_type") or "ordinary",
+        fields.get("purpose") or "tourism",
+        fields.get("language") or "en",
+        start_date=start_date,
+        duration_days=int(duration) if duration else None,
+        additional_info={"lodging_type": fields.get("lodging_type")} if fields.get("lodging_type") else {},
+    )
+
+
+def rag_result(fields):
+    """Return structured RAG state without allowing RAG failures to affect ML/NLP."""
+    try:
+        request = _rag_request(fields)
+    except (TypeError, ValueError, OverflowError):
+        return {"status": "clarification_required", "reason": "invalid_traveler_information",
+                "answer": "Please check the destination, citizenship, dates and question.", "citations": [],
+                "supporting_evidence": [], "missing_information": ["travel_dates"],
+                "applicable_limitations": [], "runtime": {"attempts": 0}}
+    status, reason, missing = grounded.preflight(request)
+    if status:
+        return grounded.infer(request)
+    try:
+        return grounded.infer(request, service=get_rag_service())
+    except Exception:
+        return {"status": "service_error", "reason": "local_rag_service_unavailable",
+                "answer": "The local RAG service is unavailable. The accommodation estimate remains available.",
+                "citations": [], "supporting_evidence": [], "missing_information": [],
+                "applicable_limitations": [], "runtime": {"attempts": 0}}
+
+
+def combined_result(fields):
+    price = price_result(fields)
+    try:
+        rag = rag_result(fields)
+    except Exception:
+        rag = {"status": "service_error", "reason": "local_rag_service_unavailable",
+               "answer": "RAG guidance is unavailable; the ML estimate is shown separately.", "citations": [],
+               "supporting_evidence": [], "missing_information": [], "applicable_limitations": [],
+               "runtime": {"attempts": 0}}
+    return {"price": price, "rag": rag}
+
+
 def handle_submit():
     event = st.session_state[COMPONENT_KEY]["submit"]
     fields = event.get("fields") if isinstance(event, dict) else None
-    if not isinstance(event, dict) or event.get("kind") not in ("price", "review"):
+    if not isinstance(event, dict) or event.get("kind") not in ("price", "review", "rag", "combined"):
         return
     kind = event["kind"]
     if not isinstance(fields, dict):
@@ -142,8 +228,12 @@ def handle_submit():
 
     if kind == "price":
         result = price_result(fields)
-    else:
+    elif kind == "review":
         result = review_result(fields)
+    elif kind == "rag":
+        result = rag_result(fields)
+    else:
+        result = combined_result(fields)
     st.session_state.ui_results[kind] = {"request_id": event.get("id"), **result}
 
 

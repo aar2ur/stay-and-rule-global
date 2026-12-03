@@ -1,0 +1,59 @@
+{
+  "phase": 5,
+  "branch": "feature/rag",
+  "final_evaluation_used": false,
+  "baseline_tests": 304,
+  "full_tests": 370,
+  "focused_grounded_tests": 66,
+  "warnings": 4,
+  "pip_check": "No broken requirements found.",
+  "lmstudio_resume_state": "unavailable_at_resume_time_loopback_port_1234_refused",
+  "previous_real_smoke": {
+    "model_id": "stay-rule-qwen3-4b-q4km",
+    "english": true,
+    "russian": true,
+    "structured_json": true,
+    "cold_end_to_end_seconds": 92.49599030001264,
+    "warm_end_to_end_seconds_median": 2.8466411999979755,
+    "min_available_ram_bytes": 772694016,
+    "peak_python_rss_bytes": 1339478016,
+    "peak_lm_named_process_rss_sum_bytes": 4290015232,
+    "peak_global_gpu_used_mib": 2840,
+    "min_global_gpu_free_mib": 1123,
+    "peak_global_gpu_utilization_percent": 95
+  },
+  "development": {
+    "applicable_normative_answerable": 4,
+    "applicable_normative_answered": 4,
+    "documentary_insufficient_evidence": 4,
+    "clarification_required": 1,
+    "out_of_scope_insufficient_evidence": 1,
+    "manual_claim_review": "Four English answers were exact complete-sentence excerpts with scoped citations; two Russian answers passed numeric, negation and qualifier checks. Semantic translation remains manually bounded, not proven automatically."
+  },
+  "synthetic_safety": {
+    "russian_generation": "answered",
+    "unsupported_profile": "unsupported_profile",
+    "unknown_citizenship": "clarification_required",
+    "personal_assessment": "clarification_required",
+    "expired_evidence": "insufficient_evidence",
+    "user_prompt_injection": "insufficient_evidence",
+    "unsupported_requirement": "insufficient_evidence",
+    "context_overflow": "clarification_required",
+    "tampered_document": "insufficient_evidence",
+    "fabricated_citation_request": "only application-supplied citation IDs accepted"
+  },
+  "acceptance": {
+    "end_to_end_pipeline": true,
+    "context_budget": true,
+    "citation_validation": true,
+    "clarification_and_abstention": true,
+    "prompt_injection_protection": true,
+    "real_english_and_russian_generation": true,
+    "development_only_evaluation": true,
+    "manual_claim_review": true,
+    "runtime_measurements": true,
+    "automated_regression": true,
+    "generation_configuration_frozen": true,
+    "limitations_remaining": true
+  }
+}

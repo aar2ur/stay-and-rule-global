@@ -1,0 +1,66 @@
+{
+  "cpu_cim": {
+    "name": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "physical_cores": 12,
+    "logical_processors": 16
+  },
+  "ram_total_bytes_cim": 16869548032,
+  "initial_cim_memory_kib": {
+    "total_visible": 16474168,
+    "free": 4636012
+  },
+  "initial_psutil_memory": {
+    "available_bytes": 4339695616,
+    "used_bytes": 12529852416
+  },
+  "gpu_nvidia_smi_initial": {
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_total_mib": 4096,
+    "vram_free_mib": 3962,
+    "driver": "610.62"
+  },
+  "integrated_gpu": "Intel Iris Xe Graphics; CIM AdapterRAM is not used for LLM capacity estimation",
+  "initial_disk_cim": {
+    "C:": {
+      "total_bytes": 159782006784,
+      "free_bytes": 27693846528
+    },
+    "D:": {
+      "total_bytes": 351047512064,
+      "free_bytes": 107273461760
+    }
+  },
+  "lmstudio": {
+    "already_installed": true,
+    "product_version": "0.4.29.0",
+    "file_version": "0.4.29+2",
+    "cli_commit": "138dcff",
+    "selected_runtime_observed": "llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.84.0",
+    "model_key_on_disk": "qwen3-4b-instruct-2507",
+    "other_local_embedding": {
+      "key": "text-embedding-nomic-embed-text-v1.5",
+      "bytes": 84106624,
+      "used_by_project": false
+    }
+  },
+  "initial_api_state": "Connection refused at 127.0.0.1:1234; server was not running",
+  "verified_listener": {
+    "local_address": "127.0.0.1",
+    "port": 1234,
+    "source": "Get-NetTCPConnection, outside sandbox"
+  },
+  "final_ram_snapshot": {
+    "total": 16869548032,
+    "available": 1324331008,
+    "percent": 92.1,
+    "used": 15545217024,
+    "free": 1324331008
+  },
+  "final_disk_c_snapshot": {
+    "total": 159782006784,
+    "used": 140950011904,
+    "free": 18831994880,
+    "percent": 88.2
+  },
+  "snapshot_notes": "Initial values are exact observations from CIM/psutil/nvidia-smi tool output at phase start, not advertised specs. Free resources vary over time. Final values sampled when report written."
+}

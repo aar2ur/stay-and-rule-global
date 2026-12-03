@@ -52,6 +52,7 @@ def test_ui_integrates_real_ml_and_nlp_for_each_country(monkeypatch, country):
     result = submit(monkeypatch, "price", fields)
     assert result["country"] == app.COUNTRY_LABELS[country]
     assert result["adjusted_adr"] > 0 and result["base_adr"] > 0
+    assert result["nights"] == 1 and result["total_adr"] == pytest.approx(result["adjusted_adr"])
     review = submit(monkeypatch, "review", {"review": "Wonderful clean hotel room and excellent friendly staff"})
     assert review["status"] == "ok" and review["label"] == "Положительный"
 
@@ -81,10 +82,28 @@ def test_streamlit_host_wires_callback_and_both_views(monkeypatch):
     monkeypatch.setattr(app.st, "set_page_config", lambda **kwargs: None)
     calls = []
     def component(name, **kwargs):
-        assert 'data-form="price"' in kwargs["html"] and 'data-form="review"' in kwargs["html"]
+        assert all(f'data-form="{kind}"' in kwargs["html"] for kind in ("price", "review", "rag", "combined"))
+        assert 'name="citizenship"' in kwargs["html"] and 'value="USA" maxlength="3"' not in kwargs["html"]
+        assert 'data-i18n="tab_rag"' in kwargs["html"] and 'data-result="total"' in kwargs["html"]
         for label in app.COUNTRY_LABELS.values():
             assert label in kwargs["html"]
         return lambda **props: calls.append(props)
     monkeypatch.setattr(app.st.components.v2, "component", component)
     app.main()
     assert calls[0]["on_submit_change"] is app.handle_submit
+
+
+def test_rag_missing_question_does_not_load_local_service(monkeypatch):
+    monkeypatch.setattr(app, "get_rag_service", lambda: pytest.fail("RAG service must remain lazy"))
+    result = submit(monkeypatch, "rag", {"destination": "Portugal", "citizenship": "USA", "question": ""})
+    assert result["status"] == "clarification_required"
+
+
+def test_combined_workflow_keeps_ml_result_when_rag_fails(monkeypatch):
+    fields = {"arrival_date": "2027-07-15", "country": "Portugal", "hotel": "City Hotel", "meal": "BB",
+              "lead_time": "30", "stays_in_weekend_nights": "0", "stays_in_week_nights": "1", "adults": "2", "children": "0", "babies": "0",
+              "citizenship": "USA", "language": "en", "question": "What passport rule applies?"}
+    monkeypatch.setattr(app, "rag_result", lambda _: {"status": "service_error", "answer": "unavailable", "citations": []})
+    result = submit(monkeypatch, "combined", fields)
+    assert result["price"]["adjusted_adr"] > 0
+    assert result["rag"]["status"] == "service_error"

@@ -1,0 +1,39 @@
+{
+  "frozen_as_of": "2026-12-02",
+  "configuration": {
+    "version": "phase3-development-v1",
+    "selected_method": "dense",
+    "top_k": 3,
+    "dense_minimum_score_exclusive": 0.75,
+    "tfidf_minimum_score_exclusive": 0.0,
+    "tfidf_ngram_range": [
+      1,
+      2
+    ],
+    "tfidf_lowercase": true,
+    "assessment_mode": "general_rules",
+    "selection_basis": "Four applicable development regulatory scenarios; no final evaluation. Dense Recall@3=1.0 versus TF-IDF=0.875. No hybrid experiment needed.",
+    "warning": "A cosine score is not a calibrated probability of relevance or legal applicability. Personal eligibility remains clarification-required."
+  },
+  "code_sha256": {
+    "rag/embeddings.py": "aa9f1a1374843c919bfe924a6939f1d35039623cbe1f9de8e8322441e72b047b",
+    "rag/index.py": "e3eb14a56d3f3dad06c48fbd67f2cadf7860dc88547f04de00dd2113b6634e26",
+    "rag/retrieval.py": "ddf6c8f761557575e1e03f0227daee5d2d6b4d32bd73d675eb99de1afbe3f301",
+    "rag/retrieval_config.json": "0736e2a91a6440b07c44e169e4804bd1ec8cc4fb986cc2d22da5d278252f291a",
+    "rag/evaluate.py": "5ed730d6312741ca2fdf0c9865aad5dd972a45e583f6fc33273f595a14841cf6",
+    "rag/cli.py": "69cc9cedac86ca8d8b757fc526777a2d935dffe77d39072f0f8024775e0ee8af"
+  },
+  "corpus_hashes": {
+    "documents/document.schema.json": "4bf86a5075fb0397085adebb32c6da77a94bcdd02e5c04c927b0fa9fda52d981",
+    "documents/source_registry.json": "dd87ace2fb2d93960edc10c9fe49566b997248673761f387fb32e3382726740a",
+    "documents/corpus/fra.jsonl": "c1837277ccfccb156eec89510f747543ecad200a08b1501e9b8d17d1f521ba6e",
+    "documents/corpus/kgz.jsonl": "2e3b995eb83f97f15ec66f8a2048e7a7c0cb35443bdd9e8f9731eaaccbd7ebd1",
+    "documents/corpus/prt.jsonl": "b4270c6a240a2872612765f7263a9ba81d779fa9642638192fdedf4d9cf7f668",
+    "documents/corpus/tha.jsonl": "f33d99006b2118a3d624307a2ad1904749c6d0fb93238afb8f562b5b91ab9048",
+    "documents/corpus/tur.jsonl": "6ce27dce02254de9e6da4cc07d6c1d29ef0cb37032ac7f30ef532996994805cf"
+  },
+  "dependency_lock_sha256": "6ef2277368430b305ef646e590e0bfc77486b52abea56c31a4532f3e5728f412",
+  "development_experiment_sha256": "be71c6dad73c9dfa072f8039f68bc01f3e76ffd99c6eb253834fb5ea4431cfbf",
+  "final_evaluation_performed": false,
+  "policy": "Freeze before final evaluation. Do not alter parameters using final question contents or results."
+}

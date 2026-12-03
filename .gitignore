@@ -29,6 +29,8 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+# RAG model weights, HF cache, SQLite/NumPy index and staging stay under this ignored root.
+# Keep the reproducibility reports and dependency lock outside the generated root.
 reports/evaluation_results/*
 !reports/evaluation_results/.gitkeep
 
