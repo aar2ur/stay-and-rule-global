@@ -31,3 +31,43 @@ Section 36 of the generated Colab notebook now uses warning-based reproducibilit
 ### Impact
 
 The frozen model and hyperparameters were not changed. Colab successfully reproduced the frozen model's quality-level test performance, but exact tuning-selection reproducibility is not claimed. Colab results are stored separately and do not replace the local tuning table or accepted local test metrics.
+
+## Frozen-corpus EOL checkout mismatch
+
+### Symptom
+
+After merging into `main` on Windows, protected checksums for `documents/.gitattributes` and `documents/evaluation/development.jsonl` failed, and the generated RAG index reported a stale corpus.
+
+### Root cause
+
+The repository had inconsistent Git EOL behavior for byte-protected files. CRLF/LF conversion changed file bytes without changing semantic JSON/JSONL content. The stale-index errors were downstream consequences of the corpus hash mismatch.
+
+### Fix and verification
+
+The corrective branch `fix/frozen-corpus-eol` added minimal tracked attributes enforcing CRLF for protected JSON/JSONL data and LF for Markdown/attribute files. The original frozen content was preserved; expected checksums were not weakened. Fresh-checkout verification was performed with `core.autocrlf=true`, `false` and `input`, followed by manifest and index validation.
+
+## Frontend `dataset` runtime error
+
+### Symptom
+
+The entire Streamlit component failed in Chrome with `Cannot set property dataset of #<HTMLElement> which has only a getter`.
+
+### Root cause
+
+The UI component assigned `ui.dataset = ui.dataset || {}`. Real `HTMLElement.dataset` is a read-only accessor, so the assignment threw before the component mounted.
+
+### Fix and verification
+
+The assignment was removed from [ui/app.js](../ui/app.js). [tests/ui_request_lifecycle.mjs](../tests/ui_request_lifecycle.mjs) now models a getter-only `dataset` property, so the regression is detected in JavaScript tests. Real browser verification confirmed initial rendering, all four workflows, language switching, repeated requests, reload and no uncaught page/console errors.
+
+## Responsive localization and layout polish
+
+### Symptom
+
+Long tab labels could overlap or overflow, and option/result labels were not fully localized between English and Russian.
+
+### Fix and verification
+
+The visual-only fix in [ui/app.css](../ui/app.css) uses four columns only when width permits, two columns at intermediate widths, and a balanced metric grid. [ui/app.js](../ui/app.js) localizes option labels while preserving backend values and applies locale-aware currency/number formatting. Browser checks at CSS widths 390, 768, 1024 and 1440 pixels found no horizontal overflow.
+
+These fixes did not modify ML/NLP models, RAG corpus, retrieval/generation configuration, evaluation evidence or dependencies.
