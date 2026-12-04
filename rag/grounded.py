@@ -314,8 +314,8 @@ class RAGService:
                 "insufficient_evidence": ("Недостаточно применимых проверенных сведений для ответа.", "There is insufficient applicable verified evidence to answer."),
                 "service_error": ("Локальный сервис недоступен или вернул непригодный ответ.", "The local service is unavailable or returned an unusable response.")}
             if status != "answered":
-                future_date_gap = isinstance(request.start_date, date) and request.start_date > as_of
-                if status == "insufficient_evidence" and (reason in {"no_current_applicable_evidence", "travel_interval_outside_evidence_review"} or (future_date_gap and reason == "evidence_not_applicable")):
+                future_date_gap = any(isinstance(value, date) and value > as_of for value in (request.start_date, request.end_date))
+                if status == "insufficient_evidence" and future_date_gap and reason in {"no_current_applicable_evidence", "travel_interval_outside_evidence_review", "evidence_not_applicable"}:
                     response["answer"] = (
                         "Проверенные сведения не охватывают указанную будущую дату поездки. Это ограничение актуальности evidence, а не утверждение об окончании действия закона."
                         if ru else

@@ -126,6 +126,29 @@ def test_future_trip_date_explains_review_coverage_limit_in_requested_language(e
     assert not engine.client.calls
 
 
+def test_past_ineligible_date_uses_generic_insufficient_message(engine):
+    chunks = make_chunks(load_records(), Counter(), as_of=TODAY)
+
+    class EmptyRetriever:
+        index = SimpleNamespace(chunks=chunks, manifest={"corpus_hashes": corpus_hashes()})
+
+        def search(self, query, profile, *, method, k, as_of):
+            return {"status": "insufficient_evidence", "reason": "no_current_applicable_evidence", "results": [], "candidate_count": 0}
+
+    counter = Counter()
+    engine = RAGService(EmptyRetriever(), MockClient(counter), counter)
+    result = engine.answer(replace(BASE, start_date=date(2026, 11, 30)), as_of=TODAY)
+    assert result["status"] == "insufficient_evidence"
+    assert result["reason"] == "no_current_applicable_evidence"
+    assert "future travel date" not in result["answer"]
+
+
+def test_valid_future_date_does_not_trigger_warning_when_evidence_is_applicable(engine):
+    result = engine.answer(replace(BASE, start_date=date(2026, 12, 17)), as_of=TODAY)
+    assert result["status"] == "answered"
+    assert "future travel date" not in result["answer"]
+
+
 def test_supported_visa_exemption_evidence_can_answer_requirement():
     chunks = make_chunks(load_records(), Counter(), as_of=TODAY)
     retriever, counter = MockRetriever(chunks, "kgz-annex1-selected-visa-free"), Counter()
