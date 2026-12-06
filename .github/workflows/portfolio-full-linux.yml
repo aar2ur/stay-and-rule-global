@@ -1,8 +1,8 @@
-# Inert draft. Install on release/portfolio and push the new tag only after approval.
+# Inert diagnostics draft. Do not reuse the previous validation tag.
 name: Portfolio full artifact Linux validation
 on:
   push:
-    tags: [portfolio-full-linux-v1]
+    tags: [portfolio-full-linux-v2]
 permissions:
   contents: read
 jobs:
@@ -56,8 +56,12 @@ jobs:
                   "PORTFOLIO_GITHUB_REPOSITORY", "PORTFOLIO_GITHUB_ASSET_ID",
                   "PORTFOLIO_GITHUB_READ_TOKEN", "PORTFOLIO_BUNDLE_SHA256",
               )), include_sentiment=True)
-          except (KeyError, OSError, ProvisionError):
-              raise SystemExit("Verified private asset provisioning failed; no retry performed.") from None
+          except ProvisionError as error:
+              raise SystemExit(f"Private asset provisioning: {error}") from None
+          except KeyError:
+              raise SystemExit("Private asset provisioning: a required setting is missing.") from None
+          except OSError:
+              raise SystemExit("Private asset provisioning: local filesystem error.") from None
           print(json.dumps({
               "cold_provision_seconds": round(perf_counter() - started, 3),
               "provision_peak_process_rss_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 2),
