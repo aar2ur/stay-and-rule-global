@@ -11,7 +11,7 @@ Supported destinations: Portugal, Kyrgyzstan, Turkey, France and Thailand.
 The application provides four workflows:
 
 1. **Accommodation estimate** — historical ADR prediction plus a separate ICP country adjustment.
-2. **Review sentiment** — TF-IDF + Logistic Regression classification.
+2. **Review sentiment** — analyze 1–10 English hotel reviews using the frozen TF-IDF + Logistic Regression model.
 3. **Travel & Regulations** — English/Russian retrieval-grounded guidance with official citations.
 4. **Combined assistant** — programmatic ML estimate and independent RAG guidance in one response.
 
@@ -84,11 +84,52 @@ The sentiment model uses the Zenodo TripAdvisor Hotel Reviews release and fixed 
 
 Test metrics: 4,099 records, accuracy **0.8434**, macro F1 **0.7113**, selective coverage **0.8612**, accepted-subset accuracy **0.8966**. Neutral-class F1 is only **0.4214** and confidence is not calibrated. See [reports/dataset_cards/tripadvisor_hotel_reviews.md](./reports/dataset_cards/tripadvisor_hotel_reviews.md), [reports/nlp_experiment.md](./reports/nlp_experiment.md), and [notebooks/nlp_experiments_colab.ipynb](./notebooks/nlp_experiments_colab.ipynb).
 
+In **Review sentiment**, enter one English review at a time. Use **Next** to add a review or **Back** to edit an earlier one. **Finish & Analyze** sends all saved reviews (up to 10), including later entries if you navigated backward. **Start New Analysis** clears the drafts and result. The interface is bilingual; the model is still intended for English reviews.
+
+Each review is classified independently. Only accepted reviews contribute to the class percentages and score: `(100 × Positive + 50 × Neutral) / Accepted Reviews`. If every review is rejected, no score or percentages are shown. The score represents this submitted sample, not an official hotel rating. See [Phase 12.5E](./reports/phase12_5e_multi_review_sentiment.md) for validation details.
+
 ## RAG setup and reproducibility
+
+### Optional Gemini generation (Phase 12.3, not publicly deployed)
+
+Local LM Studio remains the default. Set `RAG_PROVIDER=gemini`,
+`GEMINI_MODEL=gemini-3.5-flash-lite` and a server-side `GEMINI_API_KEY` to select
+Gemini generation. Streamlit also reads these keys from Secrets; environment
+variables take precedence. Never commit a real key or send it to the browser.
+Restart the process after configuration changes.
+
+For restricted cloud preparation, configure the key only in server-side
+Streamlit Secrets or through the hosting environment's secret manager.
+Application-side Gemini limits are process-local, not billing controls.
+**External RAG processing is blocked by default** until specific evidence
+records are approved; setting a key alone does not enable it. See
+[Phase 12.6D](./reports/phase12_6d_api_security_quota_protection.md) for
+placeholder configuration, limits and deployment blockers.
+
+Dense E5 retrieval, its verified weights/index, and all RAG validators are still
+required. Gemini mode does not require Qwen weights, LM Studio, or the Qwen
+tokenizer. The minimal offline development setup deliberately does not install
+the E5/PyTorch stack. See [Phase 12.3 implementation and validation](./reports/phase12_3_gemini_integration.md)
+for dependencies, configuration, mocked-test results and remaining deployment blockers.
+Public deployment remains blocked pending licensing verification.
+
+See [Phase 12.4 resource optimization](./reports/phase12_4_resource_optimization.md)
+for the separate Linux runtime profile, offline index preparation, and artifact
+provisioning. The Linux profile is not automatically selected by Community Cloud.
 
 ### Official corpus and index
 
 Corpus provenance, retrieval dates, sections, applicability, checksums and redistribution limits are documented in [documents/source_registry.json](./documents/source_registry.json), [reports/rag_source_coverage.md](./reports/rag_source_coverage.md), and [reports/dataset_cards/official_travel_corpus.md](./reports/dataset_cards/official_travel_corpus.md).
+
+### Visa conclusions and travel dates
+
+**Travel & Regulations** and **Combined assistant** use the same regulatory checks. For an ordinary passport and tourism, a direct visa question such as “Is a visa required?” or “Нужна ли виза?” returns a citizenship-specific result when the reviewed evidence supports one: visa required, visa not required for qualifying stays, a conditional visa route, or insufficient evidence. The answer links to the official source and does not establish personal eligibility or guarantee admission. These direct conclusions use reviewed bilingual text rather than a model call; other grounded questions retain the configured Gemini or LM Studio generation path.
+
+The app displays requested travel dates separately from the review dates of cited evidence. Applicable guidance requires evidence covering the requested period. Last-known guidance may be available for past or future dates outside that period (including dates beyond 2026); it does not confirm what was or will be in force on those dates. Verify with official authorities before travelling. Unsupported profiles, missing citizenship-specific evidence, conflicts, and known effective-date limits can still produce an abstention.
+
+In Combined, check-out must be after check-in. If the booking lead time is outside the form's 0–709 day range, regulatory guidance still runs. A valid manual booking lead time can be used for an independent historical ML estimate; it does not change the regulatory dates. See [Phase 12.5C](./reports/phase12_5c_rag_quality_temporal_guidance.md) for the diagnosis, coverage and manual browser checks.
+
+### Building the index
 
 The frozen index contains 24 answer-eligible chunks across five destinations. Rebuild in an empty output directory:
 
