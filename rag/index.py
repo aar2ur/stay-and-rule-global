@@ -12,9 +12,12 @@ from pathlib import Path
 import numpy as np
 
 from rag.corpus import ROOT, read_jsonl, validate_answer_readiness, validate_corpus, verify_manifest
+from rag.cloud_corpus import load_cloud
 from rag.embeddings import DIMENSION, MODEL_ID, REVISION, validate_embeddings
 
 DEFAULT_INDEX = ROOT / "data/processed/rag_index"
+CLOUD_INDEX = ROOT / "data/processed/rag_index_cloud_v1"
+INDEX_PATHS = {"academic": DEFAULT_INDEX, "cloud": CLOUD_INDEX}
 FORMAT_VERSION = 1
 
 
@@ -26,14 +29,26 @@ def canonical(value) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def corpus_hashes(root: Path = ROOT) -> dict:
+def corpus_hashes(root: Path = ROOT, *, profile: str = "academic") -> dict:
+    if profile == "cloud":
+        return {"cloud_corpus/v1.json": digest(root / "cloud_corpus/v1.json")}
+    if profile != "academic":
+        raise ValueError("Unknown corpus profile")
     # Evaluation files are deliberately not consumed, hashed or used by indexing.
     paths = [root / "documents/document.schema.json", root / "documents/source_registry.json"]
     paths += sorted((root / "documents/corpus").glob("*.jsonl"))
     return {p.relative_to(root).as_posix(): digest(p) for p in paths}
 
 
-def load_records(root: Path = ROOT) -> list[dict]:
+def load_sources(root: Path = ROOT) -> dict:
+    return {s["id"]: s for s in json.loads((root / "documents/source_registry.json").read_text(encoding="utf-8"))["sources"]}
+
+
+def load_records(root: Path = ROOT, *, profile: str = "academic") -> list[dict]:
+    if profile == "cloud":
+        return load_cloud(root)[0]
+    if profile != "academic":
+        raise ValueError("Unknown corpus profile")
     records = [r for p in sorted((root / "documents/corpus").glob("*.jsonl")) for r in read_jsonl(p)]
     registry = json.loads((root / "documents/source_registry.json").read_text(encoding="utf-8"))
     schema = json.loads((root / "documents/document.schema.json").read_text(encoding="utf-8"))
@@ -80,14 +95,16 @@ def dependency_versions() -> dict:
             ("numpy", "scikit-learn", "sentence-transformers", "torch", "transformers", "tokenizers", "huggingface-hub")}
 
 
-def build_index(path: Path, encoder, *, as_of: date, root: Path = ROOT) -> dict:
+def build_index(path: Path, encoder, *, as_of: date, root: Path = ROOT, profile: str = "academic") -> dict:
+    if any(path.resolve() == other.resolve() for name, other in INDEX_PATHS.items() if name != profile):
+        raise ValueError("Cannot build into another profile's index directory")
     if path.exists() and any(path.iterdir()):
         raise ValueError("Index output must be empty; use a new directory for rebuilding")
-    before = corpus_hashes(root)
-    chunks = make_chunks(load_records(root), encoder, as_of=as_of)
+    before = corpus_hashes(root, profile=profile)
+    chunks = make_chunks(load_records(root, profile=profile), encoder, as_of=as_of)
     vectors = encoder.encode([c["text"] for c in chunks], kind="passage")
     validate_embeddings(vectors, rows=len(chunks))
-    if before != corpus_hashes(root):
+    if before != corpus_hashes(root, profile=profile):
         raise ValueError("Corpus changed during build")
     path.mkdir(parents=True, exist_ok=True)
     np.save(path / "vectors.npy", vectors, allow_pickle=False)
@@ -101,13 +118,19 @@ def build_index(path: Path, encoder, *, as_of: date, root: Path = ROOT) -> dict:
                 "model_revision": REVISION, "corpus_hashes": before, "dependencies": dependency_versions(),
                 "chunking": "atomic-claim-v1", "max_tokens": encoder.max_tokens,
                 "files": {name: digest(path / name) for name in ("vectors.npy", "evidence.sqlite3")}}
+    if profile == "cloud":
+        manifest["profile"] = profile
     # Manifest is written last: interrupted builds cannot be read as complete indexes.
     (path / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
 class LocalIndex:
-    def __init__(self, path: Path = DEFAULT_INDEX, *, root: Path = ROOT):
+    def __init__(self, path: Path | None = None, *, root: Path = ROOT, profile: str = "academic"):
+        if profile not in INDEX_PATHS:
+            raise ValueError("Unknown corpus profile")
+        path = path if path is not None else INDEX_PATHS[profile]
+        self.profile = profile
         try:
             self.manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
             m = self.manifest
@@ -115,7 +138,9 @@ class LocalIndex:
                 raise ValueError("Invalid index row count")
             if (m["format_version"], m["model_id"], m["model_revision"], m["dimension"], m["dtype"], m["normalization"], m["chunking"], m["max_tokens"]) != (FORMAT_VERSION, MODEL_ID, REVISION, DIMENSION, "float32", "L2", "atomic-claim-v1", 512):
                 raise ValueError("Index configuration mismatch")
-            if m["corpus_hashes"] != corpus_hashes(root):
+            if m.get("profile", "academic") != profile:
+                raise ValueError("Index corpus profile mismatch")
+            if m["corpus_hashes"] != corpus_hashes(root, profile=profile):
                 raise ValueError("Index corpus is stale")
             if m["dependencies"] != dependency_versions():
                 raise ValueError("Index dependency versions differ; rebuild in the locked environment")
@@ -132,7 +157,8 @@ class LocalIndex:
             if len(rows) != m["rows"] or [r[0] for r in rows] != list(range(m["rows"])):
                 raise ValueError("Vector mapping mismatch")
             self.chunks = []
-            originals = {r["id"]: r for r in load_records(root)}
+            records, self.sources = load_cloud(root) if profile == "cloud" else (load_records(root), load_sources(root))
+            originals = {r["id"]: r for r in records}
             for _, chunk_id, record_id, payload in rows:
                 c = json.loads(payload)
                 if c["chunk_id"] != chunk_id or c["record_id"] != record_id or c["record"] != originals[record_id] or c["text"] != passage(originals[record_id]):

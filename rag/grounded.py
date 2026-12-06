@@ -16,7 +16,7 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 
 from rag.corpus import COUNTRIES
-from rag.index import ROOT, canonical
+from rag.index import canonical, load_sources
 from rag.lmstudio import LMStudioClient, LMStudioConfig, LMStudioError
 from rag.generation import GenerationError, GenerationProvider
 from rag.provider_config import ProviderSettings, read_settings
@@ -329,7 +329,8 @@ class RAGService:
         self.retriever, self.client, self.counter = retriever, client, counter
         self.external_evidence_reviews = dict(external_evidence_reviews)
         self.canonical_chunks = {c["chunk_id"]: canonical({"record": c["record"], "text": c["text"]}) for c in retriever.index.chunks}
-        self.sources = {s["id"]: s for s in json.loads((ROOT / "documents/source_registry.json").read_text(encoding="utf-8"))["sources"]}
+        self.corpus_profile = getattr(retriever.index, "profile", "academic")
+        self.sources = retriever.index.sources if hasattr(retriever.index, "sources") else load_sources()
         self.corpus_version = hashlib.sha256(canonical(retriever.index.manifest["corpus_hashes"]).encode()).hexdigest()
         self.config_hash = hashlib.sha256((canonical(self.config) + SYSTEM_PROMPT).encode()).hexdigest()
 
@@ -463,7 +464,10 @@ class RAGService:
             if visa_question:
                 if re.search(r"\b\d+\s*[- ]?\s*(?:days?|weeks?|months?|years?|дн\w*|недел\w*|месяц\w*|лет|год\w*)\b", request.question, re.I):
                     return finish("clarification_required", "use_structured_travel_dates", ["travel_dates"])
-                decisions = {key: reviewed_rule(item["metadata"], request.citizenship) for key, item in evidence.items()}
+                decisions = {
+                    key: reviewed_rule(item["metadata"], request.citizenship, profile=self.corpus_profile)
+                    for key, item in evidence.items()
+                }
                 if None in decisions.values():
                     return finish("insufficient_evidence", "nationality_visa_rule_missing")
                 if len({(rule[1], rule[3]) for rule in decisions.values()}) != 1:
@@ -491,7 +495,8 @@ class RAGService:
                 runtime["semantic_validation"] = "Reviewed bilingual visa conclusion bound to canonical evidence and citizenship."
                 return finish("answered", "supported_citizenship_visa_guidance")
             if cloud and any(
-                self.external_evidence_reviews.get(item["metadata"]["id"]) !=
+                (self.corpus_profile == "cloud" and item["metadata"]["rights"]["external_processing"] is not True)
+                or self.external_evidence_reviews.get(item["metadata"]["id"]) !=
                 hashlib.sha256(canonical(item["metadata"]).encode("utf-8")).hexdigest()
                 for item in evidence.values()
             ):
@@ -587,6 +592,9 @@ def _create_default_service(settings: ProviderSettings | None = None) -> RAGServ
     from rag.retrieval import Retriever
 
     settings = settings or read_settings()
+    def open_index():
+        return LocalIndex(profile="cloud") if settings.corpus_profile == "cloud" else LocalIndex()
+
     if settings.provider == "gemini":
         from rag.gemini import GeminiClient, GeminiConfig, GeminiTokenCounter
         config = dict(CONFIG, provider="gemini", model_id=settings.model_id,
@@ -598,7 +606,7 @@ def _create_default_service(settings: ProviderSettings | None = None) -> RAGServ
         client = GeminiClient(GeminiConfig(model_id=settings.model_id, timeout_seconds=settings.timeout_seconds),
                               api_key=settings.api_key, quota=_process_gemini_quota(settings.quota), defer_sdk=True)
         try:
-            return RAGService(Retriever(LocalIndex(), encoder_factory=E5Encoder), client,
+            return RAGService(Retriever(open_index(), encoder_factory=E5Encoder), client,
                               GeminiTokenCounter(client), config=config)
         except Exception:
             client.close()
@@ -616,7 +624,7 @@ def _create_default_service(settings: ProviderSettings | None = None) -> RAGServ
         client.close()
         raise LMStudioError("model_unavailable", "The approved single loaded model/context must be available")
     try:
-        index = LocalIndex()
+        index = open_index()
         counter = QwenTokenCounter()
         return RAGService(Retriever(index, encoder_factory=E5Encoder), client, counter)
     except (ValueError, OSError, KeyError, TypeError):
@@ -632,8 +640,6 @@ def get_default_service(settings: ProviderSettings | None = None) -> RAGService:
 
 def infer(request: RAGRequest, *, service: RAGService | None = None, as_of: date | None = None) -> dict:
     """Public API with cheap preflight and structured startup errors, no hidden retries."""
-    from rag.index import corpus_hashes
-
     start = time.perf_counter()
     status, reason, missing = preflight(request)
     if status is None:
@@ -656,6 +662,7 @@ def infer(request: RAGRequest, *, service: RAGService | None = None, as_of: date
             "answer": guidance_error_text(reason, request.language, texts[status][0 if ru else 1]), "citations": [],
             "supporting_evidence": [], "missing_information": missing, "applicable_limitations": [],
             **guidance_fields(request),
-            "corpus_version": hashlib.sha256(canonical(corpus_hashes()).encode()).hexdigest(),
+            # No evidence was used; do not read the academic corpus on a cloud failure.
+            "corpus_version": service.corpus_version if isinstance(service, RAGService) else hashlib.sha256(b"{}").hexdigest(),
             "runtime": {"attempts": 0, "api_total_seconds": time.perf_counter() - start,
                         "as_of": str(as_of or date.today()), "model_id": CONFIG["model_id"]}}

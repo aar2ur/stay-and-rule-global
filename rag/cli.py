@@ -5,14 +5,15 @@ from datetime import date
 from pathlib import Path
 
 from rag.embeddings import DEFAULT_MODEL, E5Encoder, download_model
-from rag.index import DEFAULT_INDEX, LocalIndex, build_index
+from rag.index import INDEX_PATHS, LocalIndex, build_index
 from rag.retrieval import Retriever, TravelerProfile
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["download-model", "build", "verify", "search"])
-    parser.add_argument("--index", type=Path, default=DEFAULT_INDEX)
+    parser.add_argument("--profile", choices=INDEX_PATHS, default="academic")
+    parser.add_argument("--index", type=Path)
     parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today())
     parser.add_argument("--method", choices=["tfidf", "dense"], default="dense")
@@ -25,14 +26,15 @@ def main():
     parser.add_argument("--query", default="")
     parser.add_argument("--k", type=int, default=3)
     args = parser.parse_args()
+    index_path = args.index if args.index is not None else INDEX_PATHS[args.profile]
     if args.command == "download-model":
         result = download_model(args.model)
     elif args.command == "build":
-        result = build_index(args.index, E5Encoder(args.model), as_of=args.as_of)
+        result = build_index(index_path, E5Encoder(args.model), as_of=args.as_of, profile=args.profile)
     elif args.command == "verify":
-        result = LocalIndex(args.index).manifest
+        result = LocalIndex(index_path, profile=args.profile).manifest
     else:
-        index = LocalIndex(args.index)
+        index = LocalIndex(index_path, profile=args.profile)
         encoder = E5Encoder(args.model) if args.method == "dense" else None
         retriever = Retriever(index, encoder=encoder)
         profile = TravelerProfile(args.destination, args.citizenship, args.passport_type, args.purpose,

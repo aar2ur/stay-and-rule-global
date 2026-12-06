@@ -2,6 +2,8 @@
 
 from hashlib import sha256
 
+from rag.index import canonical
+
 # The digest binds each presentation to its legal basis, not just a record ID
 # or a mention of an annex. A changed annotation requires separate review.
 RULES = {
@@ -21,6 +23,17 @@ RULES = {
         "9c09047f3adf92c30f12d7cc8625b7aba761a9eaadc3c4b064d8e7e4178773db", "visa_not_required", "tur", 90),
     "tur-india-conditional-evisa": (
         "a11a47289d3faec7eacec5f7c6d6a2fe8d8f09c51bfed813574cfdd01792d558", "conditional", "tur_ind", None),
+}
+
+# Cloud decisions bind the complete independently reviewed record, including
+# source, temporal scope and exceptions, not the academic excerpt digest.
+CLOUD_RULE_HASHES = {
+    "fra-selected-visa-required": "78344c5110b112e53a56a2fccf63c045671cfd202897b8885a617dde82cf7716",
+    "prt-selected-visa-required": "54c8612c1ad6ca0dd280b410a9996797bf7fdebc551d2afd486e12df1a64d7e7",
+    "kgz-fra-tourist-stay": "dbe83a8f506786710faa0ac04276b1eda40b8ef9e90134f90cf57153f6d5a271",
+    "tur-tourism-visa-exemptions": "e43c5ae11c06f060d7d56905f2032afd61c6d4152995f59d7e271db267ba78f7",
+    "tur-india-conditional-evisa": "c5ca50355a915289b7b9d401c8adda9932cc8039c1b67b7c882b3e19d643a4a3",
+    "tha-uzb-previsa": "f12e846737233c9005252a3ad5ed3257a2a3657c449cfae78dfbb9c7faf5a7c8",
 }
 
 DETAILS = {
@@ -48,12 +61,15 @@ DETAILS = {
 }
 
 
-def reviewed_rule(record, citizenship):
+def reviewed_rule(record, citizenship, *, profile="academic"):
     rule = RULES.get(record["id"])
     scope = record["scope"]
     if not rule or scope["citizenship_mode"] != "listed" or citizenship not in scope["citizenships"]:
         return None
-    return rule if sha256(record["content"]["text"].encode()).hexdigest() == rule[0] else None
+    if profile == "cloud":
+        expected = CLOUD_RULE_HASHES.get(record["id"])
+        return rule if sha256(canonical(record).encode()).hexdigest() == expected else None
+    return rule if profile == "academic" and sha256(record["content"]["text"].encode()).hexdigest() == rule[0] else None
 
 
 def present(rule, request, *, last_known):

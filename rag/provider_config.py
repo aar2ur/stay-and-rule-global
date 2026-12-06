@@ -18,6 +18,7 @@ class ProviderSettings:
     quota: QuotaPolicy = field(default_factory=QuotaPolicy)
     max_question_chars: int = 2000
     timeout_seconds: int = 30
+    corpus_profile: str = "academic"
 
 
 def read_settings(secrets: Mapping | None = None) -> ProviderSettings:
@@ -38,8 +39,11 @@ def read_settings(secrets: Mapping | None = None) -> ProviderSettings:
     provider = value("RAG_PROVIDER", "lmstudio").lower()
     if provider not in {"lmstudio", "gemini"}:
         raise GenerationError("configuration_error", "Unknown generation provider")
+    profile = value("RAG_CORPUS_PROFILE", "academic")
+    if profile not in {"academic", "cloud"}:
+        raise GenerationError("configuration_error", "Unknown corpus profile")
     if provider == "lmstudio":
-        return ProviderSettings()
+        return ProviderSettings(corpus_profile=profile)
     model = value("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
     if not re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]{0,90}", model):
         raise GenerationError("configuration_error", "Invalid Gemini model identifier")
@@ -59,4 +63,4 @@ def read_settings(secrets: Mapping | None = None) -> ProviderSettings:
     key = os.environ.get("GEMINI_API_KEY", secrets.get("GEMINI_API_KEY", ""))
     return ProviderSettings(provider, model, key.strip() if isinstance(key, str) else "",
         quota, integer("GEMINI_MAX_QUESTION_CHARS", 2000, 1, 4000),
-        integer("GEMINI_TIMEOUT_SECONDS", 30, 1, 30))
+        integer("GEMINI_TIMEOUT_SECONDS", 30, 1, 30), profile)
