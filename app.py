@@ -5,6 +5,7 @@ import re
 import warnings
 from base64 import b64encode
 from datetime import date, timedelta
+from functools import partial
 from html import escape
 from pathlib import Path
 from secrets import token_urlsafe
@@ -103,9 +104,11 @@ def citizenship_options() -> str:
     )
 
 
-def read_markup() -> str:
+def read_markup(sentiment_enabled=True) -> str:
     icons = json.loads((UI_PATH / "vendor" / "solar.json").read_text(encoding="utf-8"))
     return Template((UI_PATH / "app.html").read_text(encoding="utf-8")).substitute(
+        sentiment_start="" if sentiment_enabled else "<!--",
+        sentiment_end="" if sentiment_enabled else "-->",
         country_options=options(SUPPORTED_COUNTRIES, COUNTRY_LABELS),
         citizenship_options=citizenship_options(),
         hotel_options=options(sorted(ALLOWED_HOTELS), HOTEL_LABELS),
@@ -303,12 +306,14 @@ def combined_result(fields):
     return {"price": price, "rag": rag}
 
 
-def handle_submit():
+def handle_submit(*, sentiment_enabled=True):
     event = st.session_state[COMPONENT_KEY]["submit"]
     fields = event.get("fields") if isinstance(event, dict) else None
     if not isinstance(event, dict) or event.get("kind") not in ("price", "review", "rag", "combined"):
         return
     kind = event["kind"]
+    if kind == "review" and not sentiment_enabled:
+        return
     if not isinstance(fields, dict):
         st.session_state.ui_results[kind] = {
             "request_id": event.get("id"), "error": "Некорректные поля запроса.", "error_type": "input",
@@ -335,17 +340,18 @@ def handle_submit():
     st.session_state.ui_results[kind] = {"request_id": event.get("id"), **result}
 
 
-def main():
+def main(*, sentiment_enabled=True):
     st.set_page_config(page_title="Stay & Rule Global", layout="centered")
     st.session_state.setdefault("ui_results", {})
     workspace = st.components.v2.component(
         "stay_rule_workspace",
-        html=read_markup(),
+        html=read_markup(sentiment_enabled),
         css=read_styles(),
         js=(UI_PATH / "app.js").read_text(encoding="utf-8"),
         isolate_styles=False,
     )
-    workspace(key=COMPONENT_KEY, data=st.session_state.ui_results, on_submit_change=handle_submit)
+    callback = handle_submit if sentiment_enabled else partial(handle_submit, sentiment_enabled=False)
+    workspace(key=COMPONENT_KEY, data=st.session_state.ui_results, on_submit_change=callback)
 
 
 if __name__ == "__main__":

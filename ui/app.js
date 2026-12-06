@@ -107,6 +107,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
     reviewForm.querySelector("button[type=submit]").disabled = pending || completed;
   };
   const renderReview = (language) => {
+    if (!result("review-card")) return;
     const batch = currentResponse("review");
     const labels = reviewLabels[language];
     const ready = Boolean(batch?.reviews);

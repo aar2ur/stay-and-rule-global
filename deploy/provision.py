@@ -12,6 +12,7 @@ from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("artifact_manifest.json")
+SENTIMENT = "models/stay_rule_sentiment.joblib"
 MAX_ARCHIVE_BYTES = 550 * 1024 * 1024
 BLOCK_SIZE = 1024 * 1024
 ASSET_HOSTS = {"release-assets.githubusercontent.com", "objects.githubusercontent.com"}
@@ -116,8 +117,10 @@ def write_bundle(response, path, digest):
         raise ProvisionError("Artifact bundle checksum mismatch.")
 
 
-def provision(repo, asset_id, token, digest):
+def provision(repo, asset_id, token, digest, *, include_sentiment=True):
     manifest = artifact_manifest()
+    if not include_sentiment:
+        manifest.pop(SENTIMENT, None)
     try:
         verify_files(ROOT, manifest)
         return
@@ -141,5 +144,13 @@ def provision(repo, asset_id, token, digest):
 
 
 if __name__ == "__main__":
-    verify_files(ROOT, artifact_manifest())
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--without-sentiment", action="store_true")
+    args = parser.parse_args()
+    manifest = artifact_manifest()
+    if args.without_sentiment:
+        manifest.pop(SENTIMENT)
+    verify_files(ROOT, manifest)
     print("Portfolio artifact manifest verified (local only).")

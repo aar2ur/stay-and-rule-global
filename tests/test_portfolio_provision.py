@@ -96,28 +96,29 @@ def test_unapproved_entrypoint_does_not_provision(monkeypatch):
     assert app.info[0].value == "Portfolio release is not enabled."
 
 
-@pytest.mark.parametrize("profile", [None, "academic", "cloud"])
-def test_entrypoint_requires_explicit_cloud_profile(monkeypatch, profile):
+@pytest.mark.parametrize("profile,sentiment", [(None, False), ("academic", False), ("cloud", False), ("cloud", True)])
+def test_entrypoint_requires_explicit_cloud_profile(monkeypatch, profile, sentiment):
     import streamlit as st
     from streamlit.testing.v1 import AppTest
     import app as workspace
 
     monkeypatch.delenv("RAG_CORPUS_PROFILE", raising=False)
     monkeypatch.delenv("RAG_PROVIDER", raising=False)
-    settings = {"PORTFOLIO_ENABLED": True, "RAG_PROVIDER": "gemini"}
+    settings = {"PORTFOLIO_ENABLED": True, "RAG_PROVIDER": "gemini", "PORTFOLIO_ENABLE_SENTIMENT": sentiment}
     if profile is not None:
         settings["RAG_CORPUS_PROFILE"] = profile
     monkeypatch.setattr(st, "secrets", SimpleNamespace(to_dict=lambda: settings))
     calls = []
-    monkeypatch.setattr(provision, "provision", lambda *args: calls.append("provision"))
-    monkeypatch.setattr(workspace, "main", lambda: calls.append("main"))
+    monkeypatch.setattr(provision, "provision", lambda *args, **kw: calls.append(("provision", kw)))
+    monkeypatch.setattr(workspace, "main", lambda **kw: calls.append(("main", kw)))
     st.cache_resource.clear()
     try:
         browser = AppTest.from_file(provision.ROOT / "deploy/streamlit_app.py").run()
     finally:
         st.cache_resource.clear()
     assert not browser.exception
-    assert calls == (["provision", "main"] if profile == "cloud" else [])
+    assert calls == ([("provision", {"include_sentiment": sentiment}),
+                      ("main", {"sentiment_enabled": sentiment})] if profile == "cloud" else [])
 
 
 def test_portfolio_manifest_exclusively_pins_cloud_index():
@@ -125,3 +126,26 @@ def test_portfolio_manifest_exclusively_pins_cloud_index():
                      if name.startswith("data/processed/rag_index")}
     assert index_members == {f"data/processed/rag_index_cloud_v1/{name}"
                              for name in ("manifest.json", "evidence.sqlite3", "vectors.npy")}
+
+
+def test_no_nlp_bundle_reuses_verified_ml_without_sentiment(tmp_path, monkeypatch):
+    monkeypatch.setattr(provision, "ROOT", tmp_path.resolve())
+    monkeypatch.setattr(provision, "artifact_manifest", lambda: {**MANIFEST, provision.SENTIMENT: [1, DIGEST]})
+    monkeypatch.setattr(provision, "download_bundle", lambda *args: pytest.fail("No download expected"))
+    path = tmp_path / NAME
+    path.parent.mkdir()
+    path.write_bytes(CONTENT)
+    provision.provision("", "", "", "", include_sentiment=False)
+
+
+def test_disabled_review_submission_never_loads_model(monkeypatch):
+    import app
+    from bs4 import BeautifulSoup
+
+    markup = BeautifulSoup(app.read_markup(False), "html.parser")
+    assert not markup.select("#tab-review, #view-review")
+    assert len(markup.select('[role="tab"]')) == 3
+    monkeypatch.setattr(app.st, "session_state", {app.COMPONENT_KEY: {
+        "submit": {"kind": "review", "fields": {"reviews": ["synthetic"]}}}})
+    monkeypatch.setattr(app, "review_batch_result", lambda *args: pytest.fail("NLP must stay disabled"))
+    app.handle_submit(sentiment_enabled=False)

@@ -1,5 +1,6 @@
 """Profile isolation, reviewed visa decisions and external-processing refusal."""
 import os
+import json
 from copy import deepcopy
 from dataclasses import replace
 from datetime import date
@@ -19,6 +20,7 @@ from rag.retrieval import Retriever
 from rag.provider_config import read_settings
 from rag.visa_guidance import reviewed_rule
 from test_grounded import Counter
+from test_gemini import SDK, cloud_engine, response
 from test_phase12_5c_guidance import FixedEncoder
 
 
@@ -125,6 +127,48 @@ def test_cloud_processing_denied_even_with_registry_digest(service):
     result = service.answer(question, as_of=TODAY)
     assert result["reason"] == "external_evidence_not_approved", result
     assert not service.client.mock_calls
+
+
+def test_controlled_cloud_payload_and_rejections(service):
+    class EvidenceSDK(SDK):
+        def generate_content(self, **kwargs):
+            self.calls.append(kwargs)
+            item = json.loads(kwargs["contents"])["untrusted_evidence"][0]
+            return response({"status": "answered", "reason_code": "supported", "missing_information": [],
+                             "claims": [{"citation_id": item["citation_id"], "quote": item["summary"],
+                                         "translation": ""}]})
+
+    record = next(r for r in load_records(profile="cloud") if r["id"] == "prt-eu-passport")
+    # In-memory simulated approval only. No production records are modified or approved.
+    record["rights"]["external_processing"] = True
+    index = service.retriever.index
+    encoder = FixedEncoder()
+    index.chunks = make_chunks([record], Counter(), as_of=TODAY)
+    index.vectors = encoder.encode([c["text"] for c in index.chunks], kind="passage")
+    service.retriever = Retriever(index, encoder=encoder)
+    sdk = EvidenceSDK()
+    engine = cloud_engine(service, sdk)
+    preset = RAGRequest("PRT", "USA", "What is the short-stay passport validity rule?")
+    denied = engine.answer(replace(preset, additional_info={"lodging_type": "hotel"}), as_of=TODAY)
+    assert denied["reason"] == "controlled_input_required", denied
+    denied = engine.answer(replace(preset, question=preset.question + " Arbitrary private text."), as_of=TODAY)
+    assert denied["reason"] == "controlled_input_required", denied
+    assert not sdk.calls and not hasattr(sdk, "count_request")
+    result = engine.answer(preset, as_of=TODAY)
+    assert result["status"] == "answered", result
+    assert result["citations"][0]["record_id"] == record["id"]
+    payload = json.loads(sdk.calls[0]["contents"])
+    assert payload["question"] == preset.question
+    assert payload["traveler"] == {"destination": "PRT", "citizenship": "USA", "passport_type": "ordinary",
+                                   "purpose": "tourism", "start_date": None, "end_date": None,
+                                   "duration_days": None, "assessment_mode": "general_rules", "additional_info": {}}
+    evidence = payload["untrusted_evidence"][0]
+    assert evidence["source_url"] == record["source_url"]
+    assert evidence["title"] == record["title"]
+    assert evidence["attribution"] == record["rights"]["use_basis"]
+    assert evidence["scope"] == record["scope"]
+    assert evidence["summary_type"] == "project-authored factual summary"
+    assert "Arbitrary private text." not in json.dumps(sdk.count_request)
 
 
 @pytest.mark.parametrize("path,wrong_profile", [(CLOUD_INDEX, "academic"), (DEFAULT_INDEX, "cloud")])

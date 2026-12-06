@@ -20,12 +20,13 @@ def prepare():
         return False
     provider = read_settings(settings)
     if provider.provider != "gemini" or provider.corpus_profile != "cloud":
-        return False
+        return None
+    sentiment_enabled = settings.get("PORTFOLIO_ENABLE_SENTIMENT") is True
     provision(*(str(settings.get(name, "")) for name in (
         "PORTFOLIO_GITHUB_REPOSITORY", "PORTFOLIO_GITHUB_ASSET_ID",
         "PORTFOLIO_GITHUB_READ_TOKEN", "PORTFOLIO_BUNDLE_SHA256",
-    )))
-    return True
+    )), include_sentiment=sentiment_enabled)
+    return {"sentiment_enabled": sentiment_enabled}
 
 
 def run():
@@ -41,7 +42,7 @@ def run():
 
     from app import main
 
-    main()
+    main(**ready)
 
 
 if __name__ == "__main__":

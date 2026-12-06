@@ -34,6 +34,8 @@ EXTERNAL_EVIDENCE_REVIEWS: tuple[tuple[str, str], ...] = ()
 
 GUIDANCE_ERRORS = {
     "external_evidence_not_approved": ("Эти источники не разрешены для внешней обработки.", "These sources are not approved for external processing."),
+    "controlled_input_required": ("Облачная генерация доступна только для утверждённых учебных примеров.",
+                                  "Cloud generation is limited to approved demonstration presets."),
     "quota_limit": ("Достигнут лимит запросов. Попробуйте позже.", "Request limit reached. Try again later."),
     "quota_cooldown": ("Сервис временно недоступен из-за лимита. Попробуйте позже.", "The service is cooling down after a quota limit. Try again later."),
     "provider_busy": ("Сервис занят. Попробуйте позже.", "The service is busy. Try again later."),
@@ -96,6 +98,26 @@ class RAGRequest:
     duration_days: int | None = None
     assessment_mode: str = "general_rules"
     additional_info: dict = field(default_factory=dict)
+
+
+CONTROLLED_QUESTIONS = {
+    "en": ("What is the short-stay passport validity rule?", "What is the Schengen short-stay limit?"),
+    "ru": ("Каков срок действия паспорта для краткой поездки?", "Каков предел краткого пребывания в Шенгенской зоне?"),
+}
+CONTROLLED_DATES = ((None, None), (date(2026, 12, 20), date(2026, 12, 21)))
+
+
+def controlled_request(request: RAGRequest) -> RAGRequest | None:
+    """Return a server-owned synthetic request only on exact input match."""
+    if request.destination not in {"FRA", "PRT"}:
+        return None
+    for start, end in CONTROLLED_DATES:
+        for question in CONTROLLED_QUESTIONS.get(request.language, ()):
+            preset = RAGRequest(request.destination, "USA", question, language=request.language,
+                                start_date=start, end_date=end)
+            if request == preset:
+                return preset
+    return None
 
 
 def citation_id(chunk_id: str) -> str:
@@ -501,6 +523,11 @@ class RAGService:
                 for item in evidence.values()
             ):
                 return finish("insufficient_evidence", "external_evidence_not_approved")
+            outbound_request = request
+            if cloud and self.corpus_profile == "cloud":
+                outbound_request = controlled_request(request)
+                if outbound_request is None:
+                    return finish("insufficient_evidence", "controlled_input_required")
             response["supporting_evidence"] = [{"citation_id": key, "chunk_id": item["chunk_id"], "score": item["score"],
                 "record_id": item["record_id"], "summary": item["metadata"]["content"]["text"],
                 "source_url": item["metadata"]["source_url"], "publisher": item["metadata"]["publisher"],
@@ -508,8 +535,14 @@ class RAGService:
                 "scope": item["metadata"]["scope"], "locator": item["metadata"]["locator"]} for key, item in evidence.items()]
             compact = [{"citation_id": key, "record_id": item["record_id"], "publisher": item["metadata"]["publisher"],
                         "summary": item["metadata"]["content"]["text"], "scope": item["metadata"]["scope"]} for key, item in evidence.items()]
-            payload = {"language": request.language, "question": request.question,
-                       "traveler": {key: value.isoformat() if type(value) is date else value for key, value in asdict(request).items() if key not in {"question", "language"}},
+            if cloud and self.corpus_profile == "cloud":
+                for item, selected_item in zip(compact, evidence.values(), strict=True):
+                    record = selected_item["metadata"]
+                    item.update(source_url=record["source_url"], title=record["title"], locator=record["locator"],
+                                attribution=record["rights"]["use_basis"],
+                                summary_type="project-authored factual summary")
+            payload = {"language": outbound_request.language, "question": outbound_request.question,
+                       "traveler": {key: value.isoformat() if type(value) is date else value for key, value in asdict(outbound_request).items() if key not in {"question", "language"}},
                        "as_of": str(as_of), "untrusted_evidence": compact}
             messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": canonical(payload)}]
             if mode == "last_known":
