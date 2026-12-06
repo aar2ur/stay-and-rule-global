@@ -1,9 +1,9 @@
 {
   "models/stay_rule_global_xgboost.joblib": [352388,"896a7b0c20f3c6c9ac7886b072c9062af09949f38d5283944432502d2f26f23f"],
   "models/stay_rule_sentiment.joblib": [4424246,"04689a8b4ba30f40a6c0239eba0ba71d543878efce93c20bd66b697356fda586"],
-  "data/processed/rag_index/evidence.sqlite3": [131072,"f3fc9619efbf1b1715a3ff4a257584f5406449156ab3ed51d2a7825fc3faf418"],
-  "data/processed/rag_index/vectors.npy": [36992,"640f99ed8cc8b72ae94de925b6a1371b43b39efd7c7be4e45f32d1d82ce9e504"],
-  "data/processed/rag_index/manifest.json": [1511,"345271ad5554fd7d8a94add72ce3a8bc286d6026c26e0f66feed033e09f5960c"],
+  "data/processed/rag_index_cloud_v1/evidence.sqlite3": [69632,"e6f4d9a83124f66e48e47650e58f7be3d66e6aed246420d3a7b0c44684bb74e0"],
+  "data/processed/rag_index_cloud_v1/vectors.npy": [20096,"25c7e51ab3dc3194e37340fa167539f3684c9e22d660cbdffabf9515893d9788"],
+  "data/processed/rag_index_cloud_v1/manifest.json": [902,"1e902ce75ff2ab3ff5cccbc55721d99b8dde53c38dd36390cd535e68da5749d9"],
   "data/processed/rag_models/e5-small/provenance.json": [1735,"1f981f63823a9ea96245e1541af02ec05e03ef4f0c2c5cef4d8145636874cbcc"],
   "data/processed/rag_models/e5-small/1_Pooling/config.json": [200,"987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0"],
   "data/processed/rag_models/e5-small/config.json": [655,"69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959"],

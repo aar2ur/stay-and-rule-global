@@ -18,7 +18,8 @@ def prepare():
         settings = {}
     if settings.get("PORTFOLIO_ENABLED") is not True:
         return False
-    if read_settings(settings).provider != "gemini":
+    provider = read_settings(settings)
+    if provider.provider != "gemini" or provider.corpus_profile != "cloud":
         return False
     provision(*(str(settings.get(name, "")) for name in (
         "PORTFOLIO_GITHUB_REPOSITORY", "PORTFOLIO_GITHUB_ASSET_ID",

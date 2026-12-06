@@ -94,3 +94,34 @@ def test_unapproved_entrypoint_does_not_provision(monkeypatch):
     app = AppTest.from_file(provision.ROOT / "deploy/streamlit_app.py").run()
     assert not app.exception
     assert app.info[0].value == "Portfolio release is not enabled."
+
+
+@pytest.mark.parametrize("profile", [None, "academic", "cloud"])
+def test_entrypoint_requires_explicit_cloud_profile(monkeypatch, profile):
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+    import app as workspace
+
+    monkeypatch.delenv("RAG_CORPUS_PROFILE", raising=False)
+    monkeypatch.delenv("RAG_PROVIDER", raising=False)
+    settings = {"PORTFOLIO_ENABLED": True, "RAG_PROVIDER": "gemini"}
+    if profile is not None:
+        settings["RAG_CORPUS_PROFILE"] = profile
+    monkeypatch.setattr(st, "secrets", SimpleNamespace(to_dict=lambda: settings))
+    calls = []
+    monkeypatch.setattr(provision, "provision", lambda *args: calls.append("provision"))
+    monkeypatch.setattr(workspace, "main", lambda: calls.append("main"))
+    st.cache_resource.clear()
+    try:
+        browser = AppTest.from_file(provision.ROOT / "deploy/streamlit_app.py").run()
+    finally:
+        st.cache_resource.clear()
+    assert not browser.exception
+    assert calls == (["provision", "main"] if profile == "cloud" else [])
+
+
+def test_portfolio_manifest_exclusively_pins_cloud_index():
+    index_members = {name for name in provision.artifact_manifest()
+                     if name.startswith("data/processed/rag_index")}
+    assert index_members == {f"data/processed/rag_index_cloud_v1/{name}"
+                             for name in ("manifest.json", "evidence.sqlite3", "vectors.npy")}
