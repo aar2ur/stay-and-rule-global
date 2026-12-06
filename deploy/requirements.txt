@@ -1,0 +1,2 @@
+# Streamlit Community Cloud selects this file next to its entrypoint.
+-r ../requirements-cloud.txt

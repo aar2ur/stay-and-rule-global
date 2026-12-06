@@ -1,0 +1,47 @@
+"""Separate, operator-gated Streamlit Community Cloud entrypoint."""
+from pathlib import Path
+import sys
+
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from deploy.provision import provision
+from rag.provider_config import read_settings
+
+
+@st.cache_resource
+def prepare():
+    try:
+        settings = st.secrets.to_dict()
+    except FileNotFoundError:
+        settings = {}
+    if settings.get("PORTFOLIO_ENABLED") is not True:
+        return False
+    if read_settings(settings).provider != "gemini":
+        return False
+    provision(*(str(settings.get(name, "")) for name in (
+        "PORTFOLIO_GITHUB_REPOSITORY", "PORTFOLIO_GITHUB_ASSET_ID",
+        "PORTFOLIO_GITHUB_READ_TOKEN", "PORTFOLIO_BUNDLE_SHA256",
+    )))
+    return True
+
+
+def run():
+    try:
+        ready = prepare()
+    except Exception:
+        # Never render upstream exceptions, credentials or signed redirect URLs.
+        st.error("Verified portfolio assets are unavailable. Contact the operator.")
+        return
+    if not ready:
+        st.info("Portfolio release is not enabled.")
+        return
+
+    from app import main
+
+    main()
+
+
+if __name__ == "__main__":
+    run()

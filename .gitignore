@@ -20,6 +20,24 @@ ENV/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+secrets.toml
+secrets.local.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local portfolio provisioning and backup archives
+/.portfolio-*/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz
+*.7z
+*.rar
+*.bak
 
 # Generated models, datasets, and experiment outputs
 models/*

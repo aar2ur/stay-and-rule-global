@@ -1,0 +1,47 @@
+# Proposal only; this file is intentionally outside .github/workflows.
+name: Portfolio Linux CPU validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      PIP_NO_CACHE_DIR: "1"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --only-binary=:all: -r deploy/requirements.txt pytest==9.2.0
+          python -m pip check
+      - name: Verify native CPU runtime
+        run: |
+          python - <<'PY'
+          import importlib.metadata as metadata
+          import platform
+          import app
+          import torch
+          import xgboost
+
+          assert platform.system() == "Linux" and platform.machine() == "x86_64"
+          assert torch.version.cuda is None
+          assert not xgboost.build_info()["USE_CUDA"]
+          assert metadata.version("xgboost-cpu") == "3.4.1"
+          packages = {dist.metadata["Name"].lower().replace("_", "-") for dist in metadata.distributions()}
+          assert "xgboost" not in packages
+          assert not any(name.startswith(("nvidia-", "cuda-")) for name in packages)
+          PY
+      - name: Offline contracts (no project binaries)
+        run: |
+          python -m pytest -q tests/test_portfolio_provision.py tests/test_grounded.py tests/test_gemini.py +            tests/test_gemini_quota.py -k 'not combined_retains_real_ml_on_gemini_failure'
+          node --test tests/ui_request_lifecycle.mjs
