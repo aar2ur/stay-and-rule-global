@@ -1,0 +1,62 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter and local tooling
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets.toml
+secrets.local.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local portfolio provisioning and backup archives
+/.portfolio-*/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz
+*.7z
+*.rar
+*.bak
+
+# Generated models, datasets, and experiment outputs
+models/*
+!models/.gitkeep
+!models/*.metadata.json
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# RAG model weights, HF cache, SQLite/NumPy index and staging stay under this ignored root.
+# Keep the reproducibility reports and dependency lock outside the generated root.
+reports/evaluation_results/*
+!reports/evaluation_results/.gitkeep
+
+# Original Colab result archive contains a binary model; keep it local.
+/notebooks/nlp_colab_results.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/*.code-workspace
+*.log

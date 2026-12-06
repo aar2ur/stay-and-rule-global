@@ -1,0 +1,7 @@
+# Preserve the original execution evidence bytes even with core.autocrlf=true.
+/documents/.gitattributes -text
+/notebooks/nlp_experiments_colab_executed.ipynb -text
+/reports/nlp_colab/** -text
+
+# The cloud lookup verifies the exact corpus bytes on every platform.
+/cloud_corpus/v1.json text eol=lf

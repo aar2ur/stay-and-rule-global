@@ -1,0 +1,44 @@
+# Inert unless explicitly copied into .github/workflows on the reviewed clean
+# release commit. Push the validation tag only after separate CI approval.
+name: Portfolio Linux CPU smoke
+on:
+  push:
+    tags: [portfolio-linux-v1]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      PIP_NO_CACHE_DIR: "1"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+      GEMINI_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Check source-only tree
+        run: |
+          test ! -e documents
+          test ! -e notebooks
+          test ! -e data/raw
+          test ! -e models
+          test ! -e data/processed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --only-binary=:all: -r deploy/requirements.txt
+          python -m pip check
+      - name: Fetch only the pinned public E5 release
+        env:
+          HF_HUB_OFFLINE: "0"
+          TRANSFORMERS_OFFLINE: "0"
+        run: |
+          python -c 'from pathlib import Path; from rag.embeddings import download_model; import sys; download_model(Path(sys.argv[1]))' "$RUNNER_TEMP/e5-small"
+      - name: Native CPU, offline E5 and synthetic workflows
+        run: python -m deploy.linux_smoke "$RUNNER_TEMP/e5-small" "$RUNNER_TEMP/cloud-index"

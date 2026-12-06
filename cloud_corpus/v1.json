@@ -1,0 +1,372 @@
+{
+  "version": "cloud-v1",
+  "reviewed_at": "2026-12-06",
+  "review_expires_at": "2027-01-05",
+  "permissions": {
+    "storage": true,
+    "display": true,
+    "external_processing": false
+  },
+  "sources": {
+    "euvisa": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+      "publisher": "European Union",
+      "title": "Regulation (EU) 2018/1806 (consolidated text)",
+      "basis": "Independently worded legal facts with attribution; EUR-Lex reuse notice: https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+    },
+    "borders": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/399",
+      "publisher": "European Union",
+      "title": "Schengen Borders Code",
+      "basis": "Independently worded legal facts with attribution; EUR-Lex reuse notice: https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+    },
+    "france": {
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042777189",
+      "publisher": "French Republic",
+      "title": "CESEDA, Article L313-1",
+      "basis": "Only independently worded factual propositions and official links are retained. No official wording, translation, image, or source snapshot is stored or displayed."
+    },
+    "kgfr": {
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/conseils-aux-voyageurs-entree-sejour",
+      "publisher": "France Diplomatie",
+      "title": "Kyrgyzstan: entry and stay",
+      "basis": "Only independently worded factual propositions and official links are retained. No official wording, translation, image, or source snapshot is stored or displayed. See also Licence Ouverte 2.0 and exceptions: https://www.diplomatie.gouv.fr/fr/mentions-legales"
+    },
+    "trvisa": {
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "publisher": "Türkiye Ministry of Foreign Affairs",
+      "title": "Visa information by citizenship",
+      "basis": "Only independently worded factual propositions and official links are retained. No official wording, translation, image, or source snapshot is stored or displayed."
+    },
+    "trgeneral": {
+      "url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+      "publisher": "Türkiye Ministry of Foreign Affairs",
+      "title": "General visa information",
+      "basis": "Only independently worded factual propositions and official links are retained. No official wording, translation, image, or source snapshot is stored or displayed."
+    },
+    "trpassport": {
+      "url": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa",
+      "publisher": "Türkiye Ministry of Foreign Affairs",
+      "title": "Passport validity and Law No. 6458",
+      "basis": "Only independently worded factual propositions and official links are retained. No official wording, translation, image, or source snapshot is stored or displayed."
+    },
+    "thaiuz": {
+      "url": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?page=5d843dbc15e39c1abc005882",
+      "publisher": "Royal Thai Embassy in Moscow",
+      "title": "Revised Thai visa measures: Uzbekistan",
+      "basis": "Only independently worded factual propositions and official links are retained. No official wording, translation, image, or source snapshot is stored or displayed."
+    },
+    "thai38": {
+      "url": "https://test.immigration.go.th/?page_id=2577",
+      "publisher": "Thailand Immigration Bureau",
+      "title": "Immigration Act, Section 38",
+      "basis": "Only independently worded factual propositions and official links are retained. No official wording, translation, image, or source snapshot is stored or displayed."
+    }
+  },
+  "claims": [
+    {
+      "id": "fra-selected-visa-required",
+      "source": "euvisa",
+      "section": "Article 3(1), Annex I; exceptions in Articles 4 and 6",
+      "citizenships": [
+        "KGZ",
+        "THA",
+        "IND"
+      ],
+      "topics": [
+        "visa_requirements"
+      ],
+      "summary": "For short tourist travel to European France, an ordinary passport from Kyrgyzstan, Thailand or India generally requires a visa under Article 3 because those countries appear in Annex I.",
+      "conditions": [
+        "Short tourism in European France on an ordinary passport."
+      ],
+      "exceptions": [
+        "Residence or free-movement rights and special travel documents require separate assessment."
+      ],
+      "unsupported_cases": [
+        "Long stays, work and travel outside the verified Schengen destination."
+      ]
+    },
+    {
+      "id": "fra-eu-passport",
+      "source": "borders",
+      "section": "Article 6(1)(a)",
+      "citizenships": [
+        "KGZ",
+        "THA",
+        "IND",
+        "USA",
+        "GBR"
+      ],
+      "topics": [
+        "passport_validity"
+      ],
+      "summary": "For a short Schengen visit to European France, the travel document generally needs to have been issued less than 10 years before entry and remain valid for 3 months beyond the planned departure.",
+      "conditions": [
+        "Short tourism in European France on an ordinary passport."
+      ],
+      "exceptions": [
+        "An emergency can justify waiving the remaining-validity criterion; this application does not decide an exception."
+      ],
+      "unsupported_cases": [
+        "Long stays, work and travel outside the verified Schengen destination."
+      ]
+    },
+    {
+      "id": "fra-eu-stay",
+      "source": "borders",
+      "section": "Article 6(1)–(2)",
+      "citizenships": [
+        "KGZ",
+        "THA",
+        "IND",
+        "USA",
+        "GBR"
+      ],
+      "topics": [
+        "permitted_stay"
+      ],
+      "summary": "A short visit to European France counts towards a shared Schengen limit of 90 days. Work out the limit by looking back 180 days on each proposed day of the visit.",
+      "conditions": [
+        "Include prior Schengen visits, not just time spent in this destination."
+      ],
+      "exceptions": [
+        "Periods authorised by a residence permit or long-stay visa are not counted under this short-stay rule."
+      ],
+      "unsupported_cases": [
+        "Individual remaining allowance without a complete stay history."
+      ]
+    },
+    {
+      "id": "prt-selected-visa-required",
+      "source": "euvisa",
+      "section": "Article 3(1), Annex I; exceptions in Articles 4 and 6",
+      "citizenships": [
+        "KGZ",
+        "THA",
+        "IND"
+      ],
+      "topics": [
+        "visa_requirements"
+      ],
+      "summary": "For short tourist travel to Portugal, an ordinary passport from Kyrgyzstan, Thailand or India generally requires a visa under Article 3 because those countries appear in Annex I.",
+      "conditions": [
+        "Short tourism in Portugal on an ordinary passport."
+      ],
+      "exceptions": [
+        "Residence or free-movement rights and special travel documents require separate assessment."
+      ],
+      "unsupported_cases": [
+        "Long stays, work and travel outside the verified Schengen destination."
+      ]
+    },
+    {
+      "id": "prt-eu-passport",
+      "source": "borders",
+      "section": "Article 6(1)(a)",
+      "citizenships": [
+        "KGZ",
+        "THA",
+        "IND",
+        "USA",
+        "GBR"
+      ],
+      "topics": [
+        "passport_validity"
+      ],
+      "summary": "For a short Schengen visit to Portugal, the travel document generally needs to have been issued less than 10 years before entry and remain valid for 3 months beyond the planned departure.",
+      "conditions": [
+        "Short tourism in Portugal on an ordinary passport."
+      ],
+      "exceptions": [
+        "An emergency can justify waiving the remaining-validity criterion; this application does not decide an exception."
+      ],
+      "unsupported_cases": [
+        "Long stays, work and travel outside the verified Schengen destination."
+      ]
+    },
+    {
+      "id": "prt-eu-stay",
+      "source": "borders",
+      "section": "Article 6(1)–(2)",
+      "citizenships": [
+        "KGZ",
+        "THA",
+        "IND",
+        "USA",
+        "GBR"
+      ],
+      "topics": [
+        "permitted_stay"
+      ],
+      "summary": "A short visit to Portugal counts towards a shared Schengen limit of 90 days. Work out the limit by looking back 180 days on each proposed day of the visit.",
+      "conditions": [
+        "Include prior Schengen visits, not just time spent in this destination."
+      ],
+      "exceptions": [
+        "Periods authorised by a residence permit or long-stay visa are not counted under this short-stay rule."
+      ],
+      "unsupported_cases": [
+        "Individual remaining allowance without a complete stay history."
+      ]
+    },
+    {
+      "id": "fra-accommodation-entry",
+      "source": "france",
+      "section": "CESEDA L313-1; private or family visits",
+      "citizenships": [
+        "KGZ",
+        "THA",
+        "IND",
+        "USA",
+        "GBR"
+      ],
+      "topics": [
+        "accommodation"
+      ],
+      "summary": "For a private or family stay in France lasting no more than 3 months, the ordinary rule calls for a host-signed accommodation certificate. This is not a blanket certificate requirement for hotel guests.",
+      "conditions": [
+        "This rule concerns accommodation with a private host."
+      ],
+      "exceptions": [
+        "Check the statutory exceptions separately."
+      ],
+      "unsupported_cases": [
+        "Whether a specific host or traveller qualifies for an exception."
+      ]
+    },
+    {
+      "id": "kgz-fra-tourist-stay",
+      "source": "kgfr",
+      "section": "Entry and stay: visa exemption",
+      "citizenships": [
+        "FRA"
+      ],
+      "topics": [
+        "visa_exemptions"
+      ],
+      "summary": "For French visitors, the consular guidance describes visa-free tourism in Kyrgyzstan for up to 30 days. A French tourist who has used 30 days must spend the next 30 days outside the country before returning visa-free.",
+      "conditions": [
+        "Ordinary French passport and short tourism."
+      ],
+      "exceptions": [
+        "A separate status or visa requires its own assessment."
+      ],
+      "unsupported_cases": [
+        "Other citizenships and longer stays."
+      ]
+    },
+    {
+      "id": "tur-tourism-visa-exemptions",
+      "source": "trvisa",
+      "section": "Entries for Kyrgyzstan, France and Portugal",
+      "citizenships": [
+        "KGZ",
+        "FRA",
+        "PRT"
+      ],
+      "topics": [
+        "visa_exemptions"
+      ],
+      "summary": "Türkiye lists a visa exemption for ordinary passport holders from Kyrgyzstan, France and Portugal on short visits. The stated maximum is 90 days, subject to the overall 90 days in 180 rule.",
+      "conditions": [
+        "Earlier visits count against the overall short-stay limit."
+      ],
+      "exceptions": [
+        "Check any purpose or passport category outside ordinary tourism separately."
+      ],
+      "unsupported_cases": [
+        "Personal remaining allowance and paid work."
+      ],
+      "supporting_sources": [
+        "trgeneral"
+      ]
+    },
+    {
+      "id": "tur-india-conditional-evisa",
+      "source": "trvisa",
+      "section": "Entry for India",
+      "citizenships": [
+        "IND"
+      ],
+      "topics": [
+        "visa_requirements"
+      ],
+      "summary": "An Indian tourist travelling on an ordinary passport needs a visa for Türkiye. A current visa or residence permit from a Schengen country, the US, UK or Ireland may support an application for a single-entry e-Visa valid for one month, if the remaining criteria are met.",
+      "conditions": [
+        "The traveller must satisfy the additional official e-Visa criteria."
+      ],
+      "exceptions": [
+        "Diplomatic passports and other separate routes are outside this determination."
+      ],
+      "unsupported_cases": [
+        "Individual e-Visa qualification."
+      ]
+    },
+    {
+      "id": "tur-passport-general",
+      "source": "trpassport",
+      "section": "Law 6458, Article 7(1)(b), and ministry exceptions",
+      "citizenships": [],
+      "topics": [
+        "passport_validity"
+      ],
+      "summary": "Under the ordinary Turkish rule, add 60 days to the stay authorised by the visa or exemption to determine the required passport validity. The ministry separately recommends 6 months; that recommendation is not the same rule.",
+      "conditions": [
+        "Apply only after excluding a special document route."
+      ],
+      "exceptions": [
+        "ID-card agreements, specially recognised expired passports and official passports can have different rules."
+      ],
+      "unsupported_cases": [
+        "Nationality-specific exceptions and individual eligibility."
+      ],
+      "excluded_citizenships": [
+        "FRA",
+        "PRT"
+      ]
+    },
+    {
+      "id": "tha-uzb-previsa",
+      "source": "thaiuz",
+      "section": "Uzbekistan: ordinary passport measures from 15 September 2026",
+      "citizenships": [
+        "UZB"
+      ],
+      "topics": [
+        "visa_requirements"
+      ],
+      "summary": "From 15 September 2026 an Uzbek tourist using an ordinary passport needs a visa arranged before travel to Thailand. For this passport, the revised scheme does not offer visa-free entry or visa on arrival.",
+      "conditions": [
+        "Entry on or after the effective date."
+      ],
+      "exceptions": [
+        "Other document types or citizenships must be checked independently."
+      ],
+      "unsupported_cases": [
+        "Routes before the effective date and individual visa approval."
+      ],
+      "effective_from": "2026-09-15"
+    },
+    {
+      "id": "tha-tm30-host",
+      "source": "thai38",
+      "section": "Immigration Act, Section 38",
+      "citizenships": [],
+      "topics": [
+        "registration",
+        "accommodation"
+      ],
+      "summary": "Thai accommodation reporting under Section 38 is the host or lodging operator's duty, not a general filing obligation on the tourist. The reporting clock is 24 hours from the guest taking up accommodation.",
+      "conditions": [
+        "The guest has been permitted a temporary stay."
+      ],
+      "exceptions": [
+        "If a local immigration office is unavailable, the statute provides for reporting to local police."
+      ],
+      "unsupported_cases": [
+        "Specific electronic filing steps or penalties."
+      ]
+    }
+  ]
+}
