@@ -1,0 +1,67 @@
+# Inert draft. Install on release/portfolio and push the new tag only after approval.
+name: Portfolio full artifact Linux validation
+on:
+  push:
+    tags: [portfolio-full-linux-v1]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.repository == 'aar2ur/stay-and-rule-global'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      GEMINI_API_KEY: ""
+      PIP_NO_CACHE_DIR: "1"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Confirm a clean source-only checkout
+        shell: bash
+        run: |
+          test ! -e documents
+          test ! -e notebooks
+          test ! -e data/raw
+          test ! -e models
+          test ! -e data/processed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install production CPU dependencies
+        run: |
+          python -m pip install --retries 0 --only-binary=:all: -r deploy/requirements.txt
+          python -m pip check
+      - name: Provision and verify the approved private archive
+        env:
+          PORTFOLIO_GITHUB_REPOSITORY: aar2ur/stay-and-rule-global
+          PORTFOLIO_GITHUB_ASSET_ID: "841275910"
+          PORTFOLIO_BUNDLE_SHA256: d24409de1e89d16603379d8d8457ea1ee6a011f2f1961731a5dabcc179b6dd08
+          PORTFOLIO_GITHUB_READ_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import resource
+          from time import perf_counter
+          from deploy.provision import ProvisionError, provision
+
+          started = perf_counter()
+          try:
+              provision(*(os.environ[name] for name in (
+                  "PORTFOLIO_GITHUB_REPOSITORY", "PORTFOLIO_GITHUB_ASSET_ID",
+                  "PORTFOLIO_GITHUB_READ_TOKEN", "PORTFOLIO_BUNDLE_SHA256",
+              )), include_sentiment=True)
+          except (KeyError, OSError, ProvisionError):
+              raise SystemExit("Verified private asset provisioning failed; no retry performed.") from None
+          print(json.dumps({
+              "cold_provision_seconds": round(perf_counter() - started, 3),
+              "provision_peak_process_rss_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 2),
+          }))
+          PY
+      - name: Exercise four workflows and measure native process latency and RSS
+        run: python -m deploy.full_artifact_smoke
