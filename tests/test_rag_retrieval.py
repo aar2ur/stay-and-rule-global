@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 import sqlite3
+import importlib.metadata
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -15,6 +16,17 @@ from rag.index import LocalIndex, build_index, digest, load_records, make_chunks
 from rag.retrieval import Retriever, TravelerProfile, applicability, stable_rank
 
 TODAY = date(2026, 12, 2)
+
+
+@pytest.fixture(autouse=True)
+def synthetic_dependency_metadata_without_embedding_stack(monkeypatch):
+    """FakeEncoder indexes do not certify a real E5 installation."""
+    try:
+        importlib.metadata.version("sentence-transformers")
+        importlib.metadata.version("torch")
+        importlib.metadata.version("transformers")
+    except importlib.metadata.PackageNotFoundError:
+        monkeypatch.setattr("rag.index.dependency_versions", lambda: {"synthetic_test_environment": "1"})
 
 
 class FakeEncoder:

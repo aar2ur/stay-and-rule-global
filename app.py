@@ -7,6 +7,7 @@ from base64 import b64encode
 from datetime import date, timedelta
 from html import escape
 from pathlib import Path
+from secrets import token_urlsafe
 from string import Template
 
 import streamlit as st
@@ -16,8 +17,10 @@ from ml.predict import (
     load_model, predict_adr, validate_model_input,
 )
 from ml.price_adjustment import SUPPORTED_COUNTRIES, validate_country
-from nlp.sentiment import load_sentiment_model, predict_sentiment, review_input_status
+from nlp.sentiment import InvalidReviewBatch, analyze_reviews, load_sentiment_model, predict_sentiment, review_input_status
 import rag.grounded as grounded
+from rag.provider_config import read_settings
+from rag.quota import SESSION
 
 UI_PATH = Path(__file__).resolve().parent / "ui"
 COMPONENT_KEY = "stay_rule_forms"
@@ -66,7 +69,11 @@ def get_rag_service():
     """Load the approved Phase 6B service once, only after a valid RAG request."""
     config_path = Path(__file__).resolve().parent / "rag" / "generation_config_phase6b.json"
     grounded.CONFIG = json.loads(config_path.read_text(encoding="utf-8"))
-    return grounded.get_default_service()
+    try:
+        secrets = st.secrets.to_dict()
+    except FileNotFoundError:
+        secrets = {}
+    return grounded.get_default_service(read_settings(secrets))
 
 
 @st.cache_data
@@ -212,11 +219,23 @@ def review_result(fields):
     return {**result, "label": SENTIMENT_NAMES.get(result["label"])}
 
 
+def review_batch_result(fields):
+    try:
+        return analyze_reviews(fields["reviews"], model_loader=get_sentiment_model)
+    except InvalidReviewBatch:
+        return {"error_type": "input"}
+    except Exception:
+        return {"error_type": "model"}
+
+
 def _rag_request(fields):
-    # Standalone RAG uses start_date; Combined uses check_in_date for both
-    # the historical ML estimate and the requested travel-date evidence check.
+    # Both workflows use the same requested regulatory interval.
     raw_date = fields.get("start_date") or fields.get("check_in_date") or None
     start_date = date.fromisoformat(raw_date) if raw_date else None
+    raw_end = fields.get("end_date") or fields.get("check_out_date") or None
+    end_date = date.fromisoformat(raw_end) if raw_end else None
+    if fields.get("check_in_date") and end_date and end_date <= start_date:
+        raise ValueError("check-out date must be later than check-in date")
     duration = fields.get("duration_days") or None
     return grounded.RAGRequest(
         RAG_COUNTRY_CODES.get(fields.get("destination") or fields.get("country"), fields.get("destination") or fields.get("country")),
@@ -226,6 +245,7 @@ def _rag_request(fields):
         fields.get("purpose") or "tourism",
         fields.get("language") or "en",
         start_date=start_date,
+        end_date=end_date,
         duration_days=int(duration) if duration else None,
         additional_info={"lodging_type": fields.get("lodging_type")} if fields.get("lodging_type") else {},
     )
@@ -237,7 +257,8 @@ def rag_result(fields):
         request = _rag_request(fields)
     except (TypeError, ValueError, OverflowError):
         return {"status": "clarification_required", "reason": "invalid_traveler_information",
-                "answer": "Please check the destination, citizenship, dates and question.", "citations": [],
+                "answer": ("Проверьте направление, гражданство, даты и вопрос." if fields.get("language") == "ru"
+                           else "Please check the destination, citizenship, dates and question."), "citations": [],
                 "supporting_evidence": [], "missing_information": ["travel_dates"],
                 "applicable_limitations": [], "runtime": {"attempts": 0}}
     status, reason, missing = grounded.preflight(request)
@@ -245,15 +266,33 @@ def rag_result(fields):
         return grounded.infer(request)
     try:
         return grounded.infer(request, service=get_rag_service())
-    except Exception:
-        return {"status": "service_error", "reason": "local_rag_service_unavailable",
-                "answer": "The local RAG service is unavailable. The accommodation estimate remains available.",
+    except Exception as error:
+        reason = error.code if isinstance(error, grounded.GenerationError) else "rag_service_unavailable"
+        return {"status": "service_error", "reason": reason,
+                "answer": grounded.guidance_error_text(reason, request.language,
+                    "Справка о правилах въезда недоступна." if request.language == "ru"
+                    else "Regulatory guidance is unavailable."),
+                "travel_start_date": str(request.start_date) if request.start_date else None,
+                "travel_end_date": str(request.end_date) if request.end_date else None,
                 "citations": [], "supporting_evidence": [], "missing_information": [],
                 "applicable_limitations": [], "runtime": {"attempts": 0}}
 
 
 def combined_result(fields):
-    price = price_result(fields)
+    # Regulatory dates are independent of the booking form's 0–709 day range.
+    # Validate the range on the server rather than clamping or fabricating lead time.
+    try:
+        if fields.get("check_in_date"):
+            override = str(fields.get("lead_time_override", "")).strip()
+            lead = float(override) if override else (_local_date(fields["check_in_date"], "check_in_date") - date.today()).days
+            if not 0 <= lead <= 709 or lead % 1:
+                raise ValueError("Booking lead time out of range")
+    except (TypeError, ValueError, OverflowError):
+        price = {"error": ("Для оценки проживания укажите срок бронирования от 0 до 709 дней."
+                           if fields.get("language") == "ru" else "The accommodation estimate requires a booking lead time of 0 to 709 days."),
+                 "error_type": "input"}
+    else:
+        price = price_result(fields)
     try:
         rag = rag_result(fields)
     except Exception:
@@ -279,11 +318,20 @@ def handle_submit():
     if kind == "price":
         result = price_result(fields)
     elif kind == "review":
-        result = review_result(fields)
-    elif kind == "rag":
-        result = rag_result(fields)
+        if event.get("id") and st.session_state.ui_results.get(kind, {}).get("request_id") == event["id"]:
+            return
+        result = review_batch_result(fields) if "reviews" in fields else review_result(fields)
     else:
-        result = combined_result(fields)
+        request_id = event.get("id")
+        if request_id and st.session_state.ui_results.get(kind, {}).get("request_id") == request_id:
+            return
+        # A browser payload never assigns its own quota identity.
+        session_id = st.session_state.setdefault("_gemini_quota_session", token_urlsafe(24))
+        scope = SESSION.set(session_id)
+        try:
+            result = rag_result(fields) if kind == "rag" else combined_result(fields)
+        finally:
+            SESSION.reset(scope)
     st.session_state.ui_results[kind] = {"request_id": event.get("id"), **result}
 
 

@@ -11,12 +11,13 @@ from dataclasses import dataclass
 import httpx
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError, ValidationError
+from rag.generation import ChatResult, GenerationError
 
 
-class LMStudioError(RuntimeError):
+class LMStudioError(GenerationError):
     """Stable application codes without exposing arbitrary server response bodies."""
     def __init__(self, code: str, message: str, *, retryable: bool = False, status_code: int | None = None):
-        super().__init__(message)
+        super().__init__(code, message, retryable=retryable, status_code=status_code)
         self.code, self.retryable, self.status_code = code, retryable, status_code
 
     def as_dict(self) -> dict:
@@ -65,16 +66,6 @@ class LMStudioConfig:
                    temperature=float(os.getenv("LMSTUDIO_TEMPERATURE", "0")),
                    max_tokens=int(os.getenv("LMSTUDIO_MAX_TOKENS", "256")),
                    timeout_seconds=float(os.getenv("LMSTUDIO_TIMEOUT_SECONDS", "90")))
-
-
-@dataclass(frozen=True)
-class ChatResult:
-    model: str
-    content: str
-    finish_reason: str
-    usage: dict
-    elapsed_seconds: float
-    structured: dict | list | None = None
 
 
 def check_schema(schema: dict) -> None:

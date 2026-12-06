@@ -11,7 +11,7 @@ from rag.retrieval import Retriever, TravelerProfile
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["download-model", "build", "search"])
+    parser.add_argument("command", choices=["download-model", "build", "verify", "search"])
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX)
     parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today())
@@ -29,6 +29,8 @@ def main():
         result = download_model(args.model)
     elif args.command == "build":
         result = build_index(args.index, E5Encoder(args.model), as_of=args.as_of)
+    elif args.command == "verify":
+        result = LocalIndex(args.index).manifest
     else:
         index = LocalIndex(args.index)
         encoder = E5Encoder(args.model) if args.method == "dense" else None

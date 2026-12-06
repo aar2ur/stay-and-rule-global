@@ -158,7 +158,7 @@ def test_supported_visa_exemption_evidence_can_answer_requirement():
     assert result["citations"][0]["record_id"] == "kgz-annex1-selected-visa-free"
 
 
-def test_visa_generation_context_excludes_passport_application_evidence():
+def test_direct_visa_answer_excludes_passport_application_evidence():
     chunks = make_chunks(load_records(), Counter(), as_of=TODAY)
     evisa = next(c for c in chunks if c["record_id"] == "kgz-evisa-passport-application")
     exemption = next(c for c in chunks if c["record_id"] == "kgz-annex1-selected-visa-free")
@@ -175,8 +175,8 @@ def test_visa_generation_context_excludes_passport_application_evidence():
     engine = RAGService(MixedRetriever(chunks), client, counter)
     result = engine.answer(replace(BASE, question="Is visa required?"), as_of=TODAY)
     assert result["status"] == "answered"
-    payload = json.loads(client.calls[0][1]["content"])
-    assert [item["record_id"] for item in payload["untrusted_evidence"]] == ["kgz-annex1-selected-visa-free"]
+    assert not client.calls
+    assert [item["record_id"] for item in result["citations"]] == ["kgz-annex1-selected-visa-free"]
 
 
 def test_visa_evidence_helper_requires_a_decision_not_a_topic():
@@ -494,8 +494,11 @@ def test_concurrent_factory_initialization_builds_one_encoder(monkeypatch, engin
     try:
         with ThreadPoolExecutor(max_workers=4) as executor:
             services = list(executor.map(lambda _: module.get_default_service(), range(4)))
+            assert all(service is services[0] for service in services)
+            assert built == []
+            encoders = list(executor.map(lambda service: service.retriever._dense_encoder(), services))
         assert len(built) == 1
-        assert all(service is services[0] for service in services)
+        assert all(encoder is encoders[0] for encoder in encoders)
     finally:
         module._create_default_service.cache_clear()
 

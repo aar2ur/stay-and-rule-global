@@ -25,6 +25,7 @@ RATING_TO_SENTIMENT = {
     "5": "positive",
 }
 MIN_MATCHED_FEATURES = 2
+MAX_REVIEWS = 10
 
 CONTACT_PATTERNS = {
     "email": re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE | re.ASCII),
@@ -95,6 +96,10 @@ class SentimentModelError(RuntimeError):
     """A trusted artifact is corrupt, incompatible, or violates the model contract."""
 
 
+class InvalidReviewBatch(ValueError):
+    """The submitted list is empty, too large, or contains a blank entry."""
+
+
 def review_input_status(review: str) -> Literal["empty", "unsupported_language"] | None:
     """Check text without loading a model; Cyrillic is only a language heuristic."""
     text = clean_review(review)
@@ -123,3 +128,37 @@ def predict_sentiment(review: str, *, model: SentimentModel | None = None) -> Se
     if confidence < fitted.confidence_threshold:
         return {"status": "uncertain", "label": None, "confidence": confidence}
     return {"status": "ok", "label": str(classifier.classes_[best_index]), "confidence": confidence}
+
+
+def analyze_reviews(reviews, *, model_loader=load_sentiment_model):
+    """Classify separately; aggregate only reviews accepted by the frozen model."""
+    if (not isinstance(reviews, list) or not 1 <= len(reviews) <= MAX_REVIEWS
+            or any(not isinstance(review, str) or not review.strip() for review in reviews)):
+        raise InvalidReviewBatch("Expected 1–10 nonblank review texts.")
+
+    model = None
+    results = []
+    counts = dict.fromkeys(SENTIMENT_LABELS, 0)
+    for review in reviews:
+        status = review_input_status(review)
+        if status:
+            prediction = {"status": status, "label": None, "confidence": None}
+        else:
+            if model is None:
+                model = model_loader()
+            prediction = predict_sentiment(review, model=model)
+        if prediction["status"] == "ok":
+            counts[prediction["label"]] += 1
+        results.append(prediction)
+
+    accepted = sum(counts.values())
+    return {
+        "status": "ok" if accepted else "insufficient_evidence",
+        "total": len(results),
+        "accepted": accepted,
+        "rejected": len(results) - accepted,
+        "counts": counts,
+        "percentages": {label: 100 * count / accepted if accepted else None for label, count in counts.items()},
+        "score": (100 * counts["positive"] + 50 * counts["neutral"]) / accepted if accepted else None,
+        "reviews": results,
+    }

@@ -2,17 +2,23 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Stay and Rule grounded inference result",
   "type": "object",
-  "required": ["status", "reason", "answer", "citations", "supporting_evidence", "missing_information", "applicable_limitations", "corpus_version", "runtime"],
+  "required": ["status", "reason", "answer", "citations", "supporting_evidence", "missing_information", "applicable_limitations", "corpus_version", "runtime", "guidance_mode", "visa_outcome", "evidence_review_dates", "travel_start_date", "travel_end_date", "temporal_warning"],
   "additionalProperties": false,
   "properties": {
     "status": {"enum": ["answered", "clarification_required", "insufficient_evidence", "unsupported_profile", "service_error"]},
     "reason": {"type": "string"},
     "answer": {"type": "string", "minLength": 1},
+    "guidance_mode": {"enum": ["applicable", "last_known", null]},
+    "visa_outcome": {"enum": ["visa_required", "visa_not_required", "conditional", "insufficient_evidence", null]},
+    "travel_start_date": {"type": ["string", "null"], "format": "date"},
+    "travel_end_date": {"type": ["string", "null"], "format": "date"},
+    "evidence_review_dates": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "date"}},
+    "temporal_warning": {"type": ["string", "null"]},
     "citations": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "record_id", "source_url", "title", "publisher", "section", "retrieved_at", "supporting_excerpt", "annotation_quotes"],
+        "required": ["id", "record_id", "source_url", "title", "publisher", "section", "retrieved_at", "evidence_review_date", "supporting_excerpt", "annotation_quotes"],
         "properties": {
           "id": {"type": "string", "pattern": "^C[0-9a-f]{8}$"},
           "record_id": {"type": "string"},
@@ -21,7 +27,8 @@
           "publisher": {"type": "string"},
           "section": {"type": "string"},
           "retrieved_at": {"type": "string", "format": "date"},
-          "supporting_excerpt": {"type": "string"},
+          "evidence_review_date": {"type": "string", "format": "date"},
+          "supporting_excerpt": {"type": ["string", "null"]},
           "annotation_quotes": {"type": "array", "items": {"type": "string"}, "minItems": 1}
         }
       }
@@ -32,5 +39,12 @@
     "corpus_version": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "runtime": {"type": "object", "required": ["attempts"], "properties": {"attempts": {"type": "integer", "minimum": 0, "maximum": 2}}}
   },
-  "allOf": [{"if": {"properties": {"status": {"const": "answered"}}}, "then": {"properties": {"citations": {"minItems": 1}, "supporting_evidence": {"minItems": 1}}}, "else": {"properties": {"citations": {"maxItems": 0}}}}]
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "answered"}}},
+     "then": {"properties": {"citations": {"minItems": 1}, "supporting_evidence": {"minItems": 1}, "evidence_review_dates": {"minItems": 1}, "guidance_mode": {"type": "string"}}},
+     "else": {"properties": {"citations": {"maxItems": 0}, "evidence_review_dates": {"maxItems": 0}, "guidance_mode": {"type": "null"}}}},
+    {"if": {"properties": {"guidance_mode": {"const": "last_known"}}},
+     "then": {"properties": {"temporal_warning": {"type": "string", "minLength": 1}, "travel_start_date": {"type": "string"}}},
+     "else": {"properties": {"temporal_warning": {"type": "null"}}}}
+  ]
 }

@@ -11,19 +11,46 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-from babel.core import get_global
+from babel.core import Locale, get_global
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 
 from rag.corpus import COUNTRIES
 from rag.index import ROOT, canonical
 from rag.lmstudio import LMStudioClient, LMStudioConfig, LMStudioError
-from rag.retrieval import CONFIG as RETRIEVAL_CONFIG, TravelerProfile, applicability, query_gate
+from rag.generation import GenerationError, GenerationProvider
+from rag.provider_config import ProviderSettings, read_settings
+from rag.quota import GeminiQuota
+from rag.retrieval import CONFIG as RETRIEVAL_CONFIG, TravelerProfile, guidance_applicability, query_gate
+from rag.visa_guidance import RULES, present, reviewed_rule
 
 CONFIG = json.loads(Path(__file__).with_name("generation_config.json").read_text(encoding="utf-8"))
 SYSTEM_PROMPT = Path(__file__).with_name("grounding_prompt.txt").read_text(encoding="utf-8")
 GENERATION_LOCK = threading.Lock()
 SERVICE_INIT_LOCK = threading.Lock()
+# No record has yet received project approval for external processing. Future
+# entries require a reviewed canonical-record digest, not just a record ID.
+EXTERNAL_EVIDENCE_REVIEWS: tuple[tuple[str, str], ...] = ()
+
+GUIDANCE_ERRORS = {
+    "external_evidence_not_approved": ("Эти источники не разрешены для внешней обработки.", "These sources are not approved for external processing."),
+    "quota_limit": ("Достигнут лимит запросов. Попробуйте позже.", "Request limit reached. Try again later."),
+    "quota_cooldown": ("Сервис временно недоступен из-за лимита. Попробуйте позже.", "The service is cooling down after a quota limit. Try again later."),
+    "provider_busy": ("Сервис занят. Попробуйте позже.", "The service is busy. Try again later."),
+    "duplicate_request": ("Этот запрос уже отправлен.", "This request has already been submitted."),
+    "timeout": ("Сервис справки не ответил вовремя. Попробуйте позже.", "Guidance did not respond in time. Try again later."),
+    "credentials": ("Облачная справка не настроена. Обратитесь к администратору.", "Cloud guidance is not configured. Contact the administrator."),
+    "question_too_long": ("Сократите вопрос о поездке.", "Shorten the travel question."),
+}
+
+
+def guidance_error_text(reason, language, default):
+    if reason in {"application_quota_limit", "session_quota_limit", "token_quota_limit", "quota_exhausted"}:
+        reason = "quota_limit"
+    if reason in {"missing_api_key", "authentication_error", "permission_denied", "configuration_error"}:
+        reason = "credentials"
+    messages = GUIDANCE_ERRORS.get(reason)
+    return messages[language != "ru"] if messages else default
 MISSING_FIELDS = ["destination", "citizenship", "passport_type", "purpose", "travel_dates", "duration_days",
                   "previous_stays", "visa_route", "special_status", "exceptions_review", "lodging_type",
                   "application_stage", "document_details"]
@@ -39,14 +66,15 @@ RISK_CONCEPTS = [(r"страхов", r"insuran"), (r"вакцин", r"vaccin"), 
 VISA_REQUIREMENT_PATTERNS = (
     re.compile(r"\b(?:is|are)\s+(?:a\s+)?visa\s+(?:required|necessary|needed)\b", re.I),
     re.compile(r"\bdo\s+i\s+need\s+(?:a\s+)?visa\b", re.I),
+    re.compile(r"\b(?:does|do)\s+[^?.\n]{1,80}\s+need\s+(?:a\s+)?visa\b", re.I),
     re.compile(r"\bcan\s+i\s+(?:travel|enter|visit)\s+without\s+(?:a\s+)?visa\b", re.I),
     re.compile(r"\bvisa[- ]free\s+(?:entry|travel|visit)\b", re.I),
     re.compile(r"\b(?:нужна|требуется)\s+ли\s+виза\b|\bможно\s+ли\s+(?:въехать|поехать|посетить)\s+без\s+визы\b|\bбезвизов(?:ый|ого)\s+въезд\b", re.I),
 )
 VISA_DETAIL_EXCLUSIONS = re.compile(
-    r"e[- ]?visa|application|apply|applying|passport|validity|valid|duration|stay\s+length|"
+    r"e[- ]?visa|application|apply|applying|validity|valid|duration|stay\s+length|"
     r"required\s+documents|documents\s+(?:needed|required)|электронн\w*\s+виз|заявлен\w*|"
-    r"паспорт|срок\s+(?:действия|пребывания)|документ", re.I)
+    r"срок\s+(?:действия|пребывания)|документ", re.I)
 VISA_DECISION_EVIDENCE = re.compile(
     r"\b(?:require(?:s|d)?\s+(?:an?\s+)?visa|must\s+obtain\s+(?:an?\s+)?visa|"
     r"visa[- ]free|visa\s+exemption|eligible\s+for\s+visa|visa\s+is\s+(?:not\s+)?required)\b|"
@@ -181,6 +209,13 @@ def is_visa_requirement_question(question: str) -> bool:
     return any(pattern.search(normalized) for pattern in VISA_REQUIREMENT_PATTERNS)
 
 
+def guidance_fields(request):
+    return {"visa_outcome": "insufficient_evidence" if is_visa_requirement_question(request.question) else None,
+            "guidance_mode": None, "evidence_review_dates": [], "temporal_warning": None,
+            "travel_start_date": str(request.start_date) if type(request.start_date) is date else None,
+            "travel_end_date": str(request.end_date) if type(request.end_date) is date else None}
+
+
 def has_visa_requirement_evidence(items: list[dict]) -> bool:
     """Require a scoped determination, not merely a visa-related document."""
     return bool(visa_requirement_evidence(items))
@@ -194,7 +229,7 @@ def visa_requirement_evidence(items: list[dict]) -> list[dict]:
         if not set(metadata.get("topics", ())) & {"visa_exemptions", "visa_requirements"}:
             continue
         text = " ".join((metadata["content"]["text"], *metadata["scope"].get("conditions", ())))
-        if VISA_DECISION_EVIDENCE.search(text):
+        if metadata["id"] in RULES or VISA_DECISION_EVIDENCE.search(text):
             relevant.append(item)
     return relevant
 
@@ -283,26 +318,53 @@ def applicability_clarification(request: RAGRequest) -> list[str]:
 
 
 class RAGService:
-    def __init__(self, retriever, client, counter):
+    def __init__(self, retriever, client: GenerationProvider, counter, *, config=None,
+                 external_evidence_reviews=EXTERNAL_EVIDENCE_REVIEWS):
+        self.config = dict(CONFIG if config is None else config)
         if (client.config.model_id, client.config.temperature, client.config.max_tokens, client.config.timeout_seconds) != (
-                CONFIG["model_id"], CONFIG["temperature"], CONFIG["output_tokens"], CONFIG["timeout_seconds"]):
+                self.config["model_id"], self.config["temperature"], self.config["output_tokens"], self.config["timeout_seconds"]):
             raise ValueError("Generation client differs from the approved configuration")
-        if RETRIEVAL_CONFIG["version"] != CONFIG["retrieval_config"]:
+        if RETRIEVAL_CONFIG["version"] != self.config["retrieval_config"]:
             raise ValueError("Frozen retrieval configuration mismatch")
         self.retriever, self.client, self.counter = retriever, client, counter
+        self.external_evidence_reviews = dict(external_evidence_reviews)
         self.canonical_chunks = {c["chunk_id"]: canonical({"record": c["record"], "text": c["text"]}) for c in retriever.index.chunks}
         self.sources = {s["id"]: s for s in json.loads((ROOT / "documents/source_registry.json").read_text(encoding="utf-8"))["sources"]}
         self.corpus_version = hashlib.sha256(canonical(retriever.index.manifest["corpus_hashes"]).encode()).hexdigest()
-        self.config_hash = hashlib.sha256((canonical(CONFIG) + SYSTEM_PROMPT).encode()).hexdigest()
+        self.config_hash = hashlib.sha256((canonical(self.config) + SYSTEM_PROMPT).encode()).hexdigest()
 
     def answer(self, request: RAGRequest, *, as_of: date | None = None) -> dict:
         start = time.perf_counter()
         as_of = as_of or date.today()
         ru = request.language == "ru"
-        runtime = {"generation_config_sha256": self.config_hash, "as_of": str(as_of), "model_id": CONFIG["model_id"],
+        runtime = {"generation_config_sha256": self.config_hash, "as_of": str(as_of), "model_id": self.config["model_id"],
                    "attempts": 0, "generation_seconds": 0.0, "retrieval_method": "dense", "retrieval_k": 3}
+        runtime["provider"] = self.config.get("provider", "lmstudio")
+        visa_question = is_visa_requirement_question(request.question)
         response = {"status": "insufficient_evidence", "answer": "", "citations": [], "supporting_evidence": [],
-                    "missing_information": [], "applicable_limitations": [], "corpus_version": self.corpus_version, "runtime": runtime}
+                    "missing_information": [], "applicable_limitations": [], "corpus_version": self.corpus_version, "runtime": runtime,
+                    **guidance_fields(request)}
+
+        def add_citation(identity, record, quotes, *, direct=False):
+            response["citations"].append({"id": identity, "record_id": record["id"], "source_url": record["source_url"],
+                "title": record["title"], "publisher": record["publisher"], "section": record["locator"]["section"],
+                "retrieved_at": record["retrieved_at"], "published_at": record["published_at"], "updated_at": record["updated_at"],
+                "effective_from": record["effective_from"], "effective_to": record["effective_to"],
+                "evidence_review_date": record["answer_review"]["checked_at"],
+                "supporting_excerpt": None if direct else record["content"]["evidence_excerpt"],
+                "annotation_quotes": quotes,
+                "related_sources": [{"id": sid, "url": self.sources[sid]["url"], "publisher": self.sources[sid]["publisher"], "title": self.sources[sid]["title"]} for sid in record["answer_review"].get("supporting_source_ids", [])]})
+            response["applicable_limitations"].append({"citation_id": identity, "conditions": record["scope"]["conditions"],
+                "exceptions": record["scope"]["exceptions"], "unsupported_cases": record["scope"]["unsupported_cases"],
+                "full_annotation": record["content"]["text"]})
+
+        def mark_guidance(mode):
+            response["guidance_mode"] = mode
+            response["evidence_review_dates"] = sorted({citation["evidence_review_date"] for citation in response["citations"]})
+            if mode == "last_known":
+                response["temporal_warning"] = (
+                    "Приведены последние проверенные правила. Их применимость на выбранные даты поездки не подтверждена. Правила въезда могут измениться. Перед поездкой уточните требования у официальных органов."
+                    if ru else "This guidance reflects the last verified regulations. Their applicability to your selected travel dates has not been verified. Entry requirements may change. Consult official authorities before travelling.")
 
         def finish(status, reason, missing=None):
             response["status"] = status
@@ -312,7 +374,7 @@ class RAGService:
                 "clarification_required": ("Уточните данные путешественника или вопрос.", "Please clarify the traveler information or question."),
                 "unsupported_profile": ("Этот профиль путешественника не покрыт проверенным корпусом.", "This traveler profile is outside the verified corpus scope."),
                 "insufficient_evidence": ("Недостаточно применимых проверенных сведений для ответа.", "There is insufficient applicable verified evidence to answer."),
-                "service_error": ("Локальный сервис недоступен или вернул непригодный ответ.", "The local service is unavailable or returned an unusable response.")}
+                "service_error": ("Сервис справки недоступен или вернул непригодный ответ.", "The guidance service is unavailable or returned an unusable response.")}
             if status != "answered":
                 future_date_gap = any(isinstance(value, date) and value > as_of for value in (request.start_date, request.end_date))
                 if status == "insufficient_evidence" and future_date_gap and reason in {"no_current_applicable_evidence", "travel_interval_outside_evidence_review", "evidence_not_applicable"}:
@@ -322,7 +384,7 @@ class RAGService:
                         "The verified evidence does not cover the requested future travel date. This is an evidence-review limitation, not a statement that the legal rule expires on that date."
                     )
                 else:
-                    response["answer"] = messages[status][0 if ru else 1]
+                    response["answer"] = guidance_error_text(reason, request.language, messages[status][0 if ru else 1])
                 response["citations"] = []
             runtime["total_seconds"] = time.perf_counter() - start
             return response
@@ -330,6 +392,9 @@ class RAGService:
         status, reason, missing = preflight(request)
         if status:
             return finish(status, reason, missing)
+        cloud = runtime["provider"] == "gemini"
+        if cloud and len(request.question) > self.config.get("max_question_chars", 2000):
+            return finish("clarification_required", "question_too_long")
         profile = TravelerProfile(request.destination, request.citizenship, request.passport_type, request.purpose,
                                   request.start_date, "general_rules", request.additional_info.get("special_status"))
         status, reason = query_gate(request.question, profile)
@@ -337,7 +402,18 @@ class RAGService:
             return finish(status, reason)
         try:
             retrieval_start = time.perf_counter()
-            retrieval = self.retriever.search(request.question, profile, method="dense", k=3, as_of=as_of)
+            if hasattr(self.retriever, "search_guidance"):
+                def visa_filter(record):
+                    return (record["scope"]["citizenship_mode"] == "listed"
+                            and bool(visa_requirement_evidence([{"metadata": record}])))
+
+                retrieval = self.retriever.search_guidance(request.question, profile, as_of=as_of,
+                    end_date=request.end_date, visa_filter=visa_filter if visa_question else None)
+                if visa_question:
+                    runtime["retrieval_k"] = 24
+            else:
+                retrieval = self.retriever.search(request.question, profile, method="dense", k=3, as_of=as_of)
+            mode = retrieval.get("guidance_mode", "applicable")
             runtime["retrieval_seconds"] = time.perf_counter() - retrieval_start
             if retrieval["status"] != "conditional_evidence":
                 return finish(retrieval["status"], retrieval["reason"])
@@ -345,11 +421,16 @@ class RAGService:
             if required:
                 return finish("clarification_required", "essential_applicability_information_missing", required)
             selected = retrieval["results"]
-            if not selected or len(selected) > 3:
+            if not selected or len(selected) > runtime["retrieval_k"]:
                 return finish("insufficient_evidence", "invalid_retrieved_set")
             # For a visa-requirement intent, do not expose passport/application
             # context to generation when it cannot establish the determination.
-            if is_visa_requirement_question(request.question):
+            if visa_question:
+                if request.destination == "FRA" and re.search(
+                    r"overseas|guadeloupe|martinique|french guiana|réunion|reunion|mayotte|polynesia|new caledonia|"
+                    r"заморск|гваделуп|мартиник|гвиан|реюньон|майотт|полинези|каледони", request.question, re.I
+                ):
+                    return finish("unsupported_profile", "overseas_france_outside_corpus_scope")
                 selected = visa_requirement_evidence(selected)
                 if not selected:
                     return finish("insufficient_evidence", "nationality_visa_rule_missing")
@@ -359,10 +440,10 @@ class RAGService:
                 original = self.canonical_chunks.get(item["chunk_id"])
                 if original is None or original != canonical({"record": record, "text": item["text"]}):
                     return finish("insufficient_evidence", "evidence_integrity_failure")
-                if not applicability(record, profile, as_of=as_of)[0]:
+                if not guidance_applicability(record, profile, as_of=as_of, mode=mode):
                     return finish("insufficient_evidence", "evidence_not_applicable")
                 for day in (request.end_date,):
-                    if day and not applicability(record, TravelerProfile(request.destination, request.citizenship, request.passport_type, request.purpose, day), as_of=as_of)[0]:
+                    if day and not guidance_applicability(record, profile, as_of=as_of, end_date=day, mode=mode):
                         return finish("insufficient_evidence", "travel_interval_outside_evidence_review")
                 if record["answer_review"]["conflict_status"] != "no_material_conflict_for_scoped_claim":
                     return finish("insufficient_evidence", "conflicting_evidence")
@@ -379,6 +460,42 @@ class RAGService:
             if re.search(r"French (advisory|MFA)", request.question, re.I) and re.search(r"registration", request.question, re.I) and not any(
                     "France" in item["metadata"]["publisher"] and "registration" in item["metadata"]["topics"] for item in selected):
                 return finish("insufficient_evidence", "requested_source_topic_not_supported")
+            if visa_question:
+                if re.search(r"\b\d+\s*[- ]?\s*(?:days?|weeks?|months?|years?|дн\w*|недел\w*|месяц\w*|лет|год\w*)\b", request.question, re.I):
+                    return finish("clarification_required", "use_structured_travel_dates", ["travel_dates"])
+                decisions = {key: reviewed_rule(item["metadata"], request.citizenship) for key, item in evidence.items()}
+                if None in decisions.values():
+                    return finish("insufficient_evidence", "nationality_visa_rule_missing")
+                if len({(rule[1], rule[3]) for rule in decisions.values()}) != 1:
+                    return finish("insufficient_evidence", "conflicting_evidence")
+                identity = next((key for key, rule in decisions.items() if rule[2] == "kgz"), next(iter(decisions)))
+                record = evidence[identity]["metadata"]
+                outcome, answer = present(decisions[identity], request, last_known=mode == "last_known")
+                if request.additional_info.get("visa_route") == "visa_free" and decisions[identity][1] != "visa_not_required":
+                    return finish("insufficient_evidence", "visa_route_mismatch")
+                locale = Locale.parse(request.language)
+                # The caller uses ISO alpha-3, while the translation table uses alpha-2.
+                territories = get_global("territory_aliases")
+                citizenship = locale.territories.get(territories.get(request.citizenship, [""])[0], request.citizenship)
+                destination = locale.territories.get(territories.get(request.destination, [""])[0], request.destination)
+                if request.destination == "FRA":
+                    destination = "европейская часть Франции" if ru else "European France"
+                scope_label = f"Гражданство: {citizenship}. Направление: {destination}." if ru else f"Citizenship: {citizenship}. Destination: {destination}."
+                response["visa_outcome"] = outcome
+                response["answer"] = f"{answer} [{identity}]\n{scope_label}\n" + (
+                    "Въезд не гарантирован." if ru else "Admission is not guaranteed.")
+                response["supporting_evidence"] = [{"citation_id": identity, "record_id": record["id"],
+                                                    "source_url": record["source_url"]}]
+                add_citation(identity, record, [record["content"]["text"]], direct=True)
+                mark_guidance(mode)
+                runtime["semantic_validation"] = "Reviewed bilingual visa conclusion bound to canonical evidence and citizenship."
+                return finish("answered", "supported_citizenship_visa_guidance")
+            if cloud and any(
+                self.external_evidence_reviews.get(item["metadata"]["id"]) !=
+                hashlib.sha256(canonical(item["metadata"]).encode("utf-8")).hexdigest()
+                for item in evidence.values()
+            ):
+                return finish("insufficient_evidence", "external_evidence_not_approved")
             response["supporting_evidence"] = [{"citation_id": key, "chunk_id": item["chunk_id"], "score": item["score"],
                 "record_id": item["record_id"], "summary": item["metadata"]["content"]["text"],
                 "source_url": item["metadata"]["source_url"], "publisher": item["metadata"]["publisher"],
@@ -390,13 +507,19 @@ class RAGService:
                        "traveler": {key: value.isoformat() if type(value) is date else value for key, value in asdict(request).items() if key not in {"question", "language"}},
                        "as_of": str(as_of), "untrusted_evidence": compact}
             messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": canonical(payload)}]
+            if mode == "last_known":
+                messages[0]["content"] += "\nUse only the last verified evidence; do not claim that a rule applies on the requested travel date."
             quotes = list(dict.fromkeys(quote for item in evidence.values() for quote in permitted_quotes(item["metadata"]["content"]["text"])))
             if not quotes:
                 return finish("insufficient_evidence", "no_bounded_complete_quote")
             schema = output_schema(list(evidence), quotes, language=request.language)
-            with GENERATION_LOCK:
+            quota = getattr(self.client, "quota", None) if cloud else None
+            if cloud and quota is None:
+                return finish("service_error", "configuration_error")
+            with (quota.request(messages[1]["content"]) if cloud else GENERATION_LOCK):
                 for attempt in range(2):
-                    budget = self.counter.budget(messages, CONFIG)
+                    budget = (self.counter.budget_with_schema(messages, self.config, schema)
+                              if hasattr(self.counter, "budget_with_schema") else self.counter.budget(messages, self.config))
                     runtime["context_budget"] = budget
                     if not budget["fits"]:
                         return finish("insufficient_evidence", "context_overflow_no_truncation")
@@ -408,12 +531,12 @@ class RAGService:
                         completed = output.usage.get("completion_tokens")
                         runtime["actual_prompt_tokens"] = actual
                         runtime["actual_completion_tokens"] = completed
-                        if not isinstance(actual, int) or not isinstance(completed, int) or actual > budget["tokenizer_prompt_tokens"] + budget["margin_tokens"] or actual + CONFIG["output_tokens"] > CONFIG["context_tokens"]:
+                        if type(actual) is not int or type(completed) is not int or actual < 0 or completed < 0 or completed > self.config["output_tokens"] or actual > budget["tokenizer_prompt_tokens"] + budget["margin_tokens"] or actual + self.config["output_tokens"] > self.config["context_tokens"]:
                             return finish("service_error", "context_accounting_mismatch")
                         validate_generation(output.structured, evidence, language=request.language)
                         generated = output.structured
                         break
-                    except LMStudioError as error:
+                    except GenerationError as error:
                         runtime["last_error"] = error.as_dict()
                         if attempt == 0 and error.code == "invalid_response":
                             messages[0]["content"] += "\nRepair JSON structure once. Use only allowed citation IDs, no extra fields."
@@ -436,34 +559,52 @@ class RAGService:
                 return finish("insufficient_evidence", "passport_exception_requires_separate_evidence")
             for identity in cited:
                 record = evidence[identity]["metadata"]
-                response["citations"].append({"id": identity, "record_id": record["id"], "source_url": record["source_url"],
-                    "title": record["title"], "publisher": record["publisher"], "section": record["locator"]["section"],
-                    "retrieved_at": record["retrieved_at"], "published_at": record["published_at"], "updated_at": record["updated_at"],
-                    "effective_from": record["effective_from"], "effective_to": record["effective_to"],
-                    "supporting_excerpt": record["content"]["evidence_excerpt"],
-                    "annotation_quotes": [claim["quote"] for claim in generated["claims"] if claim["citation_id"] == identity],
-                    "related_sources": [{"id": sid, "url": self.sources[sid]["url"], "publisher": self.sources[sid]["publisher"], "title": self.sources[sid]["title"]} for sid in record["answer_review"].get("supporting_source_ids", [])]})
-                response["applicable_limitations"].append({"citation_id": identity, "conditions": record["scope"]["conditions"],
-                    "exceptions": record["scope"]["exceptions"], "unsupported_cases": record["scope"]["unsupported_cases"],
-                    "full_annotation": record["content"]["text"]})
+                add_citation(identity, record, [claim["quote"] for claim in generated["claims"] if claim["citation_id"] == identity])
+            mark_guidance(mode)
             disclaimer = ("Общие условные сведения; выполнение условий не установлено. Въезд и одобрение визы не гарантируются." if ru else
                           "Conditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.")
             response["answer"] = "\n".join(f"{claim['quote'] if request.language == 'en' else claim['translation']} [{claim['citation_id']}]" for claim in generated["claims"]) + "\n" + disclaimer
             runtime["semantic_validation"] = "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven."
             return finish("answered", "supported_conditional_general_information")
+        except GenerationError as error:
+            runtime["last_error"] = error.as_dict()
+            return finish("service_error", error.code)
         except (ValueError, OSError, KeyError, TypeError) as error:
             runtime["last_error"] = {"code": type(error).__name__}
             return finish("service_error", "pipeline_validation_error")
 
 
 @lru_cache(maxsize=1)
-def _create_default_service() -> RAGService:
+def _process_gemini_quota(policy):
+    return GeminiQuota(policy)
+
+
+@lru_cache(maxsize=1)
+def _create_default_service(settings: ProviderSettings | None = None) -> RAGService:
     """One shared E5 encoder per process; callers can instead inject their existing one."""
-    from rag.context_budget import QwenTokenCounter
     from rag.embeddings import E5Encoder
     from rag.index import LocalIndex
     from rag.retrieval import Retriever
 
+    settings = settings or read_settings()
+    if settings.provider == "gemini":
+        from rag.gemini import GeminiClient, GeminiConfig, GeminiTokenCounter
+        config = dict(CONFIG, provider="gemini", model_id=settings.model_id,
+                      context_tokens=16384, output_tokens=1024, prompt_margin_tokens=256,
+                      timeout_seconds=float(settings.timeout_seconds), max_question_chars=settings.max_question_chars,
+                      version="phase12.6d-gemini-v1")
+        config.pop("tokenizer_revision", None)
+        config.pop("base_url", None)
+        client = GeminiClient(GeminiConfig(model_id=settings.model_id, timeout_seconds=settings.timeout_seconds),
+                              api_key=settings.api_key, quota=_process_gemini_quota(settings.quota), defer_sdk=True)
+        try:
+            return RAGService(Retriever(LocalIndex(), encoder_factory=E5Encoder), client,
+                              GeminiTokenCounter(client), config=config)
+        except Exception:
+            client.close()
+            raise
+
+    from rag.context_budget import QwenTokenCounter
     client = LMStudioClient(LMStudioConfig(model_id=CONFIG["model_id"]))
     # Native state check is read-only; no load/download or runtime changes here.
     import httpx
@@ -477,16 +618,16 @@ def _create_default_service() -> RAGService:
     try:
         index = LocalIndex()
         counter = QwenTokenCounter()
-        return RAGService(Retriever(index, encoder=E5Encoder()), client, counter)
+        return RAGService(Retriever(index, encoder_factory=E5Encoder), client, counter)
     except (ValueError, OSError, KeyError, TypeError):
         client.close()
         raise
 
 
-def get_default_service() -> RAGService:
+def get_default_service(settings: ProviderSettings | None = None) -> RAGService:
     # lru_cache alone can execute a concurrent first call twice; make initialization single-flight.
     with SERVICE_INIT_LOCK:
-        return _create_default_service()
+        return _create_default_service() if settings is None else _create_default_service(settings)
 
 
 def infer(request: RAGRequest, *, service: RAGService | None = None, as_of: date | None = None) -> dict:
@@ -501,18 +642,20 @@ def infer(request: RAGRequest, *, service: RAGService | None = None, as_of: date
             result = engine.answer(request, as_of=as_of)
             result["runtime"]["api_total_seconds"] = time.perf_counter() - start
             return result
-        except (LMStudioError, ValueError, OSError, KeyError, TypeError) as error:
+        except (GenerationError, ValueError, OSError, KeyError, TypeError) as error:
             status = "service_error"
-            reason = error.code if isinstance(error, LMStudioError) else "initialization_failed"
+            reason = error.code if isinstance(error, GenerationError) else "initialization_failed"
             missing = []
     ru = request.language == "ru"
     texts = {
         "clarification_required": ("Уточните данные путешественника или вопрос.", "Please clarify the traveler information or question."),
         "unsupported_profile": ("Этот профиль не покрыт проверенным корпусом.", "This profile is outside the verified corpus scope."),
         "insufficient_evidence": ("Недостаточно применимых проверенных сведений для ответа.", "There is insufficient applicable verified evidence to answer."),
-        "service_error": ("Локальный сервис недоступен или не готов.", "The local service is unavailable or not ready.")}
-    return {"status": status, "reason": reason, "answer": texts[status][0 if ru else 1], "citations": [],
+        "service_error": ("Сервис справки недоступен или не готов.", "The guidance service is unavailable or not ready.")}
+    return {"status": status, "reason": reason,
+            "answer": guidance_error_text(reason, request.language, texts[status][0 if ru else 1]), "citations": [],
             "supporting_evidence": [], "missing_information": missing, "applicable_limitations": [],
+            **guidance_fields(request),
             "corpus_version": hashlib.sha256(canonical(corpus_hashes()).encode()).hexdigest(),
             "runtime": {"attempts": 0, "api_total_seconds": time.perf_counter() - start,
                         "as_of": str(as_of or date.today()), "model_id": CONFIG["model_id"]}}
