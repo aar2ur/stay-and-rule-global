@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 import threading
 import time
@@ -393,6 +394,12 @@ class RAGService:
                     if ru else "This guidance reflects the last verified regulations. Their applicability to your selected travel dates has not been verified. Entry requirements may change. Consult official authorities before travelling.")
 
         def finish(status, reason, missing=None):
+            if runtime["provider"] == "gemini" and reason in {
+                "controlled_input_required", "external_evidence_not_approved", "duplicate_request",
+                "provider_busy", "quota_cooldown", "application_quota_limit", "session_quota_limit",
+                "token_quota_limit", "quota_exhausted", "missing_api_key", "authentication_error",
+            }:
+                logging.getLogger(__name__).info("Gemini guidance outcome: %s", reason)
             response["status"] = status
             response["reason"] = reason
             response["missing_information"] = missing or []

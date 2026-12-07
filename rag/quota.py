@@ -42,6 +42,7 @@ class GeminiQuota:
         self.active = 0
         self.cooldown_until = 0.0
         self.digest_key = token_bytes(32)
+        self._request_attempted = ContextVar("gemini_request_attempted", default=None)
 
     @contextmanager
     def request(self, payload):
@@ -53,15 +54,20 @@ class GeminiQuota:
             if key in self.pending or key in self.recent:
                 raise GenerationError("duplicate_request", "Duplicate guidance request")
             self.pending.add(key)
+        scope = self._request_attempted.set(False)
         try:
             yield
         finally:
+            attempted = self._request_attempted.get()
+            self._request_attempted.reset(scope)
             with self.lock:
                 self.pending.remove(key)
-                # Bound retained fingerprints even if many requests are refused locally.
-                if len(self.recent) >= self.policy.app_rpd:
-                    self.recent.pop(next(iter(self.recent)))
-                self.recent[key] = self.clock() + self.policy.duplicate_seconds
+                # An in-flight request is always protected, but a local refusal
+                # before the first SDK attempt must not poison a later submission.
+                if attempted:
+                    if len(self.recent) >= self.policy.app_rpd:
+                        self.recent.pop(next(iter(self.recent)))
+                    self.recent[key] = self.clock() + self.policy.duplicate_seconds
 
     @contextmanager
     def attempt(self, reserved_input):
@@ -84,6 +90,8 @@ class GeminiQuota:
             entry = Attempt(now, session, reserved_input)
             self.calls.append(entry)
             self.active += 1
+        if self._request_attempted.get() is not None:
+            self._request_attempted.set(True)
         try:
             yield entry
         except GenerationError as error:
