@@ -97,10 +97,14 @@ class GeminiClient:
             if self._sdk is not None:
                 return self._sdk.models
             key = self._api_key
+            if isinstance(key, str):
+                key = key.strip()
             if not key:
                 logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=skipped_missing_key")
                 raise GenerationError("missing_api_key", "Configure the Gemini API key on the server")
-            if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_-]{10,128}", key):
+            # Treat API keys as opaque. Reject only values unsafe for the
+            # x-goog-api-key header; Google authenticates the credential.
+            if not isinstance(key, str) or not re.fullmatch(r"[!-~]+", key):
                 logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=skipped_invalid_key_format")
                 raise GenerationError("authentication_error", "Invalid Gemini credentials")
             from google import genai
