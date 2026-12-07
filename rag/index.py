@@ -12,13 +12,19 @@ from pathlib import Path
 import numpy as np
 
 from rag.corpus import ROOT, read_jsonl, validate_answer_readiness, validate_corpus, verify_manifest
-from rag.cloud_corpus import load_cloud
+from rag.cloud_corpus import CLOUD_EXTERNAL_REVIEW, CLOUD_PILOT_INDEX, CLOUD_SOURCE, load_cloud
 from rag.embeddings import DIMENSION, MODEL_ID, REVISION, validate_embeddings
 
 DEFAULT_INDEX = ROOT / "data/processed/rag_index"
 CLOUD_INDEX = ROOT / "data/processed/rag_index_cloud_v1"
 INDEX_PATHS = {"academic": DEFAULT_INDEX, "cloud": CLOUD_INDEX}
 FORMAT_VERSION = 1
+
+
+def default_index(profile: str, root: Path = ROOT) -> Path:
+    if profile == "cloud" and (root / CLOUD_EXTERNAL_REVIEW).exists():
+        return root / CLOUD_PILOT_INDEX
+    return INDEX_PATHS[profile]
 
 
 def digest(path: Path) -> str:
@@ -31,7 +37,10 @@ def canonical(value) -> str:
 
 def corpus_hashes(root: Path = ROOT, *, profile: str = "academic") -> dict:
     if profile == "cloud":
-        return {"cloud_corpus/v1.json": digest(root / "cloud_corpus/v1.json")}
+        hashes = {CLOUD_SOURCE: digest(root / CLOUD_SOURCE)}
+        if (root / CLOUD_EXTERNAL_REVIEW).exists():
+            hashes[CLOUD_EXTERNAL_REVIEW] = digest(root / CLOUD_EXTERNAL_REVIEW)
+        return hashes
     if profile != "academic":
         raise ValueError("Unknown corpus profile")
     # Evaluation files are deliberately not consumed, hashed or used by indexing.
@@ -96,6 +105,11 @@ def dependency_versions() -> dict:
 
 
 def build_index(path: Path, encoder, *, as_of: date, root: Path = ROOT, profile: str = "academic") -> dict:
+    if path.resolve() == (root / CLOUD_PILOT_INDEX).resolve() and (
+            profile != "cloud" or not (root / CLOUD_EXTERNAL_REVIEW).is_file()):
+        raise ValueError("Pilot index requires the cloud profile and review sidecar")
+    if profile == "cloud" and (root / CLOUD_EXTERNAL_REVIEW).exists() and path.resolve() == CLOUD_INDEX.resolve():
+        raise ValueError("Cannot overwrite the original cloud index with pilot evidence")
     if any(path.resolve() == other.resolve() for name, other in INDEX_PATHS.items() if name != profile):
         raise ValueError("Cannot build into another profile's index directory")
     if path.exists() and any(path.iterdir()):
@@ -129,7 +143,7 @@ class LocalIndex:
     def __init__(self, path: Path | None = None, *, root: Path = ROOT, profile: str = "academic"):
         if profile not in INDEX_PATHS:
             raise ValueError("Unknown corpus profile")
-        path = path if path is not None else INDEX_PATHS[profile]
+        path = path if path is not None else default_index(profile, root)
         self.profile = profile
         try:
             self.manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))

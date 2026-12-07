@@ -11,10 +11,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from rag.cloud_corpus import load_cloud
+from rag.cloud_corpus import CLOUD_EXTERNAL_REVIEW, CLOUD_SOURCE, load_cloud
 from rag.embeddings import E5Encoder
 from rag import index as rag_index
-from rag.grounded import CONFIG, RAGRequest, RAGService, _create_default_service
+from rag.grounded import CONFIG, EXTERNAL_EVIDENCE_REVIEWS, RAGRequest, RAGService, _create_default_service
 from rag.index import CLOUD_INDEX, DEFAULT_INDEX, ROOT, LocalIndex, canonical, corpus_hashes, load_records, make_chunks
 from rag.retrieval import Retriever
 from rag.provider_config import read_settings
@@ -45,7 +45,7 @@ def test_cloud_startup_failure_does_not_open_academic_index(tmp_path, monkeypatc
         vectors = cloud / "vectors.npy"
         data = vectors.read_bytes()
         vectors.write_bytes(bytes([data[0] ^ 1]) + data[1:])
-    monkeypatch.setitem(rag_index.INDEX_PATHS, "cloud", cloud)
+    monkeypatch.setattr(rag_index, "default_index", lambda *args: cloud)
     monkeypatch.setenv("RAG_PROVIDER", "gemini")
     monkeypatch.setenv("RAG_CORPUS_PROFILE", "cloud")
     monkeypatch.setenv("GEMINI_API_KEY", "")
@@ -72,8 +72,8 @@ def service():
                       external_evidence_reviews=approvals)
 
 
-def test_cloud_storage_display_and_no_external_processing():
-    records = load_records(profile="cloud")
+def test_cloud_storage_display_and_no_external_processing(pilot_root):
+    records = load_records(pilot_root, profile="cloud")
     assert {r["destination_country"] for r in records} == {"FRA", "PRT", "KGZ", "TUR", "THA"}
     for r in records:
         assert r["rights"]["storage"] and r["rights"]["display"]
@@ -86,6 +86,57 @@ def test_cloud_storage_display_and_no_external_processing():
     assert reviewed_rule(altered, "KGZ", profile="cloud") is None
     assert reviewed_rule(entry, "KGZ") is None
     assert reviewed_rule(entry, "USA", profile="cloud") is None
+
+
+def test_production_approval_matches_only_reviewed_portugal_records():
+    records = load_records(profile="cloud")
+    pilot = {r["id"]: sha256(canonical(r).encode("utf-8")).hexdigest()
+             for r in records if r["rights"]["external_processing"]}
+    assert set(pilot) == {"prt-eu-passport", "prt-eu-stay"}
+    assert pilot == dict(EXTERNAL_EVIDENCE_REVIEWS)
+
+
+@pytest.fixture
+def pilot_root(tmp_path):
+    source = tmp_path / CLOUD_SOURCE
+    source.parent.mkdir()
+    source.write_bytes((ROOT / CLOUD_SOURCE).read_bytes())
+    return tmp_path
+
+
+def write_test_review(root, ids, *, checksum=None):
+    (root / CLOUD_EXTERNAL_REVIEW).write_text(json.dumps({
+        "corpus_sha256": checksum or sha256((root / CLOUD_SOURCE).read_bytes()).hexdigest(),
+        "record_ids": ids,
+    }), encoding="utf-8")
+
+
+def test_explicit_review_only_marks_selected_facts_and_invalidates_old_index(pilot_root):
+    assert all(not r["rights"]["external_processing"] for r in load_records(pilot_root, profile="cloud"))
+    if (CLOUD_INDEX / "manifest.json").is_file():
+        LocalIndex(CLOUD_INDEX, root=pilot_root, profile="cloud")
+    write_test_review(pilot_root, ["prt-eu-passport"])
+    records = load_records(pilot_root, profile="cloud")
+    assert [r["id"] for r in records if r["rights"]["external_processing"]] == ["prt-eu-passport"]
+    assert CLOUD_EXTERNAL_REVIEW in corpus_hashes(pilot_root, profile="cloud")
+    visa = next(r for r in records if r["id"] == "fra-selected-visa-required")
+    assert reviewed_rule(visa, "KGZ", profile="cloud")
+    if (CLOUD_INDEX / "manifest.json").is_file():
+        with pytest.raises(ValueError, match="Index corpus is stale"):
+            LocalIndex(CLOUD_INDEX, root=pilot_root, profile="cloud")
+
+
+@pytest.mark.parametrize("ids,checksum", [
+    (["prt-eu-passport"], "0" * 64),
+    (["prt-eu-passport", "prt-eu-passport"], None),
+    (["fra-selected-visa-required"], None),
+    (["fra-accommodation-entry"], None),
+    ([{"id": "prt-eu-passport"}], None),
+])
+def test_external_review_rejects_unpinned_or_out_of_scope_rows(pilot_root, ids, checksum):
+    write_test_review(pilot_root, ids, checksum=checksum)
+    with pytest.raises(ValueError, match="cloud external review"):
+        load_records(pilot_root, profile="cloud")
 
 
 @pytest.mark.parametrize("destination,citizenship,outcome,record", [
@@ -189,3 +240,46 @@ def test_cloud_e5_visa_without_generation(service):
     assert result["visa_outcome"] == "visa_required"
     assert result["citations"][0]["record_id"] == "fra-selected-visa-required"
     assert not service.client.mock_calls
+
+
+@pytest.mark.skipif(os.environ.get("PHASE12_5C_REAL_E5") != "1",
+                    reason="requires the pre-provisioned offline E5")
+def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service):
+    class EvidenceSDK(SDK):
+        def generate_content(self, **kwargs):
+            self.calls.append(kwargs)
+            payload = json.loads(kwargs["contents"])
+            assert {item["record_id"] for item in payload["untrusted_evidence"]} <= {
+                "prt-eu-passport", "prt-eu-stay"}
+            english = payload["language"] == "en"
+            record_id = "prt-eu-passport" if english else "prt-eu-stay"
+            item = next(row for row in payload["untrusted_evidence"] if row["record_id"] == record_id)
+            translation = "" if english else (
+                "Краткая поездка в Португалию учитывается в общем шенгенском лимите в 90 дней. "
+                "Для каждого дня поездки отсчитайте назад 180 дней."
+            )
+            claim = {"citation_id": item["citation_id"], "quote": item["summary"], "translation": translation}
+            return response({"status": "answered", "reason_code": "supported", "missing_information": [],
+                             "claims": [claim]})
+
+    service.retriever = Retriever(LocalIndex(profile="cloud"), encoder=E5Encoder())
+    en_request = RAGRequest("PRT", "USA", "What is the short-stay passport validity rule?")
+    ru_request = RAGRequest("PRT", "USA", "Каков предел краткого пребывания в Шенгенской зоне?", language="ru")
+    sdk = EvidenceSDK()
+    blocked = cloud_engine(service, sdk, approve_fixture=False).answer(en_request, as_of=TODAY)
+    assert blocked["reason"] == "external_evidence_not_approved"
+    assert not sdk.calls and not hasattr(sdk, "count_request")
+
+    mocked_provider = cloud_engine(service, sdk, approve_fixture=False)
+    engine = RAGService(service.retriever, mocked_provider.client, mocked_provider.counter,
+                        config=mocked_provider.config)
+    for request, record_id, numbers in (
+        (en_request, "prt-eu-passport", ("10", "3")),
+        (ru_request, "prt-eu-stay", ("90", "180")),
+    ):
+        result = engine.answer(request, as_of=TODAY)
+        assert result["status"] == "answered", result
+        assert result["reason"] == "supported_conditional_general_information"
+        assert result["citations"][0]["record_id"] == record_id
+        assert all(number in result["answer"] for number in numbers)
+    assert len(sdk.calls) == 2

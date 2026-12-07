@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 from rag.embeddings import DEFAULT_MODEL, E5Encoder, download_model
-from rag.index import INDEX_PATHS, LocalIndex, build_index
+from rag.index import INDEX_PATHS, LocalIndex, build_index, default_index
 from rag.retrieval import Retriever, TravelerProfile
 
 
@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--query", default="")
     parser.add_argument("--k", type=int, default=3)
     args = parser.parse_args()
-    index_path = args.index if args.index is not None else INDEX_PATHS[args.profile]
+    index_path = args.index if args.index is not None else default_index(args.profile)
     if args.command == "download-model":
         result = download_model(args.model)
     elif args.command == "build":

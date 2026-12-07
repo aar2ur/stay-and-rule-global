@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 
+from rag.cloud_corpus import CLOUD_PILOT_INDEX
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("artifact_manifest.json")
@@ -72,11 +74,16 @@ def download_bundle(path, repo, asset_id, token, digest):
     import httpx
 
     if (not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo)
-            or any(part in {".", ".."} for part in repo.split("/"))
-            or not re.fullmatch(r"[1-9][0-9]{0,19}", asset_id)
-            or not re.fullmatch(r"[A-Za-z0-9_-]{10,512}", token)
-            or not re.fullmatch(r"[a-f0-9]{64}", digest)):
-        raise ProvisionError("Configure authorized artifact delivery on the server.")
+            or any(part in {".", ".."} for part in repo.split("/"))):
+        raise ProvisionError("Invalid release repository configuration.")
+    if not re.fullmatch(r"[1-9][0-9]{0,19}", asset_id):
+        raise ProvisionError("Invalid release asset ID configuration.")
+    # GitHub installation tokens may be stateless JWTs. Allow their dotted
+    # syntax while rejecting whitespace, control characters and header injection.
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{10,4096}", token):
+        raise ProvisionError("Missing or malformed release credential configuration.")
+    if not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ProvisionError("Invalid archive SHA-256 configuration.")
     # HTTP logs may otherwise include the signed, temporarily usable asset URL.
     for name in {"httpx", "httpcore", *logging.Logger.manager.loggerDict.copy()}:
         if name in {"httpx", "httpcore"} or name.startswith(("httpx.", "httpcore.")):
@@ -84,23 +91,36 @@ def download_bundle(path, repo, asset_id, token, digest):
 
     headers = {"Accept": "application/octet-stream", "Authorization": f"Bearer {token}"}
     url = f"https://api.github.com/repos/{repo}/releases/assets/{asset_id}"
+    stage = "Release API"
     try:
         with httpx.Client(timeout=30, follow_redirects=False, trust_env=False) as client:
             with client.stream("GET", url, headers=headers) as response:
                 if response.status_code == 200:
+                    if "json" in response.headers.get("Content-Type", "").split(";", 1)[0].lower():
+                        raise ProvisionError("Release API returned JSON instead of archive bytes (HTTP 200).")
                     write_bundle(response, path, digest)
                     return
+                if response.status_code != 302:
+                    raise ProvisionError(f"Release API rejected the asset request (HTTP {response.status_code}).")
                 redirect = urlsplit(response.headers.get("Location", ""))
-                if (response.status_code != 302 or redirect.scheme != "https"
-                        or redirect.netloc not in ASSET_HOSTS):
-                    raise ProvisionError("Artifact endpoint did not return an approved asset.")
+                if redirect.scheme != "https" or redirect.netloc not in ASSET_HOSTS:
+                    raise ProvisionError("Release API redirected outside the approved asset hosts (HTTP 302).")
             # Never forward the GitHub token to the signed asset URL.
+            stage = "Signed asset download"
             with client.stream("GET", redirect.geturl()) as response:
                 if response.status_code != 200:
-                    raise ProvisionError("Artifact download failed.")
+                    raise ProvisionError(f"Signed asset download failed (HTTP {response.status_code}).")
+                if "json" in response.headers.get("Content-Type", "").split(";", 1)[0].lower():
+                    raise ProvisionError("Signed asset download returned JSON instead of archive bytes (HTTP 200).")
                 write_bundle(response, path, digest)
-    except (httpx.HTTPError, OSError, ValueError):
-        raise ProvisionError("Artifact download failed.") from None
+    except httpx.TimeoutException:
+        raise ProvisionError(f"{stage} timed out.") from None
+    except httpx.HTTPError:
+        raise ProvisionError(f"{stage} failed at the HTTP transport layer.") from None
+    except OSError:
+        raise ProvisionError("Could not write the downloaded artifact to temporary storage.") from None
+    except (httpx.InvalidURL, ValueError):
+        raise ProvisionError(f"{stage} returned invalid download information.") from None
 
 
 def write_bundle(response, path, digest):
@@ -121,6 +141,18 @@ def provision(repo, asset_id, token, digest, *, include_sentiment=True):
     manifest = artifact_manifest()
     if not include_sentiment:
         manifest.pop(SENTIMENT, None)
+    _provision_files(repo, asset_id, token, digest, manifest)
+
+
+def provision_pilot_index(repo, asset_id, token, digest):
+    manifest = json.loads(Path(__file__).with_name("pilot_index_manifest.json").read_text(encoding="utf-8"))
+    expected = {f"{CLOUD_PILOT_INDEX}/{name}" for name in ("manifest.json", "vectors.npy", "evidence.sqlite3")}
+    if set(manifest) != expected:
+        raise ProvisionError("Unexpected pilot index manifest membership.")
+    _provision_files(repo, asset_id, token, digest, manifest)
+
+
+def _provision_files(repo, asset_id, token, digest, manifest):
     try:
         verify_files(ROOT, manifest)
         return
@@ -139,8 +171,14 @@ def provision(repo, asset_id, token, digest, *, include_sentiment=True):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 os.replace(stage / name, target)
             verify_files(ROOT, manifest)
-        except (OSError, ValueError, BadZipFile, RuntimeError):
-            raise ProvisionError("Could not verify and install the artifact bundle.") from None
+        except ProvisionError:
+            raise
+        except BadZipFile:
+            raise ProvisionError("Verified download is not a readable ZIP archive.") from None
+        except OSError:
+            raise ProvisionError("Artifact extraction or installation encountered a filesystem error.") from None
+        except (ValueError, RuntimeError):
+            raise ProvisionError("Artifact extraction or installation failed.") from None
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Release provisioning tests never contact GitHub or deserialize a model."""
 import hashlib
 from types import SimpleNamespace
+from unittest.mock import Mock
 from zipfile import ZipFile
 
 import httpx
@@ -65,6 +66,78 @@ def test_bundle_digest_mismatch(tmp_path):
         provision.write_bundle(httpx.Response(200, content=b"other"), tmp_path / "asset", DIGEST)
 
 
+@pytest.mark.parametrize("filename", ["default.portfolio-phase12-10-full.zip", "portfolio-phase12-10-full.zip"])
+def test_dotted_installation_token_and_asset_rename(tmp_path, monkeypatch, filename):
+    token = "ghs_12345_eyMock." + "a" * 540 + ".signature"
+    client = httpx.Client
+
+    def transport(request):
+        assert request.url.path == "/repos/owner/repo/releases/assets/123"
+        assert request.headers["Authorization"] == f"Bearer {token}"
+        return httpx.Response(200, content=CONTENT, headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client(transport=httpx.MockTransport(transport), **kw))
+    provision.download_bundle(tmp_path / "archive", "owner/repo", "123", token, DIGEST)
+    assert (tmp_path / "archive").read_bytes() == CONTENT
+
+
+@pytest.mark.parametrize("api_status,asset_status,expected", [
+    (401, None, "Release API rejected the asset request (HTTP 401)."),
+    (403, None, "Release API rejected the asset request (HTTP 403)."),
+    (404, None, "Release API rejected the asset request (HTTP 404)."),
+    (200, None, "Release API returned JSON instead of archive bytes (HTTP 200)."),
+    (302, 403, "Signed asset download failed (HTTP 403)."),
+])
+def test_download_diagnostic_does_not_expose_response(tmp_path, monkeypatch, api_status, asset_status, expected):
+    client = httpx.Client
+    requests = []
+
+    def transport(request):
+        requests.append(request)
+        if request.url.host != "api.github.com":
+            assert "authorization" not in request.headers
+            return httpx.Response(asset_status, text="private response body")
+        if api_status == 302:
+            return httpx.Response(302, headers={"Location": "https://release-assets.githubusercontent.com/asset?signature=private"})
+        return httpx.Response(api_status, json={"message": "private response body"})
+
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client(transport=httpx.MockTransport(transport), **kw))
+    with pytest.raises(provision.ProvisionError) as caught:
+        provision.download_bundle(tmp_path / "archive", "owner/repo", "123", "fake_private_token", DIGEST)
+    assert str(caught.value) == expected
+    assert len(requests) == (2 if api_status == 302 else 1)
+
+
+def test_malformed_token_never_reaches_http(tmp_path, monkeypatch):
+    client = Mock()
+    monkeypatch.setattr(httpx, "Client", client)
+    with pytest.raises(provision.ProvisionError, match="credential configuration") as caught:
+        provision.download_bundle(tmp_path / "archive", "owner/repo", "123", "token-with\r\nheader", DIGEST)
+    client.assert_not_called()
+    assert "token-with" not in str(caught.value)
+
+
+def test_signed_asset_timeout_does_not_expose_url(tmp_path, monkeypatch):
+    client = httpx.Client
+
+    def transport(request):
+        if request.url.host == "api.github.com":
+            return httpx.Response(302, headers={"Location": "https://release-assets.githubusercontent.com/asset?secret=private"})
+        raise httpx.ReadTimeout(str(request.url), request=request)
+
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client(transport=httpx.MockTransport(transport), **kw))
+    with pytest.raises(provision.ProvisionError) as caught:
+        provision.download_bundle(tmp_path / "archive", "owner/repo", "123", "fake_private_token", DIGEST)
+    assert str(caught.value) == "Signed asset download timed out."
+    assert caught.value.__suppress_context__
+
+
+def test_download_size_is_bounded_before_checksum(tmp_path, monkeypatch):
+    monkeypatch.setattr(provision, "MAX_ARCHIVE_BYTES", len(CONTENT) - 1)
+    with pytest.raises(provision.ProvisionError, match="exceeds its size limit"):
+        provision.write_bundle(httpx.Response(200, content=CONTENT), tmp_path / "asset", DIGEST)
+
+
 def test_verified_install_and_offline_reuse(tmp_path, monkeypatch):
     monkeypatch.setattr(provision, "ROOT", tmp_path.resolve())
     monkeypatch.setattr(provision, "artifact_manifest", lambda: MANIFEST)
@@ -110,6 +183,7 @@ def test_entrypoint_requires_explicit_cloud_profile(monkeypatch, profile, sentim
     monkeypatch.setattr(st, "secrets", SimpleNamespace(to_dict=lambda: settings))
     calls = []
     monkeypatch.setattr(provision, "provision", lambda *args, **kw: calls.append(("provision", kw)))
+    monkeypatch.setattr(provision, "provision_pilot_index", lambda *args: calls.append(("pilot", {})))
     monkeypatch.setattr(workspace, "main", lambda **kw: calls.append(("main", kw)))
     st.cache_resource.clear()
     try:
@@ -117,7 +191,7 @@ def test_entrypoint_requires_explicit_cloud_profile(monkeypatch, profile, sentim
     finally:
         st.cache_resource.clear()
     assert not browser.exception
-    assert calls == ([("provision", {"include_sentiment": sentiment}),
+    assert calls == ([("provision", {"include_sentiment": sentiment}), ("pilot", {}),
                       ("main", {"sentiment_enabled": sentiment})] if profile == "cloud" else [])
 
 
@@ -125,6 +199,17 @@ def test_portfolio_manifest_exclusively_pins_cloud_index():
     index_members = {name for name in provision.artifact_manifest()
                      if name.startswith("data/processed/rag_index")}
     assert index_members == {f"data/processed/rag_index_cloud_v1/{name}"
+                             for name in ("manifest.json", "evidence.sqlite3", "vectors.npy")}
+
+
+def test_pilot_provision_is_index_only_and_disjoint_from_base(monkeypatch):
+    install = Mock()
+    monkeypatch.setattr(provision, "_provision_files", install)
+    provision.provision_pilot_index("owner/repo", "123", "test_token", DIGEST)
+    repo, asset_id, _, _, manifest = install.call_args.args
+    assert (repo, asset_id) == ("owner/repo", "123")
+    assert set(manifest).isdisjoint(provision.artifact_manifest())
+    assert set(manifest) == {f"{provision.CLOUD_PILOT_INDEX}/{name}"
                              for name in ("manifest.json", "evidence.sqlite3", "vectors.npy")}
 
 

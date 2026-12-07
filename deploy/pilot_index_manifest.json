@@ -1,0 +1,14 @@
+{
+  "data/processed/rag_index_cloud_pilot_v1/manifest.json": [
+    1015,
+    "12096282c76e65446b7854cb96df597be7b63a94b3164e22d6918e88f7a93e9f"
+  ],
+  "data/processed/rag_index_cloud_pilot_v1/vectors.npy": [
+    20096,
+    "25c7e51ab3dc3194e37340fa167539f3684c9e22d660cbdffabf9515893d9788"
+  ],
+  "data/processed/rag_index_cloud_pilot_v1/evidence.sqlite3": [
+    69632,
+    "eff6304d406d56e1d4d1151f9a323efe4f456c140adf5ea8f87b1a5122196d79"
+  ]
+}

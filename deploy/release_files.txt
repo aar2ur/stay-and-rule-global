@@ -1,11 +1,13 @@
 .gitattributes
 .gitignore
 app.py
+cloud_corpus/external_review_v1.json
 cloud_corpus/v1.json
 data/country_price_index.csv
 deploy/ATTRIBUTION.md
 deploy/E5-MIT-LICENSE.txt
 deploy/artifact_manifest.json
+deploy/pilot_index_manifest.json
 deploy/provision.py
 deploy/requirements.txt
 deploy/secrets.example.toml
