@@ -1,6 +1,8 @@
 """Streamlit host for the accommodation and review forms."""
 
 import json
+import logging
+import os
 import re
 import warnings
 from base64 import b64encode
@@ -20,7 +22,7 @@ from ml.predict import (
 from ml.price_adjustment import SUPPORTED_COUNTRIES, validate_country
 from nlp.sentiment import InvalidReviewBatch, analyze_reviews, load_sentiment_model, predict_sentiment, review_input_status
 import rag.grounded as grounded
-from rag.provider_config import read_settings
+from rag.provider_config import DEFAULT_GEMINI_MODEL, read_settings
 from rag.quota import SESSION
 
 UI_PATH = Path(__file__).resolve().parent / "ui"
@@ -74,7 +76,39 @@ def get_rag_service():
         secrets = st.secrets.to_dict()
     except FileNotFoundError:
         secrets = {}
+    _log_guidance_configuration(secrets)
     return grounded.get_default_service(read_settings(secrets))
+
+
+def _log_guidance_configuration(secrets):
+    def effective(name, default):
+        if name in os.environ:
+            return os.environ[name], "environment"
+        if name in secrets:
+            return secrets[name], "streamlit_secrets"
+        return default, "default"
+
+    key, key_source = effective("GEMINI_API_KEY", "")
+    provider, provider_source = effective("RAG_PROVIDER", "lmstudio")
+    model, model_source = effective("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
+    provider = provider.strip().lower() if isinstance(provider, str) else None
+    model = model.strip() if isinstance(model, str) else None
+    logging.getLogger(__name__).warning(
+        "Guidance configuration: provider=%s provider_source=%s model=%s model_source=%s "
+        "key_present=%s key_source=%s",
+        provider if provider in {"gemini", "lmstudio"} else "other_or_invalid",
+        provider_source, DEFAULT_GEMINI_MODEL if model == DEFAULT_GEMINI_MODEL else "other_or_invalid",
+        model_source, "yes" if isinstance(key, str) and key.strip() else "no", key_source,
+    )
+
+
+def _log_guidance_configuration_failure(reason, http_status=None):
+    if reason in {"missing_api_key", "authentication_error", "permission_denied",
+                  "configuration_error", "model_unavailable"}:
+        status = http_status if type(http_status) is int and http_status in {400, 401, 403, 404} else "-"
+        logging.getLogger(__name__).warning(
+            "Guidance configuration failure: reason=%s http_status=%s", reason, status
+        )
 
 
 @st.cache_data
@@ -268,9 +302,14 @@ def rag_result(fields):
     if status:
         return grounded.infer(request)
     try:
-        return grounded.infer(request, service=get_rag_service())
+        result = grounded.infer(request, service=get_rag_service())
+        if result["status"] == "service_error":
+            last_error = result.get("runtime", {}).get("last_error", {})
+            _log_guidance_configuration_failure(result["reason"], last_error.get("http_status"))
+        return result
     except Exception as error:
         reason = error.code if isinstance(error, grounded.GenerationError) else "rag_service_unavailable"
+        _log_guidance_configuration_failure(reason, getattr(error, "status_code", None))
         return {"status": "service_error", "reason": reason,
                 "answer": grounded.guidance_error_text(reason, request.language,
                     "Справка о правилах въезда недоступна." if request.language == "ru"
