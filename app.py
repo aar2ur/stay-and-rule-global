@@ -1,6 +1,7 @@
 """Streamlit host for the accommodation and review forms."""
 
 import json
+import logging
 import re
 import warnings
 from base64 import b64encode
@@ -20,7 +21,7 @@ from ml.predict import (
 from ml.price_adjustment import SUPPORTED_COUNTRIES, validate_country
 from nlp.sentiment import InvalidReviewBatch, analyze_reviews, load_sentiment_model, predict_sentiment, review_input_status
 import rag.grounded as grounded
-from rag.provider_config import read_settings
+from rag.provider_config import ProviderSettings, read_corpus_profile, read_settings
 from rag.quota import SESSION
 
 UI_PATH = Path(__file__).resolve().parent / "ui"
@@ -74,7 +75,13 @@ def get_rag_service():
         secrets = st.secrets.to_dict()
     except FileNotFoundError:
         secrets = {}
-    return grounded.get_default_service(read_settings(secrets))
+    try:
+        return grounded.get_default_service(read_settings(secrets))
+    except (grounded.GenerationError, ValueError, OSError):
+        if read_corpus_profile(secrets) != "cloud":
+            raise
+        logging.getLogger(__name__).warning("Cloud RAG provider initialization failed; using reviewed local guidance")
+        return grounded.get_default_service(ProviderSettings(provider="deterministic", corpus_profile="cloud"))
 
 
 @st.cache_data
@@ -232,12 +239,13 @@ def review_batch_result(fields):
 
 
 def _rag_request(fields):
-    # Both workflows use the same requested regulatory interval.
-    raw_date = fields.get("start_date") or fields.get("check_in_date") or None
+    # Explicit Travel fields are independent of accommodation dates. Keep the
+    # booking interval for legacy Combined callers that omit these fields.
+    raw_date = fields.get("start_date", fields.get("check_in_date")) or None
     start_date = date.fromisoformat(raw_date) if raw_date else None
-    raw_end = fields.get("end_date") or fields.get("check_out_date") or None
+    raw_end = fields.get("end_date", fields.get("check_out_date")) or None
     end_date = date.fromisoformat(raw_end) if raw_end else None
-    if fields.get("check_in_date") and end_date and end_date <= start_date:
+    if "start_date" not in fields and fields.get("check_in_date") and end_date and end_date <= start_date:
         raise ValueError("check-out date must be later than check-in date")
     duration = fields.get("duration_days") or None
     return grounded.RAGRequest(
@@ -268,7 +276,12 @@ def rag_result(fields):
     if status:
         return grounded.infer(request)
     try:
-        return grounded.infer(request, service=get_rag_service())
+        service = get_rag_service()
+        if (isinstance(service, grounded.RAGService) and service.corpus_profile == "cloud"
+                and service.config.get("provider") == "gemini"):
+            return _hybrid_cloud_guidance(request, service)
+        result = grounded.infer(request, service=service)
+        return result
     except Exception as error:
         reason = error.code if isinstance(error, grounded.GenerationError) else "rag_service_unavailable"
         return {"status": "service_error", "reason": reason,
@@ -279,6 +292,28 @@ def rag_result(fields):
                 "travel_end_date": str(request.end_date) if request.end_date else None,
                 "citations": [], "supporting_evidence": [], "missing_information": [],
                 "applicable_limitations": [], "runtime": {"attempts": 0}}
+
+
+def _hybrid_cloud_guidance(request, service):
+    if grounded.controlled_request(request) is not None:
+        result = grounded.infer(request, service=service)
+        if result["status"] == "answered" or result["reason"] in {"duplicate_request", "provider_busy"}:
+            return result
+        if result["status"] == "service_error":
+            error = result["runtime"].get("last_error", {})
+            status = error.get("http_status")
+            reason = result["reason"]
+            if reason in {"missing_api_key", "authentication_error", "permission_denied", "configuration_error",
+                          "model_unavailable", "timeout", "quota_exhausted", "transport_error"}:
+                logging.getLogger(__name__).warning(
+                    "Gemini guidance failed: reason=%s http_status=%s", reason,
+                    status if type(status) is int and 100 <= status <= 599 else "-",
+                )
+    # Free-form inputs and dated requests are evaluated only on this server.
+    # The local engine applies the same evidence-integrity and scope gates.
+    local = grounded.RAGService(service.retriever, None, None,
+                                config=dict(service.config, provider="deterministic", model_id=None))
+    return grounded.infer(request, service=local)
 
 
 def combined_result(fields):

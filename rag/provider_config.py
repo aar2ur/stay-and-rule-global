@@ -10,6 +10,13 @@ from rag.quota import QuotaPolicy
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
+def read_corpus_profile(secrets: Mapping) -> str:
+    profile = os.environ.get("RAG_CORPUS_PROFILE", secrets.get("RAG_CORPUS_PROFILE", "academic"))
+    if not isinstance(profile, str) or profile.strip().lower() not in {"academic", "cloud"}:
+        raise GenerationError("configuration_error", "Unknown corpus profile")
+    return profile.strip().lower()
+
+
 @dataclass(frozen=True)
 class ProviderSettings:
     provider: str = "lmstudio"
@@ -36,14 +43,12 @@ def read_settings(secrets: Mapping | None = None) -> ProviderSettings:
         if type(result) is not int or not low <= result <= high:
             raise GenerationError("configuration_error", "Invalid generation limits")
         return result
-    provider = value("RAG_PROVIDER", "lmstudio").lower()
-    if provider not in {"lmstudio", "gemini"}:
+    profile = read_corpus_profile(secrets)
+    provider = value("RAG_PROVIDER", "gemini" if profile == "cloud" else "lmstudio").lower()
+    if provider not in {"lmstudio", "gemini", "deterministic"} or provider == "deterministic" and profile != "cloud":
         raise GenerationError("configuration_error", "Unknown generation provider")
-    profile = value("RAG_CORPUS_PROFILE", "academic")
-    if profile not in {"academic", "cloud"}:
-        raise GenerationError("configuration_error", "Unknown corpus profile")
-    if provider == "lmstudio":
-        return ProviderSettings(corpus_profile=profile)
+    if provider != "gemini":
+        return ProviderSettings(provider=provider, corpus_profile=profile)
     model = value("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
     if not re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]{0,90}", model):
         raise GenerationError("configuration_error", "Invalid Gemini model identifier")

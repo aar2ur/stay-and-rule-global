@@ -8,6 +8,7 @@
     "status": {"enum": ["answered", "clarification_required", "insufficient_evidence", "unsupported_profile", "service_error"]},
     "reason": {"type": "string"},
     "answer": {"type": "string", "minLength": 1},
+    "answer_method": {"enum": ["generated", "deterministic"]},
     "guidance_mode": {"enum": ["applicable", "last_known", null]},
     "visa_outcome": {"enum": ["visa_required", "visa_not_required", "conditional", "insufficient_evidence", null]},
     "travel_start_date": {"type": ["string", "null"], "format": "date"},

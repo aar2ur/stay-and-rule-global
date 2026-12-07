@@ -29,6 +29,7 @@ rag/grounded.py
 rag/grounding_prompt.txt
 rag/index.py
 rag/lmstudio.py
+rag/local_guidance.py
 rag/provider_config.py
 rag/quota.py
 rag/retrieval.py

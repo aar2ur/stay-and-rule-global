@@ -202,6 +202,14 @@ assert.equal(timers.size, 0);
 {
   const f = fixture();
   const combined = f.forms.find((item) => item.dataset.form === "combined");
+  const originalFormData = globalThis.FormData;
+  globalThis.FormData = class {
+    *[Symbol.iterator]() {
+      yield ["start_date", "2031-01-01"];
+      yield ["end_date", ""];
+      yield ["duration_days", "4"];
+    }
+  };
   combined.elements = {
     check_in_date: { value: "2030-06-10" }, check_out_date: { value: "2030-06-15" },
     lead_time_override: { value: "" },
@@ -211,6 +219,9 @@ assert.equal(timers.size, 0);
   await combined.submit({ preventDefault() {} });
   assert.equal(request.fields.check_in_date, "2030-06-10");
   assert.equal(request.fields.check_out_date, "2030-06-15");
+  assert.equal(request.fields.start_date, "2031-01-01");
+  assert.equal(request.fields.end_date, "");
+  assert.equal(request.fields.duration_days, "4");
   cleanup();
   const guidance = {
     status: "answered", answer: "Under the last-verified rule: Visa required.",
@@ -231,5 +242,6 @@ assert.equal(timers.size, 0);
   await combined.submit({ preventDefault() {} });
   assert.equal(request, undefined);
   cleanup();
+  globalThis.FormData = originalFormData;
 }
 console.log("UI lifecycle: sync/async errors, IDs, stale replies, model errors, timeout and retry passed");

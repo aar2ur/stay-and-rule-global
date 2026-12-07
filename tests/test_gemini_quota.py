@@ -38,7 +38,7 @@ class Failure(Exception):
         super().__init__("synthetic secret in upstream error")
 
 
-@pytest.mark.parametrize("key,reason", [("", "missing_api_key"), ("<placeholder>", "authentication_error")])
+@pytest.mark.parametrize("key,reason", [("", "missing_api_key"), ("invalid\r\nheader", "authentication_error")])
 def test_lazy_invalid_credentials_never_construct_sdk(monkeypatch, key, reason):
     from google import genai
 

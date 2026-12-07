@@ -97,9 +97,14 @@ class GeminiClient:
             if self._sdk is not None:
                 return self._sdk.models
             key = self._api_key
+            if isinstance(key, str):
+                key = key.strip()
             if not key:
+                logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=skipped_missing_key")
                 raise GenerationError("missing_api_key", "Configure the Gemini API key on the server")
-            if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_-]{10,128}", key):
+            # Only enforce HTTP header safety, not a specific key format.
+            if not isinstance(key, str) or not re.fullmatch(r"[!-~]+", key):
+                logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=skipped_invalid_key_format")
                 raise GenerationError("authentication_error", "Invalid Gemini credentials")
             from google import genai
             from google.genai import types
@@ -120,7 +125,9 @@ class GeminiClient:
                         retry_options=types.HttpRetryOptions(attempts=1),
                         client_args={"trust_env": False, "follow_redirects": False}))
             except Exception:
+                logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=failed")
                 raise GenerationError("configuration_error", "Cannot initialize generation provider") from None
+            logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=ready")
             return self._sdk.models
 
     def close(self):

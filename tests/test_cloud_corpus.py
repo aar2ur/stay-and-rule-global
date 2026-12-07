@@ -301,7 +301,7 @@ def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service, mo
         return result
 
     dated = submit("dated", en_request, "2026-12-12", "2026-12-13")
-    assert dated["reason"] == "controlled_input_required", dated
+    assert dated["answer_method"] == "deterministic", dated
     assert not quota.pending and not quota.recent and not quota.calls
     if local_refusal:
         # Simulate another request occupying the sole HTTP slot, without a real call.
@@ -317,6 +317,7 @@ def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service, mo
         result = submit(request.language, request)
         assert result["status"] == "answered", result
         assert result["reason"] == "supported_conditional_general_information"
+        assert result["answer_method"] == "generated"
         assert result["citations"][0]["record_id"] == record_id
         assert all(number in result["answer"] for number in numbers)
     assert len(sdk.calls) == 2
@@ -326,7 +327,7 @@ def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service, mo
     messages = [entry.message for entry in caplog.records if entry.name in {"rag.grounded", "rag.gemini"}]
     assert messages.count("Gemini SDK attempt: count_tokens") == 2
     assert messages.count("Gemini SDK attempt: generate_content") == 2
-    assert messages.count("Gemini guidance outcome: controlled_input_required") == 1
+    assert not any("Gemini guidance outcome: controlled_input_required" in message for message in messages)
     assert messages.count("Gemini guidance outcome: duplicate_request") == 1
     assert messages.count("Gemini guidance outcome: provider_busy") == int(local_refusal)
     assert all(en_request.question not in message and ru_request.question not in message for message in messages)

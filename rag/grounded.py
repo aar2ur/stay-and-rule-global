@@ -7,8 +7,8 @@ import logging
 import re
 import threading
 import time
-from dataclasses import asdict, dataclass, field
-from datetime import date
+from dataclasses import asdict, dataclass, field, replace
+from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -21,8 +21,9 @@ from rag.index import canonical, load_sources
 from rag.lmstudio import LMStudioClient, LMStudioConfig, LMStudioError
 from rag.generation import GenerationError, GenerationProvider
 from rag.provider_config import ProviderSettings, read_settings
+from rag.local_guidance import PERSONAL_ACCOMMODATION, render_rule, topic_for, topical_record
 from rag.quota import GeminiQuota
-from rag.retrieval import CONFIG as RETRIEVAL_CONFIG, TravelerProfile, guidance_applicability, query_gate
+from rag.retrieval import CONFIG as RETRIEVAL_CONFIG, TravelerProfile, guidance_applicability, query_gate, scope_applicability
 from rag.visa_guidance import RULES, present, reviewed_rule
 
 CONFIG = json.loads(Path(__file__).with_name("generation_config.json").read_text(encoding="utf-8"))
@@ -108,19 +109,14 @@ CONTROLLED_QUESTIONS = {
     "en": ("What is the short-stay passport validity rule?", "What is the Schengen short-stay limit?"),
     "ru": ("Каков срок действия паспорта для краткой поездки?", "Каков предел краткого пребывания в Шенгенской зоне?"),
 }
-CONTROLLED_DATES = ((None, None), (date(2026, 12, 20), date(2026, 12, 21)))
-
-
 def controlled_request(request: RAGRequest) -> RAGRequest | None:
     """Return a server-owned synthetic request only on exact input match."""
     if request.destination not in {"FRA", "PRT"}:
         return None
-    for start, end in CONTROLLED_DATES:
-        for question in CONTROLLED_QUESTIONS.get(request.language, ()):
-            preset = RAGRequest(request.destination, "USA", question, language=request.language,
-                                start_date=start, end_date=end)
-            if request == preset:
-                return preset
+    for question in CONTROLLED_QUESTIONS.get(request.language, ()):
+        preset = RAGRequest(request.destination, "USA", question, language=request.language)
+        if request == preset:
+            return preset
     return None
 
 
@@ -347,7 +343,10 @@ class RAGService:
     def __init__(self, retriever, client: GenerationProvider, counter, *, config=None,
                  external_evidence_reviews=EXTERNAL_EVIDENCE_REVIEWS):
         self.config = dict(CONFIG if config is None else config)
-        if (client.config.model_id, client.config.temperature, client.config.max_tokens, client.config.timeout_seconds) != (
+        local = self.config.get("provider") == "deterministic"
+        if local and (client is not None or counter is not None or retriever.index.profile != "cloud"):
+            raise ValueError("Deterministic guidance requires the cloud index and no generation client")
+        if not local and (client.config.model_id, client.config.temperature, client.config.max_tokens, client.config.timeout_seconds) != (
                 self.config["model_id"], self.config["temperature"], self.config["output_tokens"], self.config["timeout_seconds"]):
             raise ValueError("Generation client differs from the approved configuration")
         if RETRIEVAL_CONFIG["version"] != self.config["retrieval_config"]:
@@ -426,6 +425,23 @@ class RAGService:
         if status:
             return finish(status, reason, missing)
         cloud = runtime["provider"] == "gemini"
+        local = runtime["provider"] == "deterministic"
+        topic = topic_for(request.question) if local and not visa_question else None
+        if local:
+            duration = request.duration_days
+            if request.start_date and request.end_date:
+                interval = (request.end_date - request.start_date).days + 1
+                if duration is not None and duration != interval:
+                    return finish("clarification_required", "inconsistent_travel_duration", ["travel_dates", "duration_days"])
+                duration = interval
+            if duration is not None and duration > 90:
+                return finish("unsupported_profile", "outside_short_stay_scope")
+            if duration and request.start_date and not request.end_date:
+                try:
+                    request = replace(request, end_date=request.start_date + timedelta(days=duration - 1))
+                except OverflowError:
+                    return finish("clarification_required", "invalid_travel_dates", ["travel_dates"])
+                response.update(guidance_fields(request))
         if cloud and len(request.question) > self.config.get("max_question_chars", 2000):
             return finish("clarification_required", "question_too_long")
         profile = TravelerProfile(request.destination, request.citizenship, request.passport_type, request.purpose,
@@ -440,8 +456,19 @@ class RAGService:
                     return (record["scope"]["citizenship_mode"] == "listed"
                             and bool(visa_requirement_evidence([{"metadata": record}])))
 
+                policy = {"topic_filter": lambda record: topical_record(record, topic)} if topic else {}
+                if local and (topic or visa_question):
+                    def relevant(record):
+                        if visa_question:
+                            return bool(set(record["topics"]) & {"visa_requirements", "visa_exemptions"})
+                        return topical_record(record, topic)
+
+                    if any(relevant(chunk["record"]) and scope_applicability(chunk["record"], profile)[0]
+                           and chunk["record"]["answer_review"]["conflict_status"] != "no_material_conflict_for_scoped_claim"
+                           for chunk in self.retriever.index.chunks):
+                        return finish("insufficient_evidence", "conflicting_evidence")
                 retrieval = self.retriever.search_guidance(request.question, profile, as_of=as_of,
-                    end_date=request.end_date, visa_filter=visa_filter if visa_question else None)
+                    end_date=request.end_date, visa_filter=visa_filter if visa_question else None, **policy)
                 if visa_question:
                     runtime["retrieval_k"] = 24
             else:
@@ -451,6 +478,9 @@ class RAGService:
             if retrieval["status"] != "conditional_evidence":
                 return finish(retrieval["status"], retrieval["reason"])
             required = applicability_clarification(request)
+            if topic == "host_certificate" and PERSONAL_ACCOMMODATION.search(request.question):
+                return finish("clarification_required", "personal_accommodation_scope_unconfirmed",
+                              ["lodging_type", "exceptions_review"])
             if required:
                 return finish("clarification_required", "essential_applicability_information_missing", required)
             selected = retrieval["results"]
@@ -458,12 +488,13 @@ class RAGService:
                 return finish("insufficient_evidence", "invalid_retrieved_set")
             # For a visa-requirement intent, do not expose passport/application
             # context to generation when it cannot establish the determination.
-            if visa_question:
+            if visa_question or local:
                 if request.destination == "FRA" and re.search(
                     r"overseas|guadeloupe|martinique|french guiana|réunion|reunion|mayotte|polynesia|new caledonia|"
                     r"заморск|гваделуп|мартиник|гвиан|реюньон|майотт|полинези|каледони", request.question, re.I
                 ):
                     return finish("unsupported_profile", "overseas_france_outside_corpus_scope")
+            if visa_question:
                 selected = visa_requirement_evidence(selected)
                 if not selected:
                     return finish("insufficient_evidence", "nationality_visa_rule_missing")
@@ -525,7 +556,29 @@ class RAGService:
                 add_citation(identity, record, [record["content"]["text"]], direct=True)
                 mark_guidance(mode)
                 runtime["semantic_validation"] = "Reviewed bilingual visa conclusion bound to canonical evidence and citizenship."
+                response["answer_method"] = "deterministic"
                 return finish("answered", "supported_citizenship_visa_guidance")
+            if local:
+                if not topic:
+                    return finish("insufficient_evidence", "no_reviewed_answer_for_question")
+                rendered = {key: render_rule(item["metadata"], topic, request.language)
+                            for key, item in evidence.items()}
+                if None in rendered.values() or len(set(rendered.values())) != 1:
+                    return finish("insufficient_evidence", "no_consistent_reviewed_answer")
+                identity, answer = next(iter(rendered.items()))
+                record = evidence[identity]["metadata"]
+                if request.destination == "FRA" and topic in {"passport", "stay"}:
+                    answer = ("Европейская часть Франции: " if ru else "European France: ") + answer
+                response["answer"] = f"{answer} [{identity}]\n" + (
+                    "Общее правило для указанного профиля; въезд и индивидуальное соответствие условиям не подтверждены."
+                    if ru else "General rule for the selected profile; admission and individual eligibility are not established.")
+                response["supporting_evidence"] = [{"citation_id": identity, "record_id": record["id"],
+                                                    "source_url": record["source_url"]}]
+                add_citation(identity, record, [record["content"]["text"]], direct=True)
+                mark_guidance(mode)
+                runtime["semantic_validation"] = "Reviewed bilingual presentation bound to the indexed evidence digest."
+                response["answer_method"] = "deterministic"
+                return finish("answered", "supported_reviewed_evidence_guidance")
             if cloud and any(
                 (self.corpus_profile == "cloud" and item["metadata"]["rights"]["external_processing"] is not True)
                 or self.external_evidence_reviews.get(item["metadata"]["id"]) !=
@@ -613,6 +666,7 @@ class RAGService:
                           "Conditional general information; fulfillment of conditions is not established. Entry and visa approval are not guaranteed.")
             response["answer"] = "\n".join(f"{claim['quote'] if request.language == 'en' else claim['translation']} [{claim['citation_id']}]" for claim in generated["claims"]) + "\n" + disclaimer
             runtime["semantic_validation"] = "English exact extraction; Russian numeric/negation guards. Semantic relevance and faithful translation are not automatically proven."
+            response["answer_method"] = "generated"
             return finish("answered", "supported_conditional_general_information")
         except GenerationError as error:
             runtime["last_error"] = error.as_dict()
@@ -637,6 +691,10 @@ def _create_default_service(settings: ProviderSettings | None = None) -> RAGServ
     settings = settings or read_settings()
     def open_index():
         return LocalIndex(profile="cloud") if settings.corpus_profile == "cloud" else LocalIndex()
+
+    if settings.provider == "deterministic":
+        return RAGService(Retriever(open_index(), encoder_factory=E5Encoder), None, None,
+                          config=dict(CONFIG, provider="deterministic", model_id=None))
 
     if settings.provider == "gemini":
         from rag.gemini import GeminiClient, GeminiConfig, GeminiTokenCounter

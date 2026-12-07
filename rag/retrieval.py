@@ -168,11 +168,12 @@ class Retriever:
                 self._lexical_resources = vectorizer, matrix
             return self._lexical_resources
 
-    def search_guidance(self, query, profile, *, as_of, end_date=None, visa_filter=None):
+    def search_guidance(self, query, profile, *, as_of, end_date=None, visa_filter=None, topic_filter=None):
         mode = "applicable"
 
         def eligible(record):
-            return (visa_filter is None or visa_filter(record)) and guidance_applicability(
+            return (visa_filter is None or visa_filter(record)) and (
+                topic_filter is None or topic_filter(record)) and guidance_applicability(
                 record, profile, as_of=as_of, end_date=end_date, mode=mode)
 
         k = 24 if visa_filter else 3
