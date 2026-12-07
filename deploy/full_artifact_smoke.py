@@ -74,10 +74,14 @@ def main():
         assert travel["temporal_warning"] and travel["citations"]
         combined = app.combined_result(fields)
         assert combined["price"].get("adjusted_adr", 0) > 0 and combined["rag"]["visa_outcome"] == "visa_required"
+        local = app.combined_result({**fields, "destination": "TUR",
+                                     "question": "What is the passport validity requirement?"})
+        assert local["price"].get("adjusted_adr", 0) > 0
+        assert local["rag"]["answer_method"] == "deterministic"
         blocked = app.combined_result({**fields, "destination": "TUR",
-                                       "question": "What is the passport validity requirement?"})
+                                       "question": "What departure tax applies?"})
         assert blocked["price"].get("adjusted_adr", 0) > 0
-        assert blocked["rag"]["reason"] == "external_evidence_not_approved"
+        assert blocked["rag"]["status"] == "insufficient_evidence"
         cold_checks_done = perf_counter()
 
         warm_latency = {}

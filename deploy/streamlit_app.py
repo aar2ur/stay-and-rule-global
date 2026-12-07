@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from deploy.provision import ROOT, provision, provision_pilot_index
 from rag.cloud_corpus import CLOUD_EXTERNAL_REVIEW
-from rag.provider_config import read_settings
+from rag.provider_config import read_corpus_profile
 
 
 @st.cache_resource
@@ -19,8 +19,7 @@ def prepare():
         settings = {}
     if settings.get("PORTFOLIO_ENABLED") is not True:
         return False
-    provider = read_settings(settings)
-    if provider.provider != "gemini" or provider.corpus_profile != "cloud":
+    if read_corpus_profile(settings) != "cloud":
         return None
     sentiment_enabled = settings.get("PORTFOLIO_ENABLE_SENTIMENT") is True
     provision(*(str(settings.get(name, "")) for name in (

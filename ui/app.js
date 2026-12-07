@@ -23,8 +23,10 @@ export default function ({ parentElement, data, setTriggerValue }) {
   };
   translations.en.travel_end = temporalLabels.en.travelEnd;
   translations.ru.travel_end = temporalLabels.ru.travelEnd;
-  translations.en.gemini_privacy = "If Gemini is enabled, your question, travel details and approved excerpts from sources may be sent to Google and used to improve its services. Do not enter personal or confidential information.";
-  translations.ru.gemini_privacy = "Если включён Gemini, вопрос, сведения о поездке и разрешённые выдержки из источников могут передаваться Google и использоваться для улучшения сервисов. Не вводите личные или конфиденциальные данные.";
+  translations.en.gemini_privacy = "Free-form questions, trip dates and personal inputs stay on the app server. Only approved demonstration inputs and evidence may be sent to Gemini.";
+  translations.ru.gemini_privacy = "Свободные вопросы, даты поездки и личные данные остаются на сервере приложения. Gemini может получать только утверждённые демонстрационные запросы и источники.";
+  translations.en.travel_duration = "Travel duration in days (optional)";
+  translations.ru.travel_duration = "Длительность поездки в днях (необязательно)";
   const reviewLabels = {
     en: {
       review_back: "Back", review_next: "Next", review_finish: "Finish & Analyze", review_reset: "Start New Analysis",
@@ -85,6 +87,10 @@ export default function ({ parentElement, data, setTriggerValue }) {
     const dates = [guidance?.travel_start_date, guidance?.travel_end_date].filter(Boolean);
     const review = guidance?.evidence_review_dates || [];
     const metadata = guidance ? [labels[guidance.guidance_mode],
+      guidance.answer_method === "deterministic"
+        ? (language === "ru" ? "Ответ по проверенным источникам, без генерации" : "Reviewed evidence, no LLM generation") : "",
+      guidance.answer_method === "generated"
+        ? (language === "ru" ? "Ответ сгенерирован по источникам" : "AI-generated from cited evidence") : "",
       guidance.guidance_mode === "last_known" ? "" : labels[guidance.visa_outcome],
       labels.travel + ": " + (dates.join(" — ") || labels.noDate),
       review.length ? labels.review + ": " + review.join(", ") : ""].filter(Boolean).join(" · ") : "";

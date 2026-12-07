@@ -1,6 +1,4 @@
 """Text-only Gemini Developer API adapter using the official Google GenAI SDK."""
-import hashlib
-import hmac
 import json
 import logging
 import math
@@ -18,45 +16,6 @@ from rag.generation import ChatResult, GenerationError
 from rag.lmstudio import check_schema
 from rag.provider_config import DEFAULT_GEMINI_MODEL
 from rag.quota import GeminiQuota
-
-
-def _temporary_auth_diagnostic(sdk, operation, error):
-    """Operator-armed, time-limited logging only; never attempts a request."""
-    try:
-        import streamlit as st
-
-        ticket = st.secrets.get("GEMINI_AUTH_DIAGNOSTIC")
-        if ticket is None or set(ticket) != {"expiry", "nonce", "proof"}:
-            return
-        expiry, nonce, expected = ticket["expiry"], ticket["nonce"], ticket["proof"]
-        now = int(time.time())
-        if (type(expiry) is not int or not now < expiry <= now + 330
-                or any(not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value)
-                       for value in (nonce, expected))):
-            return
-        key = sdk._api_client.api_key
-        message = f"stay-rule-phase12.26:{expiry}:{nonce}".encode("ascii")
-        same = hmac.compare_digest(hmac.new(key.encode("ascii"), message, hashlib.sha256).hexdigest(), expected)
-        status = getattr(error, "code", None)
-        details = getattr(error, "details", None)
-        if isinstance(details, dict):
-            body = details.get("error", details)
-            details = body.get("details") if isinstance(body, dict) else None
-        safe_reasons = {
-            "ACCESS_TOKEN_TYPE_UNSUPPORTED", "API_KEY_INVALID", "API_KEY_SERVICE_BLOCKED",
-            "API_KEY_IP_ADDRESS_BLOCKED", "API_KEY_HTTP_REFERRER_BLOCKED",
-            "SERVICE_DISABLED", "CONSUMER_INVALID", "USER_PROJECT_DENIED",
-        }
-        reason = next((item["reason"] for item in details if isinstance(item, dict)
-                       and isinstance(item.get("reason"), str) and item["reason"] in safe_reasons), "-") if isinstance(details, list) else "-"
-        logging.getLogger(__name__).warning(
-            "Gemini auth diagnostic: same=%s operation=%s http_status=%s provider_reason=%s",
-            "true" if same else "false", operation if operation in {"count_tokens", "generate_content"} else "-",
-            status if type(status) is int and 100 <= status <= 599 else "-", reason,
-        )
-    except Exception:
-        # Optional diagnostics must not change the original error or log secrets.
-        return
 
 
 @dataclass(frozen=True)
@@ -143,8 +102,7 @@ class GeminiClient:
             if not key:
                 logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=skipped_missing_key")
                 raise GenerationError("missing_api_key", "Configure the Gemini API key on the server")
-            # Treat API keys as opaque. Reject only values unsafe for the
-            # x-goog-api-key header; Google authenticates the credential.
+            # Only enforce HTTP header safety, not a specific key format.
             if not isinstance(key, str) or not re.fullmatch(r"[!-~]+", key):
                 logging.getLogger(__name__).warning("Gemini SDK initialization: outcome=skipped_invalid_key_format")
                 raise GenerationError("authentication_error", "Invalid Gemini credentials")
@@ -183,7 +141,6 @@ class GeminiClient:
             try:
                 response = method(**kwargs)
             except Exception as error:
-                _temporary_auth_diagnostic(self._sdk, operation, error)
                 raise normalize_error(error) from None
             actual = (getattr(response, "total_tokens", None) if operation == "count_tokens" else
                       getattr(getattr(response, "usage_metadata", None), "prompt_token_count", None))
