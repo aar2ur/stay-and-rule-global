@@ -6,7 +6,8 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from deploy.provision import provision
+from deploy.provision import ROOT, provision, provision_pilot_index
+from rag.cloud_corpus import CLOUD_EXTERNAL_REVIEW
 from rag.provider_config import read_settings
 
 
@@ -26,6 +27,11 @@ def prepare():
         "PORTFOLIO_GITHUB_REPOSITORY", "PORTFOLIO_GITHUB_ASSET_ID",
         "PORTFOLIO_GITHUB_READ_TOKEN", "PORTFOLIO_BUNDLE_SHA256",
     )), include_sentiment=sentiment_enabled)
+    if (ROOT / CLOUD_EXTERNAL_REVIEW).exists():
+        provision_pilot_index(*(str(settings.get(name, "")) for name in (
+            "PORTFOLIO_GITHUB_REPOSITORY", "PORTFOLIO_PILOT_ASSET_ID",
+            "PORTFOLIO_GITHUB_READ_TOKEN", "PORTFOLIO_PILOT_BUNDLE_SHA256",
+        )))
     return {"sentiment_enabled": sentiment_enabled}
 
 

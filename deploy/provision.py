@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 
+from rag.cloud_corpus import CLOUD_PILOT_INDEX
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("artifact_manifest.json")
@@ -139,6 +141,18 @@ def provision(repo, asset_id, token, digest, *, include_sentiment=True):
     manifest = artifact_manifest()
     if not include_sentiment:
         manifest.pop(SENTIMENT, None)
+    _provision_files(repo, asset_id, token, digest, manifest)
+
+
+def provision_pilot_index(repo, asset_id, token, digest):
+    manifest = json.loads(Path(__file__).with_name("pilot_index_manifest.json").read_text(encoding="utf-8"))
+    expected = {f"{CLOUD_PILOT_INDEX}/{name}" for name in ("manifest.json", "vectors.npy", "evidence.sqlite3")}
+    if set(manifest) != expected:
+        raise ProvisionError("Unexpected pilot index manifest membership.")
+    _provision_files(repo, asset_id, token, digest, manifest)
+
+
+def _provision_files(repo, asset_id, token, digest, manifest):
     try:
         verify_files(ROOT, manifest)
         return

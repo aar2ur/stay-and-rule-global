@@ -28,9 +28,12 @@ CONFIG = json.loads(Path(__file__).with_name("generation_config.json").read_text
 SYSTEM_PROMPT = Path(__file__).with_name("grounding_prompt.txt").read_text(encoding="utf-8")
 GENERATION_LOCK = threading.Lock()
 SERVICE_INIT_LOCK = threading.Lock()
-# No record has yet received project approval for external processing. Future
-# entries require a reviewed canonical-record digest, not just a record ID.
-EXTERNAL_EVIDENCE_REVIEWS: tuple[tuple[str, str], ...] = ()
+# Phase 12.15: operator-approved controlled Portugal pilot. Every selected
+# record also needs a positive rights flag from the indexed review sidecar.
+EXTERNAL_EVIDENCE_REVIEWS: tuple[tuple[str, str], ...] = (
+    ("prt-eu-passport", "c507fb6d937734115f1b50ca9fd3bf875c2a2ce33eee49f539508f8d68e84d97"),
+    ("prt-eu-stay", "d28639f3562a8f58e6b327565608ea4ee2e18bfa6c6f2cd11fc70c908eb9813f"),
+)
 
 GUIDANCE_ERRORS = {
     "external_evidence_not_approved": ("Эти источники не разрешены для внешней обработки.", "These sources are not approved for external processing."),

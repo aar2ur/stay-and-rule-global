@@ -6,13 +6,33 @@ from urllib.parse import urlsplit
 
 from rag.corpus import COUNTRIES, sha256_bytes
 
+CLOUD_SOURCE = "cloud_corpus/v1.json"
+CLOUD_EXTERNAL_REVIEW = "cloud_corpus/external_review_v1.json"
+CLOUD_PILOT_INDEX = "data/processed/rag_index_cloud_pilot_v1"
+# Scope of a potential controlled pilot, not an approval. Visa answers stay local.
+EU_PILOT_RECORDS = frozenset({"fra-eu-passport", "fra-eu-stay", "prt-eu-passport", "prt-eu-stay"})
+
 
 def load_cloud(root):
-    data = json.loads((root / "cloud_corpus/v1.json").read_text(encoding="utf-8"))
+    source_bytes = (root / CLOUD_SOURCE).read_bytes()
+    data = json.loads(source_bytes)
     checked = date.fromisoformat(data["reviewed_at"])
     expires = date.fromisoformat(data["review_expires_at"])
     if data["version"] != "cloud-v1" or expires < checked:
         raise ValueError("Invalid cloud corpus version or review window")
+    review_path = root / CLOUD_EXTERNAL_REVIEW
+    reviewed_ids = set()
+    if review_path.exists():
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+        if (not isinstance(review, dict) or set(review) != {"corpus_sha256", "record_ids"}
+                or review["corpus_sha256"] != sha256_bytes(source_bytes)
+                or not isinstance(review["record_ids"], list)
+                or any(not isinstance(identity, str) or identity not in EU_PILOT_RECORDS
+                       for identity in review["record_ids"])):
+            raise ValueError("Invalid cloud external review")
+        reviewed_ids = set(review["record_ids"])
+        if len(reviewed_ids) != len(review["record_ids"]):
+            raise ValueError("Duplicate cloud external review record")
     sources = data["sources"]
     for source in sources.values():
         url = urlsplit(source["url"])
@@ -50,7 +70,7 @@ def load_cloud(root):
             "locator": {"section": claim["section"]}, "topics": claim["topics"],
             "retrieved_at": str(checked), "published_at": None, "updated_at": None,
             "effective_from": effective, "effective_to": None, "answer_eligible": True,
-            "rights": {**rights, "use_basis": source["basis"]},
+            "rights": {**rights, "use_basis": source["basis"], "external_processing": identity in reviewed_ids},
             "content": {"text": text, "text_sha256": sha256_bytes(text.encode("utf-8")),
                         "evidence_excerpt": ""},
             "scope": {"citizenship_mode": "listed" if citizens else "general_conditional",
@@ -64,4 +84,6 @@ def load_cloud(root):
         })
         if not set(records[-1]["answer_review"]["supporting_source_ids"]).issubset(sources):
             raise ValueError("Invalid supporting source")
+    if not reviewed_ids <= seen:
+        raise ValueError("Cloud external review refers to a missing record")
     return records, sources
