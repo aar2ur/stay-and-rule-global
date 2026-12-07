@@ -19,6 +19,7 @@ from rag.index import CLOUD_INDEX, DEFAULT_INDEX, ROOT, LocalIndex, canonical, c
 from rag.retrieval import Retriever
 from rag.provider_config import read_settings
 from rag.visa_guidance import reviewed_rule
+from test_app import Session
 from test_grounded import Counter
 from test_gemini import SDK, cloud_engine, response
 from test_phase12_5c_guidance import FixedEncoder
@@ -244,7 +245,13 @@ def test_cloud_e5_visa_without_generation(service):
 
 @pytest.mark.skipif(os.environ.get("PHASE12_5C_REAL_E5") != "1",
                     reason="requires the pre-provisioned offline E5")
-def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service):
+@pytest.mark.parametrize("local_refusal", [False, True])
+def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service, monkeypatch, caplog, local_refusal):
+    import app
+
+    caplog.set_level("INFO", logger="rag.grounded")
+    caplog.set_level("INFO", logger="rag.gemini")
+
     class EvidenceSDK(SDK):
         def generate_content(self, **kwargs):
             self.calls.append(kwargs)
@@ -273,13 +280,53 @@ def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service):
     mocked_provider = cloud_engine(service, sdk, approve_fixture=False)
     engine = RAGService(service.retriever, mocked_provider.client, mocked_provider.counter,
                         config=mocked_provider.config)
+    quota = engine.client.quota
+    state = Session({app.COMPONENT_KEY: {}, "ui_results": {}})
+    monkeypatch.setattr(app.st, "session_state", state)
+    monkeypatch.setattr(app, "get_rag_service", lambda: engine)
+    answer = engine.answer
+    monkeypatch.setattr(engine, "answer", lambda request, **kwargs: answer(request, as_of=TODAY))
+
+    def submit(identity, request, start="", end=""):
+        state[app.COMPONENT_KEY]["submit"] = {"id": identity, "kind": "rag", "fields": {
+            "destination": "PRT", "citizenship": "USA", "passport_type": "ordinary",
+            "purpose": "tourism", "question": request.question, "language": request.language,
+            "start_date": start, "end_date": end,
+        }}
+        app.handle_submit()
+        result = state.ui_results["rag"]
+        assert result["request_id"] == identity
+        app.handle_submit()  # Replayed trigger on rerun must not replace the result.
+        assert state.ui_results["rag"] is result
+        return result
+
+    dated = submit("dated", en_request, "2026-12-12", "2026-12-13")
+    assert dated["reason"] == "controlled_input_required", dated
+    assert not quota.pending and not quota.recent and not quota.calls
+    if local_refusal:
+        # Simulate another request occupying the sole HTTP slot, without a real call.
+        with quota.attempt(1):
+            refused = submit("undated-while-busy", en_request)
+        assert refused["reason"] == "provider_busy", refused
+        assert not sdk.calls and not hasattr(sdk, "count_request")
+
     for request, record_id, numbers in (
         (en_request, "prt-eu-passport", ("10", "3")),
         (ru_request, "prt-eu-stay", ("90", "180")),
     ):
-        result = engine.answer(request, as_of=TODAY)
+        result = submit(request.language, request)
         assert result["status"] == "answered", result
         assert result["reason"] == "supported_conditional_general_information"
         assert result["citations"][0]["record_id"] == record_id
         assert all(number in result["answer"] for number in numbers)
     assert len(sdk.calls) == 2
+    attempts = len(quota.calls)
+    assert submit("true-duplicate", ru_request)["reason"] == "duplicate_request"
+    assert len(quota.calls) == attempts
+    messages = [entry.message for entry in caplog.records if entry.name in {"rag.grounded", "rag.gemini"}]
+    assert messages.count("Gemini SDK attempt: count_tokens") == 2
+    assert messages.count("Gemini SDK attempt: generate_content") == 2
+    assert messages.count("Gemini guidance outcome: controlled_input_required") == 1
+    assert messages.count("Gemini guidance outcome: duplicate_request") == 1
+    assert messages.count("Gemini guidance outcome: provider_busy") == int(local_refusal)
+    assert all(en_request.question not in message and ru_request.question not in message for message in messages)

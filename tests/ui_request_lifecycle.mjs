@@ -82,6 +82,36 @@ for (const kind of ["price", "review", "rag", "combined"]) {
   cleanup();
 }
 
+{
+  const originalFormData = globalThis.FormData;
+  const fields = { destination: "PRT", citizenship: "USA", passport_type: "ordinary",
+    purpose: "tourism", language: "en", question: "What is the short-stay passport validity rule?",
+    start_date: "2026-12-12", end_date: "2026-12-13" };
+  globalThis.FormData = class { *[Symbol.iterator]() { yield* Object.entries(fields); } };
+  const f = fixture();
+  const form = f.forms.find((item) => item.dataset.form === "rag");
+  const requests = [];
+  const render = (data = {}) => mount({ ...f, data, setTriggerValue: (_, value) => requests.push(value) });
+  const submit = () => form.submit({ preventDefault() {} });
+  let cleanup = render();
+  await submit();
+  await submit();
+  assert.equal(requests.length, 1);
+  cleanup();
+  cleanup = render({ rag: { request_id: requests[0].id, status: "insufficient_evidence",
+    reason: "controlled_input_required" } });
+  assert.equal(form.button.disabled, false);
+  fields.start_date = fields.end_date = "";
+  await submit();
+  assert.equal(requests.length, 2);
+  assert.notEqual(requests[0].id, requests[1].id);
+  assert.equal(requests[0].fields.start_date, "2026-12-12");
+  assert.equal(requests[1].fields.start_date, "");
+  assert.equal(requests[1].fields.end_date, "");
+  cleanup();
+  globalThis.FormData = originalFormData;
+}
+
 // Exercise the production review controller across component remounts.
 {
   const f = fixture();

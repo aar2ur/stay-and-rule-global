@@ -130,6 +130,7 @@ class GeminiClient:
     def _call(self, operation, input_bytes, **kwargs):
         method = getattr(self._models(), operation)
         with self.quota.attempt(input_bytes) as entry:
+            logging.getLogger(__name__).info("Gemini SDK attempt: %s", operation)
             try:
                 response = method(**kwargs)
             except Exception as error:
