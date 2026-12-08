@@ -295,10 +295,21 @@ def rag_result(fields):
 
 
 def _hybrid_cloud_guidance(request, service):
-    if grounded.controlled_request(request) is not None:
-        result = grounded.infer(request, service=service)
-        if result["status"] == "answered" or result["reason"] in {"duplicate_request", "provider_busy"}:
-            return result
+    local = grounded.RAGService(service.retriever, None, None,
+                                config=dict(service.config, provider="deterministic", model_id=None))
+    reviewed = grounded.infer(request, service=local)
+    preset = grounded.approved_generation_intent(request, reviewed)
+    if preset is not None:
+        result = grounded.infer(preset, service=service)
+        if result["status"] == "answered":
+            selected = {item["record_id"] for item in reviewed["citations"]}
+            generated = {item["record_id"] for item in result["citations"]}
+            if generated and generated <= selected:
+                # Date and duration handling belong to the original, local request.
+                for name in ("travel_start_date", "travel_end_date", "evidence_review_dates",
+                             "guidance_mode", "temporal_warning"):
+                    result[name] = reviewed[name]
+                return result
         if result["status"] == "service_error":
             error = result["runtime"].get("last_error", {})
             status = error.get("http_status")
@@ -309,11 +320,7 @@ def _hybrid_cloud_guidance(request, service):
                     "Gemini guidance failed: reason=%s http_status=%s", reason,
                     status if type(status) is int and 100 <= status <= 599 else "-",
                 )
-    # Free-form inputs and dated requests are evaluated only on this server.
-    # The local engine applies the same evidence-integrity and scope gates.
-    local = grounded.RAGService(service.retriever, None, None,
-                                config=dict(service.config, provider="deterministic", model_id=None))
-    return grounded.infer(request, service=local)
+    return reviewed
 
 
 def combined_result(fields):

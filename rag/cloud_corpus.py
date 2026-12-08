@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from rag.corpus import COUNTRIES, sha256_bytes
 
 CLOUD_SOURCE = "cloud_corpus/v1.json"
+CLOUD_COVERAGE = "cloud_corpus/coverage_v1.json"
 CLOUD_EXTERNAL_REVIEW = "cloud_corpus/external_review_v1.json"
 CLOUD_PILOT_INDEX = "data/processed/rag_index_cloud_pilot_v1"
 # Scope of a potential controlled pilot, not an approval. Visa answers stay local.
@@ -16,10 +17,6 @@ EU_PILOT_RECORDS = frozenset({"fra-eu-passport", "fra-eu-stay", "prt-eu-passport
 def load_cloud(root):
     source_bytes = (root / CLOUD_SOURCE).read_bytes()
     data = json.loads(source_bytes)
-    checked = date.fromisoformat(data["reviewed_at"])
-    expires = date.fromisoformat(data["review_expires_at"])
-    if data["version"] != "cloud-v1" or expires < checked:
-        raise ValueError("Invalid cloud corpus version or review window")
     review_path = root / CLOUD_EXTERNAL_REVIEW
     reviewed_ids = set()
     if review_path.exists():
@@ -33,6 +30,18 @@ def load_cloud(root):
         reviewed_ids = set(review["record_ids"])
         if len(reviewed_ids) != len(review["record_ids"]):
             raise ValueError("Duplicate cloud external review record")
+    return _load_claims(data, "cloud-v1", reviewed_ids)
+
+
+def load_cloud_coverage(root):
+    return _load_claims(json.loads((root / CLOUD_COVERAGE).read_bytes()), "coverage-v1", frozenset())
+
+
+def _load_claims(data, version, reviewed_ids):
+    checked = date.fromisoformat(data["reviewed_at"])
+    expires = date.fromisoformat(data["review_expires_at"])
+    if data["version"] != version or expires < checked:
+        raise ValueError("Invalid cloud corpus version or review window")
     sources = data["sources"]
     for source in sources.values():
         url = urlsplit(source["url"])

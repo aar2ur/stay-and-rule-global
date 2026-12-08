@@ -6,3 +6,5 @@
 # The cloud lookup verifies the exact corpus bytes on every platform.
 /cloud_corpus/v1.json text eol=lf
 /cloud_corpus/external_review_v1.json text eol=lf
+/cloud_corpus/coverage_v1.json text eol=lf
+/cloud_corpus/coverage_vectors_v1.json text eol=lf

@@ -1,0 +1,114 @@
+{
+  "version": "coverage-v1",
+  "reviewed_at": "2026-12-08",
+  "review_expires_at": "2027-01-05",
+  "permissions": {"storage": true, "display": true, "external_processing": false},
+  "sources": {
+    "eu-visa-code": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11/eng",
+      "publisher": "European Union",
+      "title": "Community Code on Visas — consolidated text",
+      "basis": "Independently worded legal facts with attribution; EUR-Lex reuse notice: https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+    },
+    "kg-evisa-faq": {
+      "url": "https://www.evisa.e-gov.kg/get_information.php?ing=en",
+      "publisher": "Kyrgyz Republic e-Visa portal",
+      "title": "Kyrgyz e-Visa information and FAQ",
+      "basis": "Project-authored factual summary and link; local display only."
+    },
+    "tr-us-consulate": {
+      "url": "https://losangeles-cg.mfa.gov.tr/Mission/ShowInfoNote/411459",
+      "publisher": "Consulate General of Türkiye in Los Angeles",
+      "title": "Visa information for US citizens",
+      "basis": "Project-authored factual summary and link; local display only."
+    },
+    "tr-document-exceptions": {
+      "url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+      "publisher": "Ministry of Foreign Affairs of Türkiye",
+      "title": "General Information About Turkish Visas",
+      "basis": "Project-authored factual summary and link; local display only."
+    },
+    "th-scheme-2026": {
+      "url": "https://image.mfa.go.th/mfa/0/s2rU96ODpR/03062022/visa/260519__visa_exemption_and_VoA_schemes.pdf#page=1",
+      "publisher": "Ministry of Foreign Affairs of Thailand",
+      "title": "Revision of Thailand’s visa exemption and visa-on-arrival schemes, 2026",
+      "basis": "Project-authored facts from the country table; infographic not redistributed or sent externally."
+    },
+    "th-start-2026": {
+      "url": "https://www.mfa.go.th/en/content/pb-summary-03092026-en",
+      "publisher": "Ministry of Foreign Affairs of Thailand",
+      "title": "3 September 2026 briefing on new visa measures",
+      "basis": "Project-authored factual summary and link; local display only."
+    }
+  },
+  "claims": [
+    {
+      "id": "fra-eu-no-guarantee",
+      "source": "eu-visa-code",
+      "section": "Article 30",
+      "citizenships": ["KGZ", "THA", "IND", "USA", "GBR"],
+      "topics": ["visa_admission"],
+      "summary": "A Schengen uniform visa or a visa limited to particular territories is not by itself a guarantee of entry into European France.",
+      "conditions": ["Short tourist travel to European France; distinction between issuing a visa and admission at the border."],
+      "exceptions": ["This does not decide individual entry rights or special status."],
+      "unsupported_cases": ["An individual border decision."]
+    },
+    {
+      "id": "prt-eu-accommodation-application",
+      "source": "eu-visa-code",
+      "section": "Article 14(1) and Annex II A(3)",
+      "citizenships": ["KGZ", "THA", "IND", "USA", "GBR"],
+      "topics": ["visa_accommodation"],
+      "summary": "For a uniform Schengen visa application handled by Portugal, accommodation documents or evidence of sufficient funds to pay for lodging are part of the supporting evidence. A host invitation or proof from the lodging provider can be relevant. The authority also assesses purpose, resources and intention to leave.",
+      "conditions": ["Only if applying for a uniform short-stay visa; this rule does not establish who needs a visa."],
+      "exceptions": ["The examples are not exhaustive, and a mission can require additional evidence."],
+      "unsupported_cases": ["Individual checklist, sufficiency or approval."]
+    },
+    {
+      "id": "kgz-evisa-passport-application",
+      "source": "kg-evisa-faq",
+      "section": "Document requirements — travel document/passport",
+      "citizenships": [],
+      "topics": ["evisa_passport"],
+      "summary": "For a Kyrgyz e-Visa application the FAQ requires an undamaged passport with at least two blank pages and at least six months of validity beyond the end of the requested visa.",
+      "conditions": ["Application requirement only; eligibility to apply must be established separately."],
+      "exceptions": ["Does not establish passport requirements for entering without a visa."],
+      "unsupported_cases": ["Individual eligibility to apply or enter."]
+    },
+    {
+      "id": "tur-short-stay-global-cap",
+      "source": "tr-us-consulate",
+      "section": "US ordinary passports — tourist visa exemption",
+      "citizenships": ["USA"],
+      "topics": ["visa_exemptions"],
+      "summary": "Türkiye's consular advice lists US ordinary passports as exempt from tourist visas for stays of up to 90 days within a 180-day period.",
+      "conditions": ["Ordinary US passport; qualifying tourist visit; account for earlier visits."],
+      "exceptions": ["Official travel documents and other purposes have separate rules."],
+      "unsupported_cases": ["Individual days remaining."]
+    },
+    {
+      "id": "tur-france-portugal-passport-exceptions",
+      "source": "tr-document-exceptions",
+      "section": "Exceptions to the general passport-validity rule",
+      "citizenships": ["FRA", "PRT"],
+      "topics": ["passport_validity"],
+      "summary": "Türkiye lists France and Portugal among exceptions to the general additional-validity rule. Its foreign ministry lists national identity cards and passports expired within the preceding five years for these citizenships as separate document routes.",
+      "conditions": ["French or Portuguese traveler; the document actually presented still matters."],
+      "exceptions": ["This is not a determination that any particular document is accepted."],
+      "unsupported_cases": ["Expired document authentication, individual eligibility and carrier acceptance."]
+    },
+    {
+      "id": "tha-exempt-selected-30d",
+      "source": "th-scheme-2026",
+      "supporting_sources": ["th-start-2026"],
+      "section": "30-day ordinary passport exemption table",
+      "citizenships": ["FRA", "PRT"],
+      "topics": ["visa_exemptions"],
+      "effective_from": "2026-09-15",
+      "summary": "France and Portugal are listed for Thailand's tourist visa exemption of up to 30 days for ordinary passports under the revised scheme starting on 15 September 2026.",
+      "conditions": ["Ordinary French or Portuguese passport, short tourism, entry on or after the effective date."],
+      "exceptions": ["This does not establish an extension, individual permission or rules under the previous scheme."],
+      "unsupported_cases": ["Other nationalities, individual entry and earlier travel."]
+    }
+  ]
+}
