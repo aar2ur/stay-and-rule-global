@@ -1,4 +1,5 @@
 # Stay & Rule Global
+# [Deployment](https://stay-and-rule-global.streamlit.app/)
 
 Educational country-aware travel assistant combining a frozen ML accommodation estimate, hotel-review NLP, and evidence-grounded travel guidance in one Streamlit application.
 
