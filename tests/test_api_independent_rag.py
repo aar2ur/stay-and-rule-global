@@ -11,7 +11,8 @@ import pytest
 from rag import grounded
 from rag.embeddings import E5Encoder
 from rag.gemini import GeminiClient, GeminiTokenCounter
-from rag.index import LocalIndex
+from rag.cloud_corpus import CLOUD_COVERAGE
+from rag.index import COVERAGE_VECTORS, ROOT, LocalIndex, extend_cloud_index
 from rag.provider_config import read_settings
 from rag.retrieval import Retriever
 
@@ -25,6 +26,57 @@ def local_service():
         pytest.skip("requires the pre-provisioned offline E5 and verified cloud index")
     return grounded.RAGService(Retriever(LocalIndex(profile="cloud"), encoder_factory=E5Encoder), None, None,
                                config=dict(grounded.CONFIG, provider="deterministic", model_id=None))
+
+
+@pytest.mark.parametrize("destination,citizenship,question,record", [
+    ("FRA", "IND", "Does a visa guarantee entry at the French border?", "fra-eu-no-guarantee"),
+    ("PRT", "IND", "What accommodation evidence may a Portugal Schengen application require?", "prt-eu-accommodation-application"),
+    ("KGZ", "IND", "Достаточен ли срок паспорта до конца электронной визы по тексту FAQ?", "kgz-evisa-passport-application"),
+    ("TUR", "USA", "What is the general Turkish short-stay cap?", "tur-short-stay-global-cap"),
+    ("TUR", "FRA", "What passport validity exceptions does Türkiye list for French passports?", "tur-france-portugal-passport-exceptions"),
+    ("THA", "FRA", "Is a visa required?", "tha-exempt-selected-30d"),
+])
+def test_supplement_answers_locally(local_service, destination, citizenship, question, record):
+    index = extend_cloud_index(LocalIndex(profile="cloud"))
+    assert not any(chunk["record"]["rights"]["external_processing"]
+                   for chunk in index.chunks if chunk["record_id"] == record)
+    encoder = local_service.retriever._dense_encoder()
+    service = grounded.RAGService(Retriever(index, encoder=encoder), None, None, config=local_service.config)
+    language = "ru" if any("а" <= char <= "я" for char in question.lower()) else "en"
+    result = service.answer(grounded.RAGRequest(destination, citizenship, question, language=language),
+                            as_of=date(2026, 12, 8))
+    assert result["status"] == "answered", result
+    assert [citation["record_id"] for citation in result["citations"]] == [record]
+
+
+@pytest.mark.parametrize("query,expected", [
+    (grounded.RAGRequest("THA", "PRT", "Какой срок безвизового туризма действует на дату поездки?", language="ru"),
+     "clarification_required"),
+    (grounded.RAGRequest("THA", "FRA", "Is a visa required?", start_date=date(2026, 9, 14)),
+     "insufficient_evidence"),
+    (grounded.RAGRequest("TUR", "FRA", "Какие требования к сроку паспорта при въезде в Турцию?", language="ru"),
+     "clarification_required"),
+    (grounded.RAGRequest("PRT", "USA", "What accommodation evidence does the visa application require and what are the fees?"),
+     "clarification_required"),
+])
+def test_supplement_does_not_remove_scope_gates(local_service, query, expected):
+    index = extend_cloud_index(LocalIndex(profile="cloud"))
+    service = grounded.RAGService(Retriever(index, encoder=local_service.retriever._dense_encoder()),
+                                  None, None, config=local_service.config)
+    result = service.answer(query, as_of=date(2026, 12, 8))
+    assert result["status"] == expected, result
+    assert not result["citations"]
+
+
+def test_coverage_vector_modification_fails_closed(tmp_path):
+    for name in (CLOUD_COVERAGE, COVERAGE_VECTORS):
+        dst = tmp_path / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes((ROOT / name).read_bytes())
+    with (tmp_path / COVERAGE_VECTORS).open("ab") as stream:
+        stream.write(b" ")
+    with pytest.raises(ValueError, match="Coverage vector checksum mismatch"):
+        extend_cloud_index(SimpleNamespace(profile="cloud"), root=tmp_path)
 
 
 @pytest.mark.parametrize("destination,citizenship,language,question,record", [

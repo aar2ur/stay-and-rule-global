@@ -21,6 +21,7 @@ RULES = {
         "2f4b75bfc2bb2f6b6f3c6bea56c61ce07d1e6f05ea35516b84859815bfe997f0", "visa_required", "tha_uzb", None),
     "tur-tourism-visa-exemptions": (
         "9c09047f3adf92c30f12d7cc8625b7aba761a9eaadc3c4b064d8e7e4178773db", "visa_not_required", "tur", 90),
+    "tur-short-stay-global-cap": (None, "visa_not_required", "tur", 90),
     "tur-india-conditional-evisa": (
         "a11a47289d3faec7eacec5f7c6d6a2fe8d8f09c51bfed813574cfdd01792d558", "conditional", "tur_ind", None),
 }
@@ -34,6 +35,8 @@ CLOUD_RULE_HASHES = {
     "tur-tourism-visa-exemptions": "e43c5ae11c06f060d7d56905f2032afd61c6d4152995f59d7e271db267ba78f7",
     "tur-india-conditional-evisa": "c5ca50355a915289b7b9d401c8adda9932cc8039c1b67b7c882b3e19d643a4a3",
     "tha-uzb-previsa": "f12e846737233c9005252a3ad5ed3257a2a3657c449cfae78dfbb9c7faf5a7c8",
+    "tha-exempt-selected-30d": "c285d09553bcf2754273291a05c5c76ea67fa84ee8b04e7ce73ad8973212c5d4",
+    "tur-short-stay-global-cap": "08fb7c34de791c96445e98d16d80aca4b6cc77ac788f9767936af20f667c61a5",
 }
 
 DETAILS = {

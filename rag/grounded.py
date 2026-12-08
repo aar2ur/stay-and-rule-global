@@ -120,6 +120,20 @@ def controlled_request(request: RAGRequest) -> RAGRequest | None:
     return None
 
 
+def approved_generation_intent(request: RAGRequest, reviewed: dict) -> RAGRequest | None:
+    """Route local scope decisions to the two preapproved wire payloads only."""
+    if (request.destination != "PRT" or request.citizenship != "USA"
+            or request.additional_info or reviewed["status"] != "answered"
+            or reviewed["guidance_mode"] != "applicable"
+            or reviewed["reason"] != "supported_reviewed_evidence_guidance"):
+        return None
+    ids = {citation["record_id"] for citation in reviewed["citations"]}
+    for position, record_id in enumerate(("prt-eu-passport", "prt-eu-stay")):
+        if ids == {record_id}:
+            return RAGRequest("PRT", "USA", CONTROLLED_QUESTIONS[request.language][position], language=request.language)
+    return None
+
+
 def citation_id(chunk_id: str) -> str:
     return "C" + hashlib.sha256(chunk_id.encode()).hexdigest()[:8]
 
@@ -457,6 +471,9 @@ class RAGService:
                             and bool(visa_requirement_evidence([{"metadata": record}])))
 
                 policy = {"topic_filter": lambda record: topical_record(record, topic)} if topic else {}
+                if cloud and self.corpus_profile == "cloud" and request.destination == "PRT" and controlled_request(request):
+                    # Keep the reviewed pilot evidence bundle unchanged as local knowledge grows.
+                    policy = {"topic_filter": lambda record: record["id"] in {"prt-eu-passport", "prt-eu-stay"}}
                 if local and (topic or visa_question):
                     def relevant(record):
                         if visa_question:
@@ -478,6 +495,17 @@ class RAGService:
             if retrieval["status"] != "conditional_evidence":
                 return finish(retrieval["status"], retrieval["reason"])
             required = applicability_clarification(request)
+            if local and not request.start_date and re.search(
+                r"на дату поездки|на выбранную дату|on (?:my |the )?(?:travel|entry) date", request.question, re.I
+            ):
+                return finish("clarification_required", "missing_start_date", ["travel_dates"])
+            if (topic == "visa_accommodation" and not PERSONAL_ACCOMMODATION.search(request.question)):
+                # A general application rule can explain the alternatives
+                # without deciding which document a particular applicant needs.
+                required = [field for field in required if field != "lodging_type"]
+            if (local and topic == "passport" and request.destination == "TUR" and request.citizenship in {"FRA", "PRT"}
+                    and re.search(r"при въезде|when entering|at the border", request.question, re.I)):
+                return finish("clarification_required", "special_document_route_unconfirmed", ["document_details"])
             if topic == "host_certificate" and PERSONAL_ACCOMMODATION.search(request.question):
                 return finish("clarification_required", "personal_accommodation_scope_unconfirmed",
                               ["lodging_type", "exceptions_review"])
@@ -690,7 +718,10 @@ def _create_default_service(settings: ProviderSettings | None = None) -> RAGServ
 
     settings = settings or read_settings()
     def open_index():
-        return LocalIndex(profile="cloud") if settings.corpus_profile == "cloud" else LocalIndex()
+        if settings.corpus_profile == "cloud":
+            from rag.index import extend_cloud_index
+            return extend_cloud_index(LocalIndex(profile="cloud"))
+        return LocalIndex()
 
     if settings.provider == "deterministic":
         return RAGService(Retriever(open_index(), encoder_factory=E5Encoder), None, None,

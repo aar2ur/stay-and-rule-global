@@ -287,11 +287,11 @@ def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service, mo
     answer = engine.answer
     monkeypatch.setattr(engine, "answer", lambda request, **kwargs: answer(request, as_of=TODAY))
 
-    def submit(identity, request, start="", end=""):
+    def submit(identity, request, start="", end="", duration=""):
         state[app.COMPONENT_KEY]["submit"] = {"id": identity, "kind": "rag", "fields": {
             "destination": "PRT", "citizenship": "USA", "passport_type": "ordinary",
             "purpose": "tourism", "question": request.question, "language": request.language,
-            "start_date": start, "end_date": end,
+            "start_date": start, "end_date": end, "duration_days": duration,
         }}
         app.handle_submit()
         result = state.ui_results["rag"]
@@ -300,29 +300,34 @@ def test_portugal_pilot_with_real_e5_and_mocked_bilingual_generation(service, mo
         assert state.ui_results["rag"] is result
         return result
 
-    dated = submit("dated", en_request, "2026-12-12", "2026-12-13")
+    dated = submit("dated", en_request, "2030-12-12", "2030-12-13")
     assert dated["answer_method"] == "deterministic", dated
     assert not quota.pending and not quota.recent and not quota.calls
     if local_refusal:
         # Simulate another request occupying the sole HTTP slot, without a real call.
         with quota.attempt(1):
             refused = submit("undated-while-busy", en_request)
-        assert refused["reason"] == "provider_busy", refused
+        assert refused["answer_method"] == "deterministic", refused
         assert not sdk.calls and not hasattr(sdk, "count_request")
 
     for request, record_id, numbers in (
-        (en_request, "prt-eu-passport", ("10", "3")),
-        (ru_request, "prt-eu-stay", ("90", "180")),
+        (replace(en_request, question="When does the passport need to expire for a short visit?"), "prt-eu-passport", ("10", "3")),
+        (replace(ru_request, question="Какой лимит дней пребывания в Шенгене?"), "prt-eu-stay", ("90", "180")),
     ):
-        result = submit(request.language, request)
+        result = submit(request.language, request, "2026-12-12", "2026-12-13", "2")
         assert result["status"] == "answered", result
         assert result["reason"] == "supported_conditional_general_information"
         assert result["answer_method"] == "generated"
         assert result["citations"][0]["record_id"] == record_id
         assert all(number in result["answer"] for number in numbers)
+        assert result["travel_start_date"] == "2026-12-12"
     assert len(sdk.calls) == 2
+    payloads = [json.loads(call["contents"]) for call in sdk.calls]
+    assert [row["question"] for row in payloads] == [en_request.question, ru_request.question]
+    assert all(row["traveler"]["start_date"] is None and row["traveler"]["end_date"] is None
+               and row["traveler"]["duration_days"] is None for row in payloads)
     attempts = len(quota.calls)
-    assert submit("true-duplicate", ru_request)["reason"] == "duplicate_request"
+    assert submit("true-duplicate", ru_request)["answer_method"] == "deterministic"
     assert len(quota.calls) == attempts
     messages = [entry.message for entry in caplog.records if entry.name in {"rag.grounded", "rag.gemini"}]
     assert messages.count("Gemini SDK attempt: count_tokens") == 2

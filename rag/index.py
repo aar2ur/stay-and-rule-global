@@ -12,13 +12,15 @@ from pathlib import Path
 import numpy as np
 
 from rag.corpus import ROOT, read_jsonl, validate_answer_readiness, validate_corpus, verify_manifest
-from rag.cloud_corpus import CLOUD_EXTERNAL_REVIEW, CLOUD_PILOT_INDEX, CLOUD_SOURCE, load_cloud
-from rag.embeddings import DIMENSION, MODEL_ID, REVISION, validate_embeddings
+from rag.cloud_corpus import CLOUD_COVERAGE, CLOUD_EXTERNAL_REVIEW, CLOUD_PILOT_INDEX, CLOUD_SOURCE, load_cloud, load_cloud_coverage
+from rag.embeddings import DIMENSION, MAX_TOKENS, MODEL_ID, REVISION, validate_embeddings
 
 DEFAULT_INDEX = ROOT / "data/processed/rag_index"
 CLOUD_INDEX = ROOT / "data/processed/rag_index_cloud_v1"
 INDEX_PATHS = {"academic": DEFAULT_INDEX, "cloud": CLOUD_INDEX}
 FORMAT_VERSION = 1
+COVERAGE_VECTORS = "cloud_corpus/coverage_vectors_v1.json"
+COVERAGE_VECTORS_SHA256 = "91f47121ee3b53da74874af15a51476efe3972d1ae7fdbb17e34c78310bdd176"
 
 
 def default_index(profile: str, root: Path = ROOT) -> Path:
@@ -137,6 +139,47 @@ def build_index(path: Path, encoder, *, as_of: date, root: Path = ROOT, profile:
     # Manifest is written last: interrupted builds cannot be read as complete indexes.
     (path / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
+
+
+def build_coverage_vectors(encoder, *, root: Path = ROOT) -> dict:
+    records, _ = load_cloud_coverage(root)
+    chunks = make_chunks(records, encoder, as_of=max(date.fromisoformat(r["retrieved_at"]) for r in records))
+    vectors = encoder.encode([c["text"] for c in chunks], kind="passage")
+    validate_embeddings(vectors, rows=len(chunks))
+    return {"revision": REVISION, "corpus_sha256": digest(root / CLOUD_COVERAGE),
+            "rows": [[c["chunk_id"], c["tokens"], vector.tolist()] for c, vector in zip(chunks, vectors, strict=True)]}
+
+
+def extend_cloud_index(index, *, root: Path = ROOT):
+    """Append only the reviewed local rows to the already verified cloud index."""
+    if index.profile != "cloud":
+        raise ValueError("Coverage supplement requires a verified cloud index")
+    corpus_digest = digest(root / CLOUD_COVERAGE)
+    if digest(root / COVERAGE_VECTORS) != COVERAGE_VECTORS_SHA256:
+        raise ValueError("Coverage vector checksum mismatch")
+    artifact = json.loads((root / COVERAGE_VECTORS).read_bytes())
+    if artifact["revision"] != REVISION or artifact["corpus_sha256"] != corpus_digest:
+        raise ValueError("Coverage vectors do not match the reviewed corpus and encoder")
+    records, sources = load_cloud_coverage(root)
+    if set(index.sources) & set(sources) or set(c["record_id"] for c in index.chunks) & {r["id"] for r in records}:
+        raise ValueError("Coverage supplement overlaps the base index")
+    chunks, vectors = [], []
+    for record, (chunk_id, tokens, vector) in zip(sorted(records, key=lambda r: r["id"]), artifact["rows"], strict=True):
+        validate_answer_readiness(record, as_of=date.fromisoformat(record["retrieved_at"]))
+        passage_text = passage(record)
+        identity = hashlib.sha256(canonical({"record": record, "text": passage_text, "chunker": "atomic-claim-v1"}).encode()).hexdigest()
+        if chunk_id != record["id"] + ":" + identity[:16] or type(tokens) is not int or not 1 <= tokens <= MAX_TOKENS:
+            raise ValueError("Invalid coverage vector binding")
+        chunks.append({"chunk_id": chunk_id, "record_id": record["id"], "text": passage_text, "tokens": tokens, "record": record})
+        vectors.append(vector)
+    extra = validate_embeddings(np.asarray(vectors, dtype=np.float32), rows=len(records))
+    index.vectors = np.concatenate((index.vectors, extra))
+    index.chunks.extend(chunks)
+    index.sources = {**index.sources, **sources}
+    index.manifest = dict(index.manifest, rows=len(index.chunks), corpus_hashes={
+        **index.manifest["corpus_hashes"], CLOUD_COVERAGE: corpus_digest, COVERAGE_VECTORS: digest(root / COVERAGE_VECTORS),
+    })
+    return index
 
 
 class LocalIndex:

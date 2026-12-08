@@ -1,6 +1,8 @@
 .gitattributes
 .gitignore
 app.py
+cloud_corpus/coverage_v1.json
+cloud_corpus/coverage_vectors_v1.json
 cloud_corpus/external_review_v1.json
 cloud_corpus/v1.json
 data/country_price_index.csv

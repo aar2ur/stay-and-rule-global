@@ -24,6 +24,24 @@ RULES = {
     "prt-eu-stay": ("stay", "b7726e192a6eccbcff63e3f4245e35fa15fabd86f6201d7a369c867d8680309b", STAY),
     "kgz-fra-tourist-stay": ("stay", CLOUD_RULE_HASHES["kgz-fra-tourist-stay"], DETAILS["kgz_fra"]),
     "tur-tourism-visa-exemptions": ("stay", CLOUD_RULE_HASHES["tur-tourism-visa-exemptions"], DETAILS["tur"]),
+    "tur-short-stay-global-cap": ("stay", CLOUD_RULE_HASHES["tur-short-stay-global-cap"], DETAILS["tur"]),
+    "tha-exempt-selected-30d": ("stay", CLOUD_RULE_HASHES["tha-exempt-selected-30d"], DETAILS["tha"]),
+    "fra-eu-no-guarantee": ("visa_admission", "3a51efa5de9b0412c17a7f87b341793986f02bc4082667c9f2ed68ed943abc98", (
+        "No. Holding a uniform Schengen visa or a visa restricted to particular territories does not by itself secure entry to European France. Border authorities still assess the applicable entry conditions.",
+        "Нет. Единая шенгенская виза или виза с ограниченной территорией действия сама по себе не гарантирует въезд в европейскую часть Франции. На границе проверяют применимые условия въезда.",
+    )),
+    "prt-eu-accommodation-application": ("visa_accommodation", "28fb9d6fa7db8fd401b983df91590d3e4c37bc028847f382fa10a4f69d4803ae", (
+        "For a uniform Schengen visa application handled by Portugal, give accommodation evidence or show funds to cover lodging. A host invitation or confirmation from the accommodation provider can be relevant. The authority also assesses the trip purpose, resources and intention to leave, and may ask for more documents. This does not determine whether you need a visa.",
+        "При подаче на единую шенгенскую визу через Португалию нужны документы о проживании или подтверждение средств на жильё. Могут подойти приглашение принимающей стороны или подтверждение от места проживания. Также проверяются цель поездки, средства и намерение выехать; могут запросить дополнительные документы. Это не определяет, нужна ли вам виза.",
+    )),
+    "kgz-evisa-passport-application": ("evisa_passport", "cd90dfc1891142a1e713fb91796c7d93f7a6d67625ba2d57f1c2f6805ee1267e", (
+        "For a Kyrgyz e-Visa application, validity only through the end of the requested visa is not enough. The official FAQ requires at least six more months, at least two blank pages and an undamaged passport. This is an application rule, not visa-free entry advice.",
+        "Для заявления на электронную визу Кыргызстана срока действия паспорта только до конца запрашиваемой визы недостаточно. Официальный FAQ требует ещё не менее шести месяцев, не менее двух пустых страниц и неповреждённый паспорт. Это требование к заявлению, а не к безвизовому въезду.",
+    )),
+    "tur-france-portugal-passport-exceptions": ("passport", "6b863c680cf455afd074c6ec7ba38ef7c0176ba1ce5d74b93f4da0baaeba36f2", (
+        "Türkiye's foreign ministry lists France and Portugal as document exceptions. It lists national ID cards and passports expired within the previous five years as special routes for these citizenships. Do not apply the ordinary 60-day addition to a special route without checking the document; acceptance is not determined here.",
+        "МИД Турции отдельно указывает исключения для Франции и Португалии: национальные удостоверения личности и паспорта, истёкшие в течение последних пяти лет. Для особого порядка нельзя автоматически применять обычную надбавку в 60 дней; принятие конкретного документа здесь не подтверждается.",
+    )),
     "tur-passport-general": ("passport", "404b7efe0cd9be21eceec357bc7dee063f4198e76b1bb9a9dcbe22a193e85fd7", (
         "Under the ordinary Turkish rule, passport validity must extend 60 days beyond the stay authorised by the visa or exemption, not merely the planned stay. The ministry separately recommends 6 months. Special document routes are not assessed here.",
         "По общему правилу Турции паспорт должен действовать на 60 дней дольше срока, разрешённого визой или безвизовым режимом, а не только планируемой поездки. Отдельная рекомендация министерства — 6 месяцев. Особые правила для отдельных документов здесь не оцениваются.",
@@ -39,14 +57,19 @@ RULES = {
 }
 
 TOPICS = {
-    "passport": r"passport.{0,30}(valid|expir|issu)|(?:valid|expir|issu)\w*.{0,30}passport|срок.{0,25}паспорт|паспорт.{0,25}(срок|действ|выдан|истека)",
-    "stay": r"\b(?:90\D{0,8}180|short.stay limit|stay limit|how long.{0,30}(?:stay|visit)|(?:maximum|max)\w*.{0,20}(?:stay|days))\b|лимит.{0,28}(пребыв|дн)|предел.{0,28}(пребыв|дн)|сколько.{0,25}(?:дней|находиться|можно оста)|срок.{0,25}пребыв",
+    "passport": r"passport.{0,30}(valid|expir|issu|requirement)|(?:valid|expir|issu|requirement)\w*.{0,30}passport|срок.{0,25}паспорт|паспорт.{0,25}(срок|действ|выдан|истека)|действительност\w*.{0,25}паспорт",
+    "stay": r"\b(?:90\D{0,8}180|short.stay (?:limit|cap)|stay (?:limit|cap)|how long.{0,30}(?:stay|visit)|(?:maximum|max)\w*.{0,20}(?:stay|days))\b|лимит.{0,28}(пребыв|дн)|предел.{0,28}(пребыв|дн)|сколько.{0,25}(?:дней|находиться|можно оста)|срок.{0,25}пребыв|безвизов\w*.{0,25}(?:срок|дн)|(?:срок|дн\w*).{0,25}безвизов|на сколько дней.{0,50}безвизов",
     "host_certificate": r"accommodation certificate|certificate.{0,20}(?:lodging|host)|attestation d.hébergement|(?:справк|сертификат|подтверждени).{0,30}(?:прожив|жиль)",
-    "host_reporting": r"\btm\s*30\b|(?:host|hotel|landlord|lodging).{0,35}(?:report|notif|regist)|(?:report|notif|regist).{0,35}(?:host|hotel|landlord|accommodation)|(?:хозяин|отел|жиль|арендодател|принимающ).{0,35}(?:сообщ|уведом|регистр)|(?:сообщ|уведом|регистрац).{0,35}(?:хозяин|отел|жиль|принимающ)",
+    "host_reporting": r"\btm\s*30\b|(?:host|hotel|landlord|lodging).{0,35}(?:report|notif|regist)|(?:report|notif|regist).{0,35}(?:host|hotel|landlord|accommodation)|what must.{0,25}host.{0,35}accommodat|(?:хозяин|отел|жиль|арендодател|принимающ).{0,35}(?:сообщ|уведом|регистр)|(?:сообщ|уведом|регистрац).{0,35}(?:хозяин|отел|жиль|принимающ)",
+    "visa_admission": r"visa.{0,30}guarantee.{0,20}(?:entry|admission)|гарантир\w*.{0,20}(?:виза|въезд)|виза.{0,20}гарант\w*.{0,15}въезд",
+    "visa_accommodation": r"(?:accommodation|lodging).{0,50}(?:application|apply)|(?:application|apply).{0,50}(?:accommodation|lodging)|проживан\w*.{0,45}(?:заявлен|визу)|(?:заявлен|визу).{0,45}проживан",
+    "evisa_passport": r"passport.{0,50}(?:e[- ]?visa|electronic visa)|(?:e[- ]?visa|electronic visa).{0,50}passport|паспорт.{0,55}электронн\w*.{0,10}виз|электронн\w*.{0,10}виз.{0,55}паспорт",
 }
 RECORD_TOPICS = {
     "passport": {"passport_validity"}, "stay": {"permitted_stay", "visa_exemptions"},
     "host_certificate": {"accommodation"}, "host_reporting": {"registration"},
+    "visa_admission": {"visa_admission"}, "visa_accommodation": {"visa_accommodation"},
+    "evisa_passport": {"evisa_passport"},
 }
 # These requests need facts other than the general rule, even when a keyword matches.
 DETAILS_REQUIRED = re.compile(
@@ -62,7 +85,15 @@ PERSONAL_ACCOMMODATION = re.compile(
 
 def topic_for(question):
     matched = [topic for topic, pattern in TOPICS.items() if re.search(pattern, question, re.I)]
-    return matched[0] if len(matched) == 1 and not DETAILS_REQUIRED.search(question) else None
+    details = {match.group(0).casefold() for match in DETAILS_REQUIRED.finditer(question)}
+    if "visa_accommodation" in matched and "host_certificate" in matched:
+        matched.remove("host_certificate")
+    if "evisa_passport" in matched and "passport" in matched:
+        matched.remove("passport")
+    if len(matched) == 1 and (not details or matched[0] in {"visa_accommodation", "evisa_passport"}
+                              and details <= {"application", "apply", "заявлен"}):
+        return matched[0]
+    return None
 
 
 def topical_record(record, topic):
